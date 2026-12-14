@@ -17,23 +17,23 @@ export default function TermsPage() {
           <p className="legal-effective">Effective: December 8, 2026</p>
           <p>
             These terms cover use of the Dreki Solutions LLC website, requests
-            for a free digital presence audit or free ad roadmap, our emails,
+            for a free digital presence snapshot or free ad roadmap, our emails,
             paid services, and optional text messages. Our{" "}
             <Link href="/privacy">Privacy Policy</Link> explains how we handle
             your information.
           </p>
 
           <section aria-labelledby="terms-audit">
-            <h2 id="terms-audit">Free audit requests</h2>
+            <h2 id="terms-audit">Free snapshot requests</h2>
             <p>
-              The digital presence audit is free to request and does not require
+              The digital presence snapshot is free to request and does not require
               a purchase. Submit accurate information for a business you own or
               are authorized to represent. We use your details to review and
               respond to your request. Submitting a request does not create a
               paid service agreement or a commitment to buy.
             </p>
             <p>
-              Audit observations are general business information. They do not
+              Snapshot observations are general business information. They do not
               guarantee search rankings, traffic, leads, sales, or other
               results. Any paid work requires a separate agreed scope.
             </p>
@@ -61,7 +61,7 @@ export default function TermsPage() {
           <section aria-labelledby="terms-email">
             <h2 id="terms-email">Email communications</h2>
             <p>
-              When you request a roadmap or audit, we email you what you asked
+              When you request a roadmap or snapshot, we email you what you asked
               for. If you also check the email consent box or subscribe to the
               Dreki Dispatch newsletter, we may send marketing emails about our
               services, tips, and offers. Every marketing email includes an
@@ -189,7 +189,7 @@ export default function TermsPage() {
             </p>
             <p>
               Text-message consent is optional and is not a condition of
-              purchase or of requesting a free audit. Providing a phone number
+              purchase or of requesting a free snapshot. Providing a phone number
               or agreeing to these Terms and the Privacy Policy does not by
               itself authorize texts. You must separately choose to receive text
               messages. The free ad roadmap does not include text messages.
@@ -209,7 +209,7 @@ export default function TermsPage() {
               <strong>Reply STOP to opt out.</strong> You may receive a final
               message confirming your opt-out. No further program messages will
               be sent unless you opt in again. Opting out of texts does not
-              cancel your audit request; you may continue communicating with us
+              cancel your snapshot request; you may continue communicating with us
               by email.
             </p>
             <p>

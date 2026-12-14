@@ -17,7 +17,7 @@ export default function ThankYouPage() {
         title="Thank you for reaching out."
         lede="Dreki will review your message and the contact details you provided."
         primaryHref="/free-audit"
-        primaryLabel="Request a Free Audit"
+        primaryLabel="Request a Free Snapshot"
         secondaryHref="/"
         secondaryLabel="Return Home"
       >
@@ -77,7 +77,7 @@ export default function ThankYouPage() {
             },
             {
               href: "/free-audit",
-              label: "Free digital presence audit",
+              label: "Free digital presence snapshot",
               description: "A free review of how customers find you online.",
             },
           ]}

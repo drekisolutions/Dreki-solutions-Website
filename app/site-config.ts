@@ -30,7 +30,7 @@ export const siteConfig = {
   ),
   primaryAudience: "Owner-led small businesses",
   primaryAction: {
-    label: "Start with a free audit",
+    label: "Start with a free snapshot",
     href: "/free-audit",
   },
   meetingUrl: normalizeMeetingUrl(

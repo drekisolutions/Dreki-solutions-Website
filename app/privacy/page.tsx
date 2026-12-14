@@ -72,7 +72,7 @@ export default function PrivacyPage() {
               subscribe to the Dreki Dispatch newsletter, we may send you
               marketing emails about our services, tips, and offers. We store
               your email address, signup date, and the consent wording you
-              accepted. Email consent is separate from audit requests and
+              accepted. Email consent is separate from snapshot requests and
               text-message consent.
             </p>
             <p>
@@ -94,10 +94,10 @@ export default function PrivacyPage() {
 
           <section aria-labelledby="privacy-audit-title">
             <h2 id="privacy-audit-title">
-              Free audit requests and text messages
+              Free snapshot requests and text messages
             </h2>
             <p>
-              For digital presence audit requests, we collect the owner&apos;s
+              For digital presence snapshot requests, we collect the owner&apos;s
               first and last name, email address, company name, city, state,
               phone number, text-message consent choice, and Terms and Privacy
               Policy agreement. Requests are sent through Resend to Dreki&apos;s

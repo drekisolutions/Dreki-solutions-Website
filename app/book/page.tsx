@@ -35,7 +35,7 @@ export default function BookPage() {
         primaryHref="/contact#consultation"
         primaryLabel="Request a Call"
         secondaryHref="/free-audit"
-        secondaryLabel="Start with a Free Audit"
+        secondaryLabel="Start with a Free Snapshot"
       >
         <div className="launch-signal-panel">
           <span>Call focus</span>
@@ -114,7 +114,7 @@ export default function BookPage() {
         id="call-outcome"
         eyebrow="Expected outcome"
         title="Leave with a clearer next decision."
-        intro="The call may lead to a free audit, a social media plan, brand development work, or a conclusion that Dreki is not the right fit."
+        intro="The call may lead to a free snapshot, a social media plan, brand development work, or a conclusion that Dreki is not the right fit."
       >
         <div className="boundary-note launch-boundary-note">
           <strong>No automatic proposal</strong>

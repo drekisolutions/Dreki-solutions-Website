@@ -229,7 +229,7 @@ export default function SiteChrome({ children }: { children: ReactNode }) {
             <PageTurnLink href="/about">About</PageTurnLink>
             <PageTurnLink href="/contact">Contact</PageTurnLink>
             <PageTurnLink href="/free-audit">
-              Free Digital Presence Audit
+              Free Digital Presence Snapshot
             </PageTurnLink>
             <PageTurnLink href="/privacy">Privacy</PageTurnLink>
             <PageTurnLink href="/terms">Terms</PageTurnLink>

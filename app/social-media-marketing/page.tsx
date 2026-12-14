@@ -86,13 +86,13 @@ export default function SocialMediaMarketingPage() {
           <section aria-labelledby="social-media-start-title">
             <h2 id="social-media-start-title">How do I start?</h2>
             <p>
-              Start with a free digital presence audit. It is a free review of
-              your website, social accounts, and Google Business Profile, with a
-              written report on what to fix first. No purchase required.
+              Start with a free digital presence snapshot of your business. Get a quick
+              look at what customers see online and what to improve first.
+              A full audit is a separate, paid service.
             </p>
             <p>
               <a className="button button-primary" href="/free-audit">
-                Request your free audit
+                Request your free snapshot
               </a>
             </p>
           </section>

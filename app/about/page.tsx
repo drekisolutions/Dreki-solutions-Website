@@ -12,7 +12,7 @@ export const metadata: Metadata = metadataFromRegistry("/about");
 
 const principles = [
   {
-    title: "Start with the audit",
+    title: "Start with the snapshot",
     copy: "We look at how customers find you today before we recommend anything.",
   },
   {
@@ -53,11 +53,11 @@ export default function AboutPage() {
           </p>
           <p>
             Dreki does three things: social media marketing, brand development,
-            and a free digital presence audit. You approve the work before it
+            and a free digital presence snapshot. You approve the work before it
             goes out.
           </p>
           <a className="button button-primary" href="/free-audit">
-            Start with a free audit
+            Start with a free snapshot
           </a>
         </div>
       </section>
@@ -83,7 +83,7 @@ export default function AboutPage() {
         id="about-process"
         eyebrow="How Dreki works"
         title="From a first look to a steady presence."
-        intro="Every engagement starts with the free digital presence audit."
+        intro="Every engagement starts with the free digital presence snapshot."
         className="launch-section--contrast"
       >
         <LaunchWorkflow label="Dreki delivery process" steps={processSteps} />

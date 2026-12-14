@@ -11,7 +11,7 @@ import "./forge-theme.css";
 const defaultTitle =
   "Dreki Solutions | Social Media Marketing and Branding for Small Businesses";
 const defaultDescription =
-  "Dreki Solutions helps owner-led small businesses with social media marketing, brand development, and a free digital presence audit.";
+  "Dreki Solutions helps owner-led small businesses with social media marketing, brand development, and a free digital presence snapshot.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.siteUrl),

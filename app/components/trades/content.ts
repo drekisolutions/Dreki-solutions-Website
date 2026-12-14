@@ -26,14 +26,14 @@ export const services = [
     cta: "See branding options",
   },
   {
-    title: "Digital presence audit",
-    short: "Free audit",
-    copy: "A free review of your website, social accounts, and Google Business Profile, with a written report on what to fix first.",
+    title: "Digital presence snapshot",
+    short: "Free snapshot",
+    copy: "A quick look at how customers find, trust, and contact your business online. A full audit is a separate, paid service.",
     options: [],
     prices: [],
     node: 3,
     href: "#free-audit",
-    cta: "Request your free audit",
+    cta: "Request your free snapshot",
   },
 ] as const;
 

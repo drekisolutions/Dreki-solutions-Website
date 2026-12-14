@@ -89,12 +89,12 @@ function Hero() {
                   backgroundPosition: reduced ? "50% 50%" : foilPosition,
                 }}
               >
-                starting with a free audit
+                starting with a free snapshot
               </motion.span>
             </h1>
             <p className="forge-hero-lede">
               For owner-led small businesses: get found, look the part, and stay
-              in front of customers. Start with a free digital presence audit.
+              in front of customers. Start with a free digital presence snapshot of your business.
             </p>
             <div className="forge-actions">
               <motion.a
@@ -103,7 +103,7 @@ function Hero() {
                 href="#free-audit"
                 className="forge-button"
               >
-                Start with a free audit <ArrowUpRight size={18} />
+                Start with a free snapshot <ArrowUpRight size={18} />
               </motion.a>
               <motion.a
                 whileHover={{ scale: 1.02, y: -1 }}
@@ -124,7 +124,7 @@ function Hero() {
           <div
             className="forge-network"
             role="img"
-            aria-label="Dreki connects social media marketing, brand development, and a free digital presence audit. Scroll to assemble the network."
+            aria-label="Dreki connects social media marketing, brand development, and a free digital presence snapshot. Scroll to assemble the network."
           >
             <div className="forge-orbit forge-orbit-one" />
             <div className="forge-orbit forge-orbit-two" />
@@ -372,7 +372,7 @@ function HangingAudit() {
           <span className="forge-foil">More business.</span>
         </h2>
         <p>
-          Start with a free digital presence audit. See how customers find,
+          Start with a free digital presence snapshot of your business. See how customers find,
           trust, and contact your business—and where the experience could work
           harder for you.
         </p>
@@ -388,8 +388,8 @@ function HangingAudit() {
           </li>
         </ul>
         <p className="forge-audit-followup">Your request goes to Brett at Dreki. He’ll follow up by email to confirm
-          your business details and discuss the audit. You get practical recommendations;
-          any paid work is a separate decision. No purchase required.</p>
+          your business details and discuss the snapshot. You get practical recommendations.
+          A full audit is a separate, paid service. No purchase required for the snapshot.</p>
         <div className="forge-audit-note">
           <span className="forge-foil">
             Built for people
@@ -412,7 +412,7 @@ function HangingAudit() {
         >
           <div className="forge-tag-hole" aria-hidden="true" />
           <div className="forge-tag-heading">
-            <span>DREKI / BUSINESS AUDIT</span>
+            <span>DREKI / FREE SNAPSHOT</span>
             <span>COMPLIMENTARY</span>
           </div>
           <AuditForm />

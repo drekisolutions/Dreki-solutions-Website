@@ -17,11 +17,10 @@ export default function ContactPage() {
           <h1 id="contact-title">Tell us about your business.</h1>
           <p>
             Share where you are today and what you want help with: social
-            media, your brand, or a look at how you show up online. The free
-            audit is the best place to start.
+            media, your brand, or a look at how you show up online. The free snapshot is the best place to start.
           </p>
           <a className="button button-primary" href="/free-audit">
-            Request a Free Digital Presence Audit
+            Request a Free Digital Presence Snapshot
           </a>
         </div>
         <address className="contact-card">

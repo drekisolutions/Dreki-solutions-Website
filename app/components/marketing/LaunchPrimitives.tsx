@@ -182,9 +182,9 @@ type LaunchFinalCtaProps = {
 };
 
 export function LaunchFinalCta({
-  eyebrow = "Free digital presence business audit",
+  eyebrow = "Free digital presence snapshot",
   title = "See where your online presence can work harder.",
-  copy = "Find the gaps in how customers find, trust, and contact your business. Request your free digital presence audit. No purchase required.",
+  copy = "Find the gaps in how customers find, trust, and contact your business. Request your free digital presence snapshot. No purchase required.",
   href = siteConfig.primaryAction.href,
   label = siteConfig.primaryAction.label,
 }: LaunchFinalCtaProps) {

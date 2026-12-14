@@ -15,7 +15,7 @@ const routeExpectations = [
   },
   {
     path: "/free-audit",
-    title: "Free Website & Digital Presence Audit | Dreki Solutions",
+    title: "Free Digital Presence Snapshot | Dreki Solutions",
     h1: "See your business the way customers do.",
     indexable: true,
     socialImage: true,
@@ -24,7 +24,7 @@ const routeExpectations = [
     path: "/",
     title:
       "Social Media Marketing and Branding for Small Businesses | Dreki Solutions",
-    h1: "Social media marketing and brand development for small businesses, starting with a free audit",
+    h1: "Social media marketing and brand development for small businesses, starting with a free snapshot",
     indexable: true,
     socialImage: true,
   },
@@ -285,7 +285,7 @@ test("redirects retired agent, industry, product, and portfolio routes to the ho
   }
 });
 
-test("keeps primary navigation focused and makes the free audit the main action", async () => {
+test("keeps primary navigation focused and makes the free snapshot the main action", async () => {
   for (const expected of routeExpectations) {
     const markup = visibleMarkup((await fetchBuilt(expected.path)).body);
     const hrefs = tagsNamed(markup, "a").map((tag) =>
@@ -448,7 +448,7 @@ test("renders the three services, real audit fields, and honest unpublished arti
   for (const service of [
     "Social media marketing",
     "Brand development",
-    "Digital presence audit",
+    "Digital presence snapshot",
   ])
     assert.ok(text.includes(service));
   for (const retired of [
@@ -742,5 +742,15 @@ test("service checkout exposes the approved choice and commitment without tracki
       assert.match(markup, /type="checkbox"[^>]*required/);
     if (path.startsWith("/billing/cancel"))
       assert.ok(textContent(markup).includes("expired or is invalid"));
+  }
+});
+
+
+test("distinguishes the free snapshot from the paid full audit", async () => {
+  for (const path of ["/", "/free-audit", "/social-media-marketing", "/brand-development"]) {
+    const markup = visibleMarkup((await fetchBuilt(path)).body);
+    assert.match(markup, /free digital presence snapshot/i);
+    assert.match(markup, /a full audit is a separate, paid service/i);
+    assert.doesNotMatch(markup, /free (?:digital presence )?audit\b/i);
   }
 });

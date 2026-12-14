@@ -75,11 +75,10 @@ export default async function BlogArticle({ params }: Props) {
       <aside className="blog-article-cta">
         <h2>Put the next idea to work.</h2>
         <p>
-          See where your trade business could work better with a free digital
-          presence audit.
+          See where your trade business could work better with a free digital presence snapshot.
         </p>
         <Link className="button button-primary" href="/free-audit">
-          Start with a free audit ↗
+          Start with a free snapshot ↗
         </Link>
       </aside>
     </main>
