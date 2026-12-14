@@ -754,3 +754,12 @@ test("distinguishes the free snapshot from the paid full audit", async () => {
     assert.doesNotMatch(markup, /free (?:digital presence )?audit\b/i);
   }
 });
+
+test("offers the free snapshot by email when JavaScript is disabled", async () => {
+  for (const path of ["/", "/free-audit"]) {
+    const { body } = await fetchBuilt(path);
+    const fallback = body.split("<noscript>").slice(1).map((part) => part.split("</noscript>")[0]);
+    assert.ok(fallback.some((part) => part.includes("Free%20digital%20presence%20snapshot%20request") && part.includes("request your free snapshot by email")));
+    assert.doesNotMatch(body, /request your audit by email/i);
+  }
+});

@@ -102,7 +102,7 @@ export default function AuditForm() {
               <button className="button button-primary" type="submit">{status === "sending" ? "Sending your request…" : "Start with a free snapshot"}<span aria-hidden="true">↗</span></button>
             </fieldset>
             {status === "error" && <div ref={statusRef} tabIndex={-1} role="alert" className={styles.error}>{message} <a href="mailto:brett@dreki-solutions.ai?subject=Free%20digital%20presence%20audit%20request">Email Dreki</a></div>}
-            <noscript><p>Please enable JavaScript to submit this form, or <a href="mailto:brett@dreki-solutions.ai?subject=Free%20digital%20presence%20audit%20request">request your audit by email</a>.</p></noscript>
+            <noscript><p>Please enable JavaScript to submit this form, or <a href="mailto:brett@dreki-solutions.ai?subject=Free%20digital%20presence%20snapshot%20request">request your free snapshot by email</a>.</p></noscript>
           </form>
         </>
       )}
