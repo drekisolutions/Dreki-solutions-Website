@@ -1,3 +1,4 @@
+import { runInNewContext } from "node:vm";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
@@ -761,5 +762,46 @@ test("offers the free snapshot by email when JavaScript is disabled", async () =
     const fallback = body.split("<noscript>").slice(1).map((part) => part.split("</noscript>")[0]);
     assert.ok(fallback.some((part) => part.includes("Free%20digital%20presence%20snapshot%20request") && part.includes("request your free snapshot by email")));
     assert.doesNotMatch(body, /request your audit by email/i);
+  }
+});
+
+test("OpenAI Ads pixel is in the head and loads only after approval on marketing pages", async () => {
+  const { body } = await fetchBuilt("/");
+  const head = body.split("</head>")[0];
+  const tag = head.split('id="openai-ads-pixel"')[1];
+  assert.ok(tag, "bootstrap is not inside the head");
+  const code = tag.slice(tag.indexOf(">") + 1).split("</script>")[0];
+  function sandbox(pathname, saved) {
+    const appended = [];
+    const document = { createElement: () => ({}), head: { appendChild: (el) => appended.push(el) } };
+    const window = { location: { pathname }, localStorage: {
+      getItem: () => saved, setItem: (_key, value) => { saved = value; },
+    } };
+    runInNewContext(code, { window, document });
+    return { window, appended, saved: () => saved };
+  }
+
+  const fresh = sandbox("/free-audit", null);
+  assert.equal(fresh.appended.length, 0);
+  fresh.window.drekiAdMeasurement.set("decline");
+  assert.equal(fresh.appended.length, 0);
+  fresh.window.drekiAdMeasurement.set("allow");
+  assert.equal(fresh.saved(), "allow");
+  assert.equal(fresh.appended[0].src, "https://bzrcdn.openai.com/sdk/oaiq.min.js");
+  const q = fresh.window.oaiq.q;
+  assert.equal(q[0][0], "consent");
+  assert.equal(q[1][0], "init");
+  assert.equal(q[1][1].pixelId, "K6iwLbsMeVuJ82eNgCtXPE");
+  fresh.window.drekiAdMeasurement.set("allow");
+  assert.equal(fresh.appended.length, 1);
+  fresh.window.drekiAdMeasurement.set("decline");
+  assert.equal(q.at(-1)[0], "consent");
+  assert.equal(q.at(-1)[1], false);
+
+  assert.equal(sandbox("/", "allow").appended.length, 1);
+  for (const path of ["/billing/cancel", "/checkout/success", "/admin/blog", "/asgard"]) {
+    const excluded = sandbox(path, "allow");
+    excluded.window.drekiAdMeasurement.set("allow");
+    assert.equal(excluded.appended.length, 0, path);
   }
 });

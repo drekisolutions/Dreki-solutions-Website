@@ -1,5 +1,7 @@
 "use client";
 
+import AdMeasurementPreferences from "./AdMeasurementPreferences";
+
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { type ReactNode, useEffect, useRef, useState } from "react";
@@ -233,7 +235,7 @@ export default function SiteChrome({ children }: { children: ReactNode }) {
             </PageTurnLink>
             <PageTurnLink href="/privacy">Privacy</PageTurnLink>
             <PageTurnLink href="/terms">Terms</PageTurnLink>
-            <PageTurnLink href="/billing">Manage billing</PageTurnLink>
+            <a href="/billing">Manage billing</a>
             <PageTurnLink
               href="/#newsletter"
               onNavigate={() => {
@@ -243,7 +245,8 @@ export default function SiteChrome({ children }: { children: ReactNode }) {
             >
               Newsletter
             </PageTurnLink>
-            <PageTurnLink href="/admin/blog">Owner editor</PageTurnLink>
+            <a href="/admin/blog">Owner editor</a>
+            <AdMeasurementPreferences />
           </nav>
 
           <div className="footer-contact">

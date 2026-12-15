@@ -100,7 +100,7 @@ export default function TermsPage() {
             </p>
             <p>
               You may request cancellation at any time through{" "}
-              <Link href="/billing">Manage billing</Link>. Cancellation takes
+              <a href="/billing">Manage billing</a>. Cancellation takes
               effect at the end of the current paid monthly period, or, for a
               subscription with an earlier three-month commitment, no earlier
               than the end of that commitment. The confirmation shows your

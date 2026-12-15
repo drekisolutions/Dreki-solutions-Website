@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import AnalyticsGate from "./components/AnalyticsGate";
+import { openAiAdsBootstrap } from "./openai-ads-pixel";
 import SiteChrome from "./components/SiteChrome";
 import ForgeAtmosphere from "./components/ForgeAtmosphere";
 import { absoluteUrl, siteConfig } from "./site-config";
@@ -83,6 +84,9 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
+      <head>
+        <script id="openai-ads-pixel" dangerouslySetInnerHTML={{ __html: openAiAdsBootstrap }} />
+      </head>
       <body className="dreki-forge">
         <SiteChrome>{children}</SiteChrome>
         <ForgeAtmosphere />

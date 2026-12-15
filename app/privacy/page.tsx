@@ -22,6 +22,17 @@ export default function PrivacyPage() {
             choices available to you.
           </p>
 
+          <section id="ad-measurement-privacy" aria-labelledby="privacy-ad-measurement-title">
+            <h2 id="privacy-ad-measurement-title">Optional ChatGPT ad measurement</h2>
+            <p>
+              If you allow ad measurement, the OpenAI Ads pixel uses first-party
+              cookies and campaign identifiers to help us measure our ChatGPT ads.
+              It is off until you allow it. You can change your choice in Ad
+              measurement settings in the footer. This choice is separate from
+              consent to receive email or text messages.
+            </p>
+          </section>
+
           <section aria-labelledby="privacy-website-title">
             <h2 id="privacy-website-title">Website inquiries</h2>
             <p>
