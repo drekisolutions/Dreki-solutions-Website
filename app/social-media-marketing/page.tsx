@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { metadataFromRegistry } from "../content-registry";
-import { servicePricing, monthlyContentOptions } from "../service-pricing";
+import { monthlyContentOptions } from "../service-pricing";
 import "../service-pages.css";
 
 export const metadata: Metadata = metadataFromRegistry(
@@ -56,19 +56,15 @@ export default function SocialMediaMarketingPage() {
             aria-labelledby="social-media-cost-title"
           >
             <h2 id="social-media-cost-title">
-              Your investment for social media marketing
+              Let’s talk about your social media
             </h2>
             <div className="service-offer">
-              <p className="service-price">
-                <strong>{servicePricing.monthlyContent}</strong>,{" "}
-                {servicePricing.minimumTerm}.
-              </p>
               <p>
                 <Link
                   className="button button-primary"
-                  href="/checkout/social-media-marketing"
+                  href="/contact"
                 >
-                  Choose your monthly content
+                  Request a quote
                 </Link>
               </p>
             </div>

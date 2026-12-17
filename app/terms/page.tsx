@@ -80,21 +80,20 @@ export default function TermsPage() {
               Paid services and monthly subscriptions
             </h2>
             <p>
-              The business brand kit is $1,500 one time for a logo, colors,
-              type, and guidelines. Owner personal brand development is $750 one
-              time for positioning and a profile overhaul. Select the service
-              you intend to purchase. Brett will follow up by email to arrange
-              the work.
+              The business brand kit covers logo, colors, type, and guidelines.
+              Owner personal brand development covers positioning and a profile
+              overhaul. One-time fees are set out in your service agreement or
+              order confirmation.
             </p>
             <p>
-              Social media marketing and the monthly content retainer are each
-              $1,000 per month, billed monthly in advance, month to month with
+              Social media marketing and the monthly content retainer are
+              billed monthly in advance at the rate agreed at purchase, month to month with
               no minimum commitment. Each subscription renews monthly until
               canceled. Subscriptions purchased before December 8, 2026 keep
               the three-month commitment agreed at checkout.
             </p>
             <p>
-              For social media marketing, choose one monthly option at checkout:
+              For social media marketing, choose one monthly option when arranging service:
               30 static ad posts, or 20 posts and 8 videos. Content is posted
               after your approval.
             </p>
@@ -129,12 +128,11 @@ export default function TermsPage() {
             </p>
             <ul>
               <li>
-                <strong>Founding pilot:</strong> the first 3 clients pay $750 per
-                month for 90 days, with no minimum commitment.
+                <strong>Founding pilot:</strong> the agreed pilot rate applies for 90 days for the first 3 clients, with no minimum commitment.
               </li>
               <li>
                 <strong>Standard:</strong> after the pilot, or for clients after
-                the first 3, the fee is $1,000 per month, month to month, with
+                the first 3, the agreed standard rate applies month to month, with
                 no minimum commitment.
               </li>
               <li>
@@ -148,7 +146,7 @@ export default function TermsPage() {
               </li>
               <li>
                 <strong>Ad spend:</strong> you pay Meta directly for ad spend.
-                We recommend at least $500 per month. Ad spend is not included
+                Ad spend is not included
                 in our fee and is not refundable by Dreki Solutions.
               </li>
               <li>

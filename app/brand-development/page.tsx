@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { metadataFromRegistry } from "../content-registry";
-import { servicePricing } from "../service-pricing";
 import "../service-pages.css";
 
 export const metadata: Metadata = metadataFromRegistry("/brand-development");
@@ -29,50 +28,41 @@ export default function BrandDevelopmentPage() {
             aria-labelledby="brand-cost-title"
           >
             <h2 id="brand-cost-title">
-              Your investment for branding development
+              What’s included
             </h2>
             <div className="service-offer">
               <h3>Business brand kit</h3>
-              <p className="service-price">
-                <strong>{servicePricing.businessBrandKit}</strong>
-              </p>
               <p>Logo, colors, type, and guidelines.</p>
               <p>
                 <Link
                   className="button button-primary"
-                  href="/checkout/business-brand-kit"
+                  href="/contact"
                 >
-                  Choose the business brand kit
+                  Request a quote
                 </Link>
               </p>
             </div>
             <div className="service-offer">
               <h3>Owner personal brand development</h3>
-              <p className="service-price">
-                <strong>{servicePricing.ownerPersonalBrand}</strong>
-              </p>
               <p>Positioning and profile overhaul.</p>
               <p>
                 <Link
                   className="button button-primary"
-                  href="/checkout/owner-personal-brand"
+                  href="/contact"
                 >
-                  Choose owner brand development
+                  Request a quote
                 </Link>
               </p>
             </div>
             <div className="service-offer">
               <h3>Monthly content retainer</h3>
-              <p className="service-price">
-                <strong>{servicePricing.monthlyContent}</strong>,{" "}
-                {servicePricing.minimumTerm}.
-              </p>
+              <p>Ongoing content support to keep your brand consistent.</p>
               <p>
                 <Link
                   className="button button-primary"
-                  href="/checkout/monthly-content-retainer"
+                  href="/contact"
                 >
-                  Start the monthly retainer
+                  Request a quote
                 </Link>
               </p>
             </div>

@@ -1,11 +1,9 @@
 import { notFound } from "next/navigation";
 import { billingOffers, offerKey } from "@/lib/billing/catalog";
-import { checkoutReady } from "@/lib/billing/stripe";
-import CheckoutForm from "../CheckoutForm";
 import "../../service-pages.css";
 export const dynamic = "force-dynamic";
 export const metadata = {
-  title: "Service checkout",
+  title: "Service inquiry",
   robots: { index: false, follow: false },
 };
 export default async function CheckoutPage({
@@ -22,18 +20,9 @@ export default async function CheckoutPage({
         <article className="legal-document">
           <p className="eyebrow">Dreki / Your next move</p>
           <h1>{service.name}</h1>
-          <p className="service-price">
-            <strong>
-              {new Intl.NumberFormat("en-US", {
-                style: "currency",
-                currency: "USD",
-                maximumFractionDigits: 0,
-              }).format(service.amount / 100)}{" "}
-              {service.monthly ? "a month" : "one time"}
-            </strong>
-          </p>
           <p>{service.description}</p>
-          <CheckoutForm offer={offer} ready={checkoutReady()} />
+          <p>Tell us what your business needs and we’ll talk through the right next step.</p>
+          <p><a className="button button-primary" href="/contact">Request a quote</a></p>
         </article>
       </section>
     </main>

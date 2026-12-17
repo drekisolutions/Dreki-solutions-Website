@@ -391,7 +391,7 @@ test("renders exact contact details and preserves the complete governed lead for
   }
 });
 
-test("homepage service offers match the approved service-page prices and monthly choices", async () => {
+test("homepage and service pages retain deliverables without public prices", async () => {
   const cards = articleBlocksWithClass(
     visibleMarkup((await fetchBuilt("/")).body),
     "forge-service-card",
@@ -414,8 +414,6 @@ test("homepage service offers match the approved service-page prices and monthly
     for (const expected of [
       "30 static ad posts",
       "20 posts and 8 videos",
-      "$1,000 a month",
-      "no minimum",
     ])
       assert.ok(
         text.includes(expected),
@@ -428,19 +426,15 @@ test("homepage service offers match the approved service-page prices and monthly
   for (const text of brandTexts)
     for (const expected of [
       "Business brand kit",
-      "$1,500 one time",
       "Owner personal brand development",
-      "$750 one time",
       "Monthly content retainer",
-      "$1,000 a month",
-      "no minimum",
     ])
       assert.ok(
         text.includes(expected),
         `brand offer must include ${expected}`,
       );
   for (const text of [...socialTexts, ...brandTexts])
-    assert.doesNotMatch(text, /\$(595|250)\b/);
+    assert.doesNotMatch(text, /\$\s*\d/);
 });
 
 test("renders the three services, real audit fields, and honest unpublished articles", async () => {
@@ -709,7 +703,7 @@ test("SBA certification is visible in the shared footer and About content", asyn
   }
 });
 
-test("service checkout exposes the approved choice and commitment without tracking private billing links", async () => {
+test("old public checkout links offer an inquiry without tracking private billing links", async () => {
   for (const path of [
     "/checkout/social-media-marketing",
     "/checkout/monthly-content-retainer",
@@ -727,20 +721,11 @@ test("service checkout exposes the approved choice and commitment without tracki
       path,
     );
     assert.doesNotMatch(markup, /class=["'][^"']*mobile-sticky-cta/i, path);
-    if (path === "/checkout/social-media-marketing") {
-      const text = textContent(markup);
-      assert.ok(text.includes("30 static ad posts"));
-      assert.ok(text.includes("20 posts and 8 videos"));
-      assert.ok(text.includes("No minimum"));
-      assert.ok(!text.includes("$3,000"));
-      assert.ok(text.includes("month to month until canceled"));
-      assert.match(
-        markup,
-        /type="radio"[^>]+required|type="radio"[^>]*required/,
-      );
+    if (path.startsWith("/checkout/")) {
+      assert.match(markup, /href="\/contact"/);
+      assert.doesNotMatch(textContent(markup), /\$\s*\d/);
+      assert.doesNotMatch(markup, /type="radio"/);
     }
-    if (path.startsWith("/checkout/"))
-      assert.match(markup, /type="checkbox"[^>]*required/);
     if (path.startsWith("/billing/cancel"))
       assert.ok(textContent(markup).includes("expired or is invalid"));
   }

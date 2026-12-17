@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { servicePricing, monthlyContentOptions } from "./service-pricing";
+import { monthlyContentOptions } from "./service-pricing";
 
 export type PublicationStatus = "published" | "draft";
 export type IndexingStatus = "index" | "noindex";
@@ -75,7 +75,7 @@ export const contentRegistry = [
     slug: "social-media-marketing",
     title: "Social Media Marketing for Small Businesses",
     description:
-      `Choose ${monthlyContentOptions[0]} or ${monthlyContentOptions[1]} a month. ${servicePricing.monthlyContent}, ${servicePricing.minimumTerm}. Start with a free snapshot.`,
+      `Choose ${monthlyContentOptions[0]} or ${monthlyContentOptions[1]} a month. Start with a free snapshot.`,
     publicationStatus: "published",
     indexingStatus: "index",
     pageType: "service",
@@ -91,7 +91,7 @@ export const contentRegistry = [
     slug: "brand-development",
     title: "Brand Development for Small Businesses",
     description:
-      `Business brand kit: ${servicePricing.businessBrandKit}. Owner personal brand development: ${servicePricing.ownerPersonalBrand}. Monthly content retainer: ${servicePricing.monthlyContent}, ${servicePricing.minimumTerm}.`,
+      "Business brand kits, owner personal branding, and monthly content support for small businesses.",
     publicationStatus: "published",
     indexingStatus: "index",
     pageType: "service",

@@ -1,4 +1,4 @@
-import { servicePricing, monthlyContentOptions } from "../../service-pricing.ts";
+import { monthlyContentOptions } from "../../service-pricing.ts";
 
 export const services = [
   {
@@ -6,7 +6,6 @@ export const services = [
     short: "Social media",
     copy: "We plan, produce, and post your monthly social content after your approval.",
     options: monthlyContentOptions,
-    prices: [{ name: "Monthly content", amount: servicePricing.monthlyContent, term: servicePricing.minimumTerm }],
     node: 0,
     href: "/social-media-marketing",
     cta: "See monthly options",
@@ -15,12 +14,7 @@ export const services = [
     title: "Brand development",
     short: "Brand",
     copy: "Logo, colors, type, and guidelines for your business, or positioning and a profile overhaul for you as the owner.",
-    options: [],
-    prices: [
-      { name: "Business brand kit", amount: servicePricing.businessBrandKit, term: "" },
-      { name: "Owner personal brand development", amount: servicePricing.ownerPersonalBrand, term: "" },
-      { name: "Monthly content retainer", amount: servicePricing.monthlyContent, term: servicePricing.minimumTerm },
-    ],
+    options: ["Business brand kit", "Owner personal brand development", "Monthly content retainer"],
     node: 1,
     href: "/brand-development",
     cta: "See branding options",
@@ -30,7 +24,6 @@ export const services = [
     short: "Free snapshot",
     copy: "A quick look at how customers find, trust, and contact your business online. A full audit is a separate, paid service.",
     options: [],
-    prices: [],
     node: 3,
     href: "#free-audit",
     cta: "Request your free snapshot",
