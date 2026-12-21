@@ -57,17 +57,31 @@ export const contentRegistry = [
   {
     route: "/",
     slug: "home",
-    title: "Social Media Marketing and Branding for Small Businesses",
-    description:
-      "Dreki Solutions helps owner-led small businesses with social media marketing, brand development, and a free digital presence snapshot.",
+    title: "AI Revenue and Operations Partner for Contractors",
+    description: "Dreki Solutions helps commercial contractors, industrial services firms and distributors speed up quotes and follow-up. Start with a free Operations and Quote-Flow Snapshot.",
     publicationStatus: "published",
     indexingStatus: "index",
     pageType: "home",
-    audience: "Owner-led small businesses",
-    primaryIntent: "Start with a free snapshot",
-    relatedPages: ["/free-audit", "/social-media-marketing", "/brand-development"],
-    updatedDate: "2026-11-21",
+    audience: "Commercial contractors, industrial services firms and distributors",
+    primaryIntent: "Request a free snapshot",
+    relatedPages: ["/snapshot", "/about"],
+    updatedDate: "2026-12-21",
     structuredDataEligibility: ["organization", "service"],
+    socialImage: "/og.png",
+  },
+  {
+    route: "/snapshot",
+    slug: "snapshot",
+    title: "Free Operations and Quote-Flow Snapshot",
+    description: "Request a free 1-page Operations and Quote-Flow Snapshot from Dreki Solutions. See where inquiries, quotes and follow-up slow down.",
+    publicationStatus: "published",
+    indexingStatus: "index",
+    pageType: "conversion",
+    audience: "Commercial contractors, industrial services firms and distributors",
+    primaryIntent: "Request a free snapshot",
+    relatedPages: ["/", "/privacy", "/terms"],
+    updatedDate: "2026-12-21",
+    structuredDataEligibility: ["none"],
     socialImage: "/og.png",
   },
   {
@@ -214,17 +228,23 @@ export function getContentEntry(route: RegistryRoute) {
 
 export function metadataFromRegistry(route: RegistryRoute): Metadata {
   const entry = getContentEntry(route);
-  const image = entry.socialImage
-    ? [{ url: entry.socialImage, alt: `${entry.title} — Dreki Solutions` }]
+  const offer = route === "/" || route === "/snapshot";
+  const socialTitle = offer ? entry.title + " | Dreki Solutions" : entry.title;
+  const canonical = route === "/" ? "https://www.dreki-solutions.ai/" : route;
+  const socialImage = route === "/" ? "https://www.dreki-solutions.ai/og.png" : entry.socialImage;
+  const image = socialImage
+    ? [{ url: socialImage, width: 1200, height: 630, alt: offer ? "Dreki Solutions" : `${entry.title} | Dreki Solutions` }]
     : undefined;
 
   return {
+    // Preserve the trailing slash on the homepage when resolving absolute social URLs.
+    ...(route === "/" ? { metadataBase: null } : {}),
     title:
       entry.route === "/"
         ? { absolute: `${entry.title} | Dreki Solutions` }
         : entry.title,
     description: entry.description,
-    alternates: { canonical: entry.route },
+    alternates: { canonical },
     robots:
       entry.indexingStatus === "noindex"
         ? { index: false, follow: false }
@@ -232,15 +252,15 @@ export function metadataFromRegistry(route: RegistryRoute): Metadata {
     openGraph: {
       type: "website",
       siteName: "Dreki Solutions",
-      title: entry.title,
+      title: socialTitle,
       description: entry.description,
-      url: entry.route,
+      url: canonical,
       images: image,
     },
     twitter: {
-      title: entry.title,
+      title: socialTitle,
       description: entry.description,
-      images: entry.socialImage ? [entry.socialImage] : undefined,
+      images: socialImage ? [socialImage] : undefined,
     },
   };
 }

@@ -2,7 +2,7 @@ import { runInNewContext } from "node:vm";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
-import { journalTopics } from "../app/components/trades/content.ts";
+import { copy, service } from "../app/offer/copy.ts";
 
 const ORIGIN = "https://www.dreki-solutions.ai";
 
@@ -24,8 +24,15 @@ const routeExpectations = [
   {
     path: "/",
     title:
-      "Social Media Marketing and Branding for Small Businesses | Dreki Solutions",
-    h1: "Social media marketing and brand development for small businesses, starting with a free snapshot",
+      "AI Revenue and Operations Partner for Contractors | Dreki Solutions",
+    h1: "Faster quotes and steady follow-up for commercial contractors and industrial services companies.",
+    indexable: true,
+    socialImage: true,
+  },
+  {
+    path: "/snapshot",
+    title: "Free Operations and Quote-Flow Snapshot | Dreki Solutions",
+    h1: "Request your free Operations and Quote-Flow Snapshot.",
     indexable: true,
     socialImage: true,
   },
@@ -80,12 +87,7 @@ const routeExpectations = [
   },
 ];
 
-const primaryNavigation = [
-  "/social-media-marketing",
-  "/brand-development",
-  "/#journal",
-  "/about",
-];
+const primaryNavigation = ["/#how-it-works", "/#diagnostic", "/#capabilities", "/#faq", "/about"];
 
 const retiredRoutes = [
   "/agents",
@@ -138,10 +140,10 @@ function decodeHtml(value) {
     hellip: "…",
     ldquo: "“",
     lt: "<",
-    mdash: "—",
+    mdash: "\u2014",
     middot: "·",
     nbsp: " ",
-    ndash: "–",
+    ndash: "\u2013",
     quot: '"',
     rdquo: "”",
     rsquo: "’",
@@ -192,15 +194,6 @@ function tagsNamed(html, name) {
   return [...html.matchAll(new RegExp(`<${name}\\b[^>]*>`, "gi"))].map(
     (match) => match[0],
   );
-}
-
-function articleBlocksWithClass(html, className) {
-  return [...html.matchAll(/<article\b([^>]*)>([\s\S]*?)<\/article>/gi)]
-    .filter((match) => {
-      const attributes = attributesFor(`<article ${match[1]}>`);
-      return (attributes.get("class") ?? "").split(/\s+/).includes(className);
-    })
-    .map((match) => match[2]);
 }
 
 function canonicalFor(path) {
@@ -294,12 +287,12 @@ test("keeps primary navigation focused and makes the free snapshot the main acti
     );
 
     for (const route of primaryNavigation) {
-      assert.ok(hrefs.includes(route), `${expected.path} is missing ${route}`);
+      assert.ok(hrefs.includes(expected.path === "/" && route.startsWith("/#") ? route.slice(1) : route), `${expected.path} is missing ${route}`);
     }
 
     assert.ok(
-      hrefs.includes("/free-audit"),
-      `${expected.path} is missing the primary free-audit action`,
+      hrefs.includes(["/", "/snapshot"].includes(expected.path) ? "#snapshot" : "/snapshot"),
+      `${expected.path} is missing the primary snapshot action`,
     );
   }
 
@@ -391,21 +384,8 @@ test("renders exact contact details and preserves the complete governed lead for
   }
 });
 
-test("homepage and service pages retain deliverables without public prices", async () => {
-  const cards = articleBlocksWithClass(
-    visibleMarkup((await fetchBuilt("/")).body),
-    "forge-service-card",
-  );
-  const socialCard = cards.find((card) =>
-    textContent(card).includes("Social media marketing"),
-  );
-  const brandCard = cards.find((card) =>
-    textContent(card).includes("Brand development"),
-  );
-  assert.ok(socialCard);
-  assert.ok(brandCard);
+test("existing service pages retain deliverables without public prices", async () => {
   const socialTexts = [
-    textContent(socialCard),
     textContent(
       visibleMarkup((await fetchBuilt("/social-media-marketing")).body),
     ),
@@ -420,7 +400,6 @@ test("homepage and service pages retain deliverables without public prices", asy
         `social offer must include ${expected}`,
       );
   const brandTexts = [
-    textContent(brandCard),
     textContent(visibleMarkup((await fetchBuilt("/brand-development")).body)),
   ];
   for (const text of brandTexts)
@@ -437,85 +416,41 @@ test("homepage and service pages retain deliverables without public prices", asy
     assert.doesNotMatch(text, /\$\s*\d/);
 });
 
-test("renders the three services, real audit fields, and honest unpublished articles", async () => {
-  const markup = visibleMarkup((await fetchBuilt("/")).body);
+test("Offer 2 copy without public pricing, actions, order, fields and FAQ schema", async () => {
+  const { body } = await fetchBuilt("/");
+  const markup = visibleMarkup(body);
   const text = textContent(markup);
-  for (const service of [
-    "Social media marketing",
-    "Brand development",
-    "Digital presence snapshot",
-  ])
-    assert.ok(text.includes(service));
-  for (const retired of [
-    "Missed-call follow-up",
-    "Selected work",
-    "Try the inquiry demo",
-  ])
-    assert.equal(
-      text.toLowerCase().includes(retired.toLowerCase()),
-      false,
-      `retired homepage section returned: ${retired}`,
-    );
-  assert.match(markup, /dreki-network-mark\.webp/);
-  for (const name of [
-    "firstName",
-    "lastName",
-    "email",
-    "phone",
-    "company",
-    "city",
-    "state",
-    "termsAccepted",
-    "smsConsent",
-  ]) {
-    assert.ok(
-      [...tagsNamed(markup, "input"), ...tagsNamed(markup, "select")].some(
-        (tag) => attributesFor(tag).get("name") === name,
-      ),
-      `missing audit field ${name}`,
-    );
+  let position = -1;
+  for (const id of ["top","problem","how-it-works","diagnostic","retainer","capabilities","fit","about","faq","snapshot"]) {
+    const index = markup.indexOf('id="'+id+'"');
+    assert.ok(index > position, id);
+    position = index;
   }
-  const journal = articleBlocksWithClass(markup, "forge-journal-card");
-  assert.equal(journal.length, journalTopics.length);
-  for (const topic of journalTopics) {
-    const card = journal.find((candidate) =>
-      textContent(candidate).includes(topic.title),
-    );
-    assert.ok(card, `missing blog card: ${topic.title}`);
-    const links = tagsNamed(card, "a").map(attributesFor);
-    if (topic.href) {
-      assert.match(textContent(card), /Read article/);
-      assert.ok(links.some((link) => link.get("href") === topic.href));
-    } else {
-      assert.match(textContent(card), /Coming soon/);
-      assert.equal(
-        links.length,
-        0,
-        "unpublished posts must not link to fake articles",
-      );
-    }
+  const check = value => {
+    if (typeof value === "string") assert.ok(text.includes(value), value);
+    else Object.values(value).forEach(check);
+  };
+  check(copy);
+  assert.match(text, /\$10M to \$50M/);
+  assert.doesNotMatch(text.replaceAll("$10M to $50M", ""), /\$\s*\d|\bUSD\b|bank transfer|credited in full/i);
+  assert.doesNotMatch(body, /\$3,?500|\$10,?000|"(?:price|priceCurrency|priceSpecification)"\s*:/i);
+  assert.doesNotMatch(text, /small businesses|social media marketing and brand development|\$1,000 a month|\$1,500|\$750|coming soon|manage billing|owner editor|[\u2013\u2014]/i);
+  assert.ok((text.match(/Request a free snapshot/g) ?? []).length >= 5);
+  assert.equal(tagsNamed(markup, "details").length, 8);
+  const schemas = Array.from(body.matchAll(/<script[^>]+type="application\/ld\+json"[^>]*>(.*?)<\/script>/gs), m => JSON.parse(m[1]));
+  assert.deepEqual(schemas.find(s => s["@type"] === "Service"), service);
+  assert.ok(schemas.some(s => s["@type"] === "Organization" && s["@id"] === service.provider["@id"]));
+  assert.doesNotMatch(JSON.stringify(schemas), /"(aggregateRating|review|award|foundingDate|streetAddress|numberOfEmployees|sameAs)":/);
+  const questions = schemas.find(s => s["@type"] === "FAQPage").mainEntity;
+  assert.deepEqual(questions.map(q => ({question:q.name,answer:q.acceptedAnswer.text})),copy.faq.questions);
+  for (const path of ["/", "/snapshot"]) {
+    const page = visibleMarkup((await fetchBuilt(path)).body);
+    const names = [...tagsNamed(page,"input"),...tagsNamed(page,"textarea")].map(t => attributesFor(t).get("name")).sort();
+    assert.deepEqual(names, ["firstName","lastName","email","company","website","phone","bottleneck","company_url_confirm","termsAccepted"].sort());
+    assert.doesNotMatch(textContent(page), /[\u2013\u2014]/);
   }
-  assert.ok(
-    tagsNamed(markup, "a").some(
-      (tag) => attributesFor(tag).get("href") === "#free-audit",
-    ),
-  );
 });
 
-test("uses the requested ember actions and foil styling", async () => {
-  const styles = await readFile(
-    new URL("../app/globals.css", import.meta.url),
-    "utf8",
-  );
-  const trades = await readFile(
-    new URL("../app/components/trades/trades.css", import.meta.url),
-    "utf8",
-  );
-  assert.match(styles, /--ember:\s*#b6532b/i);
-  assert.match(styles, /\.button-primary\s*\{[^}]*background:var\(--ember\)/is);
-  assert.match(trades, /\.forge-foil[^}]*background-clip:\s*text/is);
-  assert.match(trades, /prefers-reduced-motion:\s*reduce/);
-});
 test("publishes only indexable routes in sitemap and protects utility paths in robots", async () => {
   const sitemap = await fetchBuilt("/sitemap.xml");
   assert.equal(sitemap.status, 200);
@@ -621,6 +556,7 @@ test("keeps unsupported claims and retired product names out of public copy", as
       visibleMarkup((await fetchBuilt(expected.path)).body),
     ).toLowerCase();
 
+    assert.doesNotMatch(text, /lead\s+generation/i);
     for (const claim of forbiddenPublicClaims) {
       assert.equal(
         text.includes(claim),
@@ -733,7 +669,7 @@ test("old public checkout links offer an inquiry without tracking private billin
 
 
 test("distinguishes the free snapshot from the paid full audit", async () => {
-  for (const path of ["/", "/free-audit", "/social-media-marketing", "/brand-development"]) {
+  for (const path of ["/free-audit", "/social-media-marketing", "/brand-development"]) {
     const markup = visibleMarkup((await fetchBuilt(path)).body);
     assert.match(markup, /free digital presence snapshot/i);
     assert.match(markup, /a full audit is a separate, paid service/i);
@@ -742,7 +678,7 @@ test("distinguishes the free snapshot from the paid full audit", async () => {
 });
 
 test("offers the free snapshot by email when JavaScript is disabled", async () => {
-  for (const path of ["/", "/free-audit"]) {
+  for (const path of ["/free-audit"]) {
     const { body } = await fetchBuilt(path);
     const fallback = body.split("<noscript>").slice(1).map((part) => part.split("</noscript>")[0]);
     assert.ok(fallback.some((part) => part.includes("Free%20digital%20presence%20snapshot%20request") && part.includes("request your free snapshot by email")));

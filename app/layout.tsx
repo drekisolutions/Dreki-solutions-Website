@@ -2,17 +2,18 @@ import type { Metadata, Viewport } from "next";
 import AnalyticsGate from "./components/AnalyticsGate";
 import { openAiAdsBootstrap } from "./openai-ads-pixel";
 import SiteChrome from "./components/SiteChrome";
-import ForgeAtmosphere from "./components/ForgeAtmosphere";
+import { getContentEntry } from "./content-registry";
 import { absoluteUrl, siteConfig } from "./site-config";
 import "@fontsource-variable/cinzel/wght.css";
 import "@fontsource-variable/inter/wght.css";
 import "./globals.css";
 import "./forge-theme.css";
+import "./offer/offer.css";
 
 const defaultTitle =
-  "Dreki Solutions | Social Media Marketing and Branding for Small Businesses";
+  getContentEntry("/").title + " | Dreki Solutions";
 const defaultDescription =
-  "Dreki Solutions helps owner-led small businesses with social media marketing, brand development, and a free digital presence snapshot.";
+  getContentEntry("/").description;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.siteUrl),
@@ -25,7 +26,7 @@ export const metadata: Metadata = {
   authors: [{ name: "Dreki Solutions LLC", url: siteConfig.siteUrl }],
   creator: "Dreki Solutions LLC",
   publisher: "Dreki Solutions LLC",
-  category: "Marketing",
+  category: "Business services",
   icons: {
     icon: "/favicon.png",
     shortcut: "/favicon.png",
@@ -63,6 +64,13 @@ export const viewport: Viewport = {
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "Organization",
+  "@id": absoluteUrl("/#organization"),
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Manitou Beach",
+    addressRegion: "MI",
+    addressCountry: "US",
+  },
   name: siteConfig.legalName,
   url: absoluteUrl("/"),
   logo: absoluteUrl("/brand/dreki-icon-1024.webp"),
@@ -89,7 +97,6 @@ export default function RootLayout({
       </head>
       <body className="dreki-forge">
         <SiteChrome>{children}</SiteChrome>
-        <ForgeAtmosphere />
         <AnalyticsGate cloudflareToken={analyticsToken} />
         <script
           type="application/ld+json"

@@ -17,9 +17,13 @@ export default function AdMeasurementPreferences() {
     const api = control();
     const isPublic = api?.available() ?? false;
     if (isPublic) api?.sync();
-    setAvailable(isPublic);
-    setChoice(api?.get() ?? null);
-    setOpen(isPublic && !api?.get() && new URLSearchParams(window.location.search).has("oppref"));
+    const frame = window.requestAnimationFrame(() => {
+      const saved = api?.get() ?? null;
+      setAvailable(isPublic);
+      setChoice(saved);
+      setOpen(isPublic && !saved && new URLSearchParams(window.location.search).has("oppref"));
+    });
+    return () => window.cancelAnimationFrame(frame);
   }, [pathname]);
   if (!available) return null;
   function choose(value: Choice) {

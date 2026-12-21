@@ -8,10 +8,13 @@ import { type ReactNode, useEffect, useRef, useState } from "react";
 import { contact, navigation } from "../site-data";
 import { siteConfig } from "../site-config";
 import PageTurnLink from "./PageTurnLink";
-import { ForgeMotionControl } from "./ForgeAtmosphere";
+import ForgeAtmosphere, { ForgeMotionControl } from "./ForgeAtmosphere";
 
 export default function SiteChrome({ children }: { children: ReactNode }) {
   const pathname = usePathname();
+  const offer = pathname === "/" || pathname === "/snapshot";
+  const action = offer ? "#snapshot" : "/snapshot";
+  const navHref = (href: string) => pathname === "/" && href.startsWith("/#") ? href.slice(1) : href;
   const [menuOpen, setMenuOpen] = useState(false);
   const [auditVisible, setAuditVisible] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
@@ -87,6 +90,7 @@ export default function SiteChrome({ children }: { children: ReactNode }) {
           <ForgeMotionControl />
         </div>
         {children}
+        <ForgeAtmosphere />
       </>
     );
 
@@ -101,6 +105,7 @@ export default function SiteChrome({ children }: { children: ReactNode }) {
           className="brand-link"
           href="/"
           aria-label="Dreki Solutions home"
+          onNavigate={() => setMenuOpen(false)}
         >
           <Image
             src="/brand/dreki-logo-horizontal-768.webp"
@@ -116,7 +121,7 @@ export default function SiteChrome({ children }: { children: ReactNode }) {
           <nav className="desktop-nav" aria-label="Main navigation">
             {navigation.map((item) => (
               <PageTurnLink
-                href={item.href}
+                href={navHref(item.href)}
                 key={item.href}
                 aria-current={pathname === item.href ? "page" : undefined}
               >
@@ -126,13 +131,12 @@ export default function SiteChrome({ children }: { children: ReactNode }) {
           </nav>
           <PageTurnLink
             className="header-cta"
-            href={
-              pathname === "/" ? "#free-audit" : siteConfig.primaryAction.href
-            }
+            href={action}
+            onNavigate={() => setMenuOpen(false)}
           >
-            {siteConfig.primaryAction.label}
+            Request a free snapshot
           </PageTurnLink>
-          <ForgeMotionControl />
+          {!offer && <ForgeMotionControl />}
           <button
             ref={menuButtonRef}
             className="menu-toggle"
@@ -160,14 +164,13 @@ export default function SiteChrome({ children }: { children: ReactNode }) {
         aria-hidden={!menuOpen}
         inert={!menuOpen}
       >
-        {navigation.map((item, index) => (
+        {navigation.map((item) => (
           <PageTurnLink
-            href={item.href}
+            href={navHref(item.href)}
             key={item.href}
             aria-current={pathname === item.href ? "page" : undefined}
             onNavigate={() => setMenuOpen(false)}
           >
-            <span>{String(index + 1).padStart(2, "0")}</span>
             {item.label}
           </PageTurnLink>
         ))}
@@ -175,24 +178,14 @@ export default function SiteChrome({ children }: { children: ReactNode }) {
 
       {children}
 
-      {!/^\/(billing|checkout)(\/|$)/.test(pathname) && (
-        <PageTurnLink
-          className={`mobile-sticky-cta${auditVisible && (pathname === "/" || pathname === "/free-audit") ? " is-hidden" : ""}`}
-          href={
-            pathname === "/free-audit"
-              ? "#audit-request"
-              : pathname === "/"
-                ? "#audit-request"
-                : siteConfig.primaryAction.href
-          }
-          onNavigate={() => {
-            if (pathname === "/free-audit") {
-              document.getElementById("audit-request")?.scrollIntoView();
-            }
-          }}
-        >
+      {!offer && <ForgeAtmosphere />}
+      {pathname === "/free-audit" && (
+        <PageTurnLink className={`mobile-sticky-cta${auditVisible ? " is-hidden" : ""}`} href="#audit-request">
           {siteConfig.primaryAction.label}
         </PageTurnLink>
+      )}
+      {!offer && pathname !== "/free-audit" && !/^\/(billing|checkout)(\/|$)/.test(pathname) && (
+        <PageTurnLink className="mobile-sticky-cta" href={action}>Request a free snapshot</PageTurnLink>
       )}
 
       <footer className="site-footer">
@@ -208,58 +201,29 @@ export default function SiteChrome({ children }: { children: ReactNode }) {
               />
             </PageTurnLink>
             <p>
-              Social media marketing and brand development for small businesses.
+              AI Revenue and Operations Partner for commercial contractors, industrial services firms and distributors.
             </p>
             <p className="footer-certification">
               SBA-certified Service-Disabled Veteran-Owned Small Business
               (SDVOSB)
             </p>
-            <span>Your craft. Our code. A better-connected business.</span>
+            <span>Manitou Beach, Michigan</span>
           </div>
 
           <nav className="footer-nav" aria-label="Footer navigation">
-            <p>Services</p>
-            {navigation.map((item) => (
-              <PageTurnLink href={item.href} key={item.href}>
-                {item.label}
-              </PageTurnLink>
-            ))}
-          </nav>
-
-          <nav className="footer-nav" aria-label="Company navigation">
-            <p>Company</p>
+            <PageTurnLink href={action}>Free snapshot</PageTurnLink>
             <PageTurnLink href="/about">About</PageTurnLink>
             <PageTurnLink href="/contact">Contact</PageTurnLink>
-            <PageTurnLink href="/free-audit">
-              Free Digital Presence Snapshot
-            </PageTurnLink>
+          </nav>
+          <nav className="footer-nav" aria-label="Company navigation">
+            <PageTurnLink href="/blog">Blog</PageTurnLink>
             <PageTurnLink href="/privacy">Privacy</PageTurnLink>
             <PageTurnLink href="/terms">Terms</PageTurnLink>
-            <a href="/billing">Manage billing</a>
-            <PageTurnLink
-              href="/#newsletter"
-              onNavigate={() => {
-                if (pathname === "/")
-                  window.dispatchEvent(new Event("dreki-open-newsletter"));
-              }}
-            >
-              Newsletter
-            </PageTurnLink>
-            <a href="/admin/blog">Owner editor</a>
             <AdMeasurementPreferences />
           </nav>
-
           <div className="footer-contact">
-            <p>Start a conversation</p>
             <a href={`mailto:${contact.email}`}>{contact.email}</a>
             <a href={contact.phoneHref}>{contact.phoneDisplay}</a>
-            <PageTurnLink
-              href={
-                pathname === "/" ? "#free-audit" : siteConfig.primaryAction.href
-              }
-            >
-              {siteConfig.primaryAction.label}
-            </PageTurnLink>
           </div>
         </div>
 

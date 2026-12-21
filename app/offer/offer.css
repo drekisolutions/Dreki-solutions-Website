@@ -1,0 +1,157 @@
+body.dreki-forge:has(.offer) {
+  --obsidian: #0b0c0e;        /* page background */
+  --panel: #121213;           /* cards, form panel, FAQ rows */
+  --gold: #c9a45e;            /* Forge Gold: rules, icons, secondary accents */
+  --gold-bright: #d8b15a;     /* hover and focus accents */
+  --gold-pale: #f3d78c;       /* highlighted words in headings, small labels */
+  --copper: #c87949;          /* small accents, step numbers */
+  --ember: #b6532b;           /* primary button background */
+  --glacial: #a7e0f3;         /* links and info accents only, used sparingly */
+  --ivory: #eeede7;           /* main text */
+  --ivory-muted: #b6afa0;     /* secondary text (check contrast, see section 10) */
+  --line: rgba(201, 164, 94, 0.19);
+  --line-soft: rgba(201, 164, 94, 0.09);
+  --font-display: "Cinzel Variable", Georgia, serif;
+  --font-body: "Inter Variable", Arial, sans-serif;
+}
+
+body.dreki-forge:has(.offer) {
+  background: var(--obsidian);
+  color: var(--ivory);
+  font: 400 16px/1.65 var(--font-body);
+  padding-bottom: 0;
+}
+body:has(.offer) :is(a, button, summary, input, textarea, [tabindex], section) { scroll-margin-block: 105px 20px }
+body:has(.offer) :focus-visible, .offer :is([role=alert],[role=status]):focus {
+  outline: 3px solid var(--gold-pale) !important;
+  outline-offset: 4px;
+}
+body:has(.offer) :is(.site-header,.site-footer,.mobile-menu) {
+  background:var(--obsidian); border-color:var(--line); box-shadow:none;
+}
+body:has(.offer) .header-divider {display:none}
+body:has(.offer) .site-header {gap:8px;padding:10px 4%;min-height:68px}
+body:has(.offer) .brand-link img {width:clamp(96px,28vw,184px)}
+body:has(.offer) .brand-link {min-height:44px;display:flex;align-items:center}
+body:has(.offer) .header-right {gap:8px}
+body:has(.offer) .mobile-menu {top:68px}
+body.dreki-forge .mobile-menu a {display:block;font:500 23px/1.25 var(--font-inter)}
+body:has(.offer) .menu-toggle {border-color:var(--gold);background:none;box-shadow:none;border-radius:5px}
+body:has(.offer) :is(.site-footer a, .desktop-nav a, .ad-measurement-toggle) {
+  display:inline-flex;align-items:center;min-height:44px;min-width:44px;
+  font:500 14px/1.5 var(--font-body);color:var(--ivory);letter-spacing:0;text-transform:none;
+}
+body:has(.offer) .footer-brand img {width:164px}
+body:has(.offer) .site-footer :is(p,span) {font:400 14px/1.65 var(--font-body);color:var(--ivory-muted);text-transform:none;letter-spacing:0}
+body:has(.offer) .footer-main {align-items:start}
+body:has(.offer) .footer-nav {gap:2px}
+body:has(.offer) .site-footer {padding-block:48px 26px}
+body:has(.offer) :is(.footer-nav,.footer-contact) a:hover {color:var(--gold-pale)}
+body:has(.offer) .skip-link {min-height:44px}
+.offer {overflow:clip;background:var(--obsidian)}
+.offer :is(h1,h2,h3,p,ul) {margin:0;padding:0;max-width:none;color:inherit;text-transform:none}
+.offer :is(h1,h2) {font:500 clamp(28px,3.2vw,48px)/1.18 var(--font-display);letter-spacing:-.035em;text-wrap:balance}
+.offer h3 {font:600 20px/1.35 var(--font-body);letter-spacing:-.02em}
+.offer p,.offer li {font:400 16px/1.7 var(--font-body);color:var(--ivory-muted);letter-spacing:0}
+.offer p + p,.offer h3+p,.offer h2+p,.offer h1+p {margin-top:16px}
+.offer :is(section,.closing) {width:min(90%,1240px);margin:auto;padding:clamp(54px,6vw,94px) 0;border-bottom:1px solid var(--line)}
+.offer .kicker,.offer .step {
+  display:flex;gap:12px;align-items:center;color:var(--gold-pale);
+  font:600 clamp(10px,1vw,12px)/1.5 var(--font-body);letter-spacing:.14em;margin-bottom:20px;
+}
+.offer .kicker:before {content:"";display:block;width:26px;height:1px;background:var(--gold)}
+.offer a {display:inline-flex;align-items:center;gap:10px;min-height:44px;color:var(--glacial);font-weight:550}
+.offer a:hover {color:var(--gold-pale)}
+.offer a svg {width:17px}
+body.dreki-forge:has(.offer) :is(.request,.header-cta) {
+  display:inline-flex;align-items:center;justify-content:center;gap:16px;cursor:pointer;
+  min-height:50px;padding:12px 20px;border-radius:5px;border:1px solid #c9a45e77;
+  background:color-mix(in srgb,var(--ember) 78%,#8b280b);
+  color:var(--ivory);font:650 15px/1.3 var(--font-body);text-transform:none;letter-spacing:0;
+  box-shadow:none;text-shadow:none;transition:background-color .15s;
+}
+body.dreki-forge:has(.offer) :is(.request,.header-cta):hover {
+  background:color-mix(in srgb,var(--ember) 83%,#8b280b);border-color:var(--gold-bright);transform:none;
+}
+body.dreki-forge:has(.offer) .header-cta {font-size:clamp(10px,3vw,14px);min-height:44px;padding:8px clamp(7px,2vw,18px)}
+.offer #top {position:relative;isolation:isolate;display:grid;padding:clamp(38px,6vw,98px) 0 0}
+.offer #top:before {content:"";position:absolute;inset:0 -25% 0 0;background:url('/brand/dreki-lattice-backdrop.webp') right center/cover;opacity:.09;z-index:-2;mask-image:linear-gradient(90deg,transparent,#000)}
+.offer #top h1 {font-size:clamp(21px,6.1vw,43px);line-height:1.19;letter-spacing:-.04em}
+.offer .pitch>h1+p {color:var(--ivory);max-width:63ch;line-height:1.6;font-size:clamp(16px,1.24vw,19px);margin-top:22px}
+.offer .actions,.offer .closing {display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px}
+.offer .actions {margin-top:26px}
+.offer .fine {font-size:14px;line-height:1.55;margin:14px 0 0}
+.offer .trust {grid-column:1/-1;display:flex;align-items:center;gap:14px;padding:22px 0;border-top:1px solid var(--line);margin-top:clamp(30px,5vw,78px);font-size:14px}
+.offer .trust svg,.offer .tile>svg,.offer li svg {color:var(--gold);flex:none}
+.emblem {position:relative;color:var(--gold);aspect-ratio:1;width:min(70%,320px);margin:30px auto 0;background:radial-gradient(circle,#c879491a,transparent 70%)}
+.emblem svg {display:block;width:100%;height:100%}
+.emblem img {position:absolute;width:55%;top:22.5%;left:22.5%;height:auto}
+.offer-heading {max-width:880px;margin-bottom:32px}
+.offer .tiles,.offer .comparison,.offer #about,.offer #faq,.offer #snapshot {display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+.offer .tile,.offer details {background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:clamp(20px,2.25vw,36px)}
+.offer .tile>svg {margin-bottom:22px;width:28px;height:28px}
+.offer .step {font-family:var(--font-body);font-size:13px;color:var(--gold-pale)}
+.offer .step span {font:600 17px var(--font-display)}
+.offer .step:before {content:"";width:7px;height:7px;transform:rotate(45deg);background:var(--copper)}
+.offer .tile p+a,.offer #about a {margin-top:22px}
+.offer .note {margin:28px 0 0;color:var(--ivory);padding-left:18px;border-left:2px solid var(--gold)}
+.offer #diagnostic > .request {margin-top:24px}
+.offer ul {list-style:none;margin-top:18px}
+.offer li {display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line-soft)}
+.offer li svg {width:18px;margin-top:2px}
+.offer .capability {padding:24px 0;border-top:1px solid var(--line)}
+.offer details {padding:0 20px;margin-bottom:10px}
+.offer summary {display:flex;justify-content:space-between;align-items:center;gap:18px;cursor:pointer;font-weight:550;padding:18px 0}
+.offer summary::-webkit-details-marker {display:none}
+.offer summary:after {content:"+";color:var(--gold-pale);font-size:24px}
+.offer details[open] summary:after {content:"−"}
+.offer details p {padding-bottom:22px}
+.offer .closing {justify-content:space-between;border:0;padding-block:38px}
+.offer .closing p {font-size:19px;color:var(--ivory)}
+.offer fieldset {display:grid;grid-template-columns:minmax(0,1fr);gap:20px 16px;margin:20px 0 0;border:0;padding:0;min-width:0}
+.offer .wide {grid-column:1/-1}
+.offer label {display:block;font:500 15px/1.5 var(--font-body);color:var(--ivory)}
+.offer label span {color:var(--gold-pale)}
+body.dreki-forge .offer #snapshot form fieldset :is(input:not([type=checkbox]),textarea) {
+  display:block;margin-top:7px;min-height:46px;width:100%;padding:10px 12px;resize:vertical;
+  background:var(--obsidian);color:var(--ivory);border:1px solid #99845d;box-shadow:none;border-radius:4px;font:400 16px/1.5 var(--font-body)
+}
+.offer .agreement {display:flex;align-items:center;gap:10px}
+.offer .agreement input {appearance:none;flex:none;width:44px;height:44px;margin:0;display:grid;place-items:center;cursor:pointer}
+.offer .agreement input:before {content:"";display:grid;place-items:center;width:22px;height:22px;border:1px solid var(--gold);border-radius:4px;background:var(--obsidian)}
+.offer .agreement input:checked:before {content:"✓";background:var(--gold-pale);color:var(--obsidian)}
+.offer .agreement a {min-width:44px;text-decoration:underline;text-underline-offset:3px}
+.offer .trap {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.offer form .fine:first-child {margin:0}
+.offer form .fine:last-child {text-align:center}
+.offer [role=alert] {padding:16px;border:1px solid var(--gold);margin-bottom:20px}
+.offer [role=alert] a {display:flex;overflow-wrap:anywhere;font-size:14px}
+.offer small {display:block;color:#ffc499;margin-top:6px}
+.offer .request:disabled {cursor:wait}
+@media (max-width:560px) {
+  .offer .actions {display:grid;gap:6px;text-align:center}
+  .offer .actions a {justify-content:center}
+  .offer #top .fine {text-align:center}
+  .offer .trust {align-items:flex-start}
+  .offer .emblem {display:none}
+  .offer #top:before {opacity:.15}
+  .offer .tile {padding:18px}
+}
+@media (min-width:768px) {
+  .offer .tiles,.offer .comparison,.offer fieldset {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .offer .capability {display:grid;grid-template-columns:1fr 1.7fr;gap:30px}
+  .offer .capability p {margin:0}
+  .offer #top {grid-template-columns:1.55fr 1fr;gap:0 3%;align-items:center}
+  .offer #top h1 {font-size:clamp(30px,3.6vw,53px)}
+  .offer .emblem {width:100%;margin:0}
+}
+@media (min-width:1024px) {
+  .offer .tiles {grid-template-columns:repeat(3,minmax(0,1fr))}
+  .offer #about,.offer #faq,.offer #snapshot {grid-template-columns:1fr 1.42fr;align-items:start;gap:6%}
+  body:has(.offer) .header-right {gap:3vw}
+  body:has(.offer) .site-header {padding-inline:max(5%,calc((100vw - 1240px)/2));min-height:82px}
+}
+@media (prefers-reduced-motion:reduce) {
+  html:has(.offer) {scroll-behavior:auto}
+  body:has(.offer) *,body:has(.offer) *::before,body:has(.offer) *::after {animation:none!important;transition:none!important}
+}
