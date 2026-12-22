@@ -16,7 +16,7 @@ export default function SiteChrome({ children, serviceLinks }: { children: React
   const pathname = usePathname();
   const giveaway = pathname === "/food-makers-giveaway";
   const footerEmail = giveaway ? giveawayEmail : contact.email;
-  const offer = pathname === "/" || pathname === "/snapshot" || pathname.startsWith("/marketing/");
+  const offer = pathname === "/" || pathname === "/snapshot" || pathname === "/watch" || pathname.startsWith("/marketing/");
   const action = offer ? "#snapshot" : "/snapshot";
   const navHref = (href: string) => pathname === "/" && href.startsWith("/#") ? href.slice(1) : href;
   // Keep time-limited links out of cached HTML. Refresh open and restored tabs.

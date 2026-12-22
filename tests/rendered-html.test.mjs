@@ -50,6 +50,13 @@ const routeExpectations = [
     socialImage: true,
   },
   {
+    path: "/watch",
+    title: "Watch a Brand Get Built in 74 Seconds | Dreki Solutions",
+    h1: "Can customers find you? Would they know you?",
+    indexable: true,
+    socialImage: true,
+  },
+  {
     path: "/social-media-marketing",
     title: "Social Media Marketing for Small Businesses | Dreki Solutions",
     h1: "Social media marketing for small businesses",
@@ -314,7 +321,7 @@ test("keeps primary navigation focused and makes the free snapshot the main acti
     }
 
     assert.ok(
-      hrefs.includes((["/", "/snapshot"].includes(expected.path) || expected.path.startsWith("/marketing/")) ? "#snapshot" : "/snapshot"),
+      hrefs.includes((["/", "/snapshot", "/watch"].includes(expected.path) || expected.path.startsWith("/marketing/")) ? "#snapshot" : "/snapshot"),
       `${expected.path} is missing the primary snapshot action`,
     );
   }
@@ -777,6 +784,30 @@ test("five distinct marketing pages link from home and match their visible servi
     assert.ok(tagsNamed(markup, "form").some(tag => attributesFor(tag).get("action") === "/api/snapshot-requests"));
     assert.ok(tagsNamed(body, "meta").map(attributesFor).some(tag => tag.get("name")==="description" && tag.get("content")===page.description));
   }
+});
+
+test("video page serves its media, transcript, schema and snapshot form", async () => {
+  const { body } = await fetchBuilt("/watch");
+  const markup = visibleMarkup(body);
+  const text = textContent(markup);
+  const main = markup.match(/<main\b[\s\S]*?<\/main>/i)?.[0] ?? "";
+  const media = [
+    ...tagsNamed(main, "source").map(tag => attributesFor(tag).get("src")),
+    attributesFor(tagsNamed(main, "video")[0]).get("poster"),
+    // Linked from emails already sent, so this path must keep working.
+    "/video/dreki-services-preview.gif",
+  ];
+  assert.equal(media.length, 4);
+  for (const path of media) {
+    assert.ok((await readFile(new URL("../public" + path, import.meta.url))).length > 0, path);
+  }
+  assert.ok(main.indexOf('href="#snapshot"') > main.indexOf("</video>"), "the action sits under the video");
+  assert.ok(tagsNamed(main, "form").some(tag => attributesFor(tag).get("action") === "/api/snapshot-requests"));
+  const schemas = Array.from(body.matchAll(/<script[^>]+type="application\/ld\+json"[^>]*>(.*?)<\/script>/gs), m => JSON.parse(m[1]));
+  const schema = schemas.find(item => item["@type"] === "VideoObject");
+  assert.equal(schema.contentUrl, ORIGIN + "/video/dreki-services-1080.mp4");
+  assert.ok(text.includes("This is Little Tern Pool Company. We made it up."));
+  assert.doesNotMatch(text, /[\u2013\u2014]/);
 });
 
 test("giveaway retains entry links, required controls, rules and scholarship disclosure", async () => {
