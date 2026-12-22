@@ -1,3 +1,4 @@
+import { marketingPages, marketing } from "./offer/marketing";
 import type { Metadata } from "next";
 import { monthlyContentOptions } from "./service-pricing";
 
@@ -39,6 +40,21 @@ export type ContentRegistryEntry = {
 const updatedDate = "2026-07-23" as const;
 
 export const contentRegistry = [
+  ...marketingPages.map(page => ({
+    route: page.path,
+    slug: page.slug,
+    title: page.title,
+    description: page.description,
+    publicationStatus: "published",
+    indexingStatus: "index",
+    pageType: "service",
+    audience: "Small businesses",
+    primaryIntent: "Request a free business audit snapshot",
+    relatedPages: ["/", "/snapshot", ...page.related.map(area => "/marketing/" + marketing[area].slug)],
+    updatedDate: "2026-12-21",
+    structuredDataEligibility: ["service", "breadcrumb"],
+    socialImage: "/og.png",
+  } as const)),
   {
     route: "/free-audit",
     slug: "free-audit",
@@ -64,7 +80,7 @@ export const contentRegistry = [
     pageType: "home",
     audience: "Small businesses",
     primaryIntent: "Request a free snapshot",
-    relatedPages: ["/snapshot", "/social-media-marketing", "/brand-development", "/about"],
+    relatedPages: [...marketingPages.map(page => page.path), "/snapshot", "/social-media-marketing", "/brand-development", "/about"],
     updatedDate: "2026-12-21",
     structuredDataEligibility: ["organization", "service"],
     socialImage: "/og.png",

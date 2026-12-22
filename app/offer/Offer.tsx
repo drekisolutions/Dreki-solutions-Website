@@ -1,3 +1,4 @@
+import { marketing } from "./marketing";
 import Blueprint from "./Blueprint";
 import ScrollEffects from "./ScrollEffects";
 import Link from "next/link";
@@ -5,7 +6,7 @@ import { SearchCheck, Route, Handshake, ArrowRight, ArrowDown, Search, MessageCi
 import { copy, service } from "./copy";
 import SnapshotForm from "./SnapshotForm";
 
-function Action() {
+export function Action() {
   return <a className="request" href="#snapshot">Request a free snapshot <ArrowRight aria-hidden /></a>;
 }
 
@@ -29,7 +30,7 @@ function Heading({ data, id, standalone }: { data: Intro; id: string; standalone
   </div>;
 }
 
-function Cards({ id, data }: {
+export function Cards({ id, data }: {
   id: string; data: Intro & {items: readonly {title: string; text: string; label?: string}[]; note?: string};
 }) {
   const icons = [Search, MessageCircleQuestion, Sparkles];
@@ -58,7 +59,7 @@ export function Snapshot({ standalone = false }) {
   </section>;
 }
 
-function Schema({ value }: {value: object}) {
+export function Schema({ value }: {value: object}) {
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(value).replace(/</g, "\\u003c") }} />;
 }
 
@@ -86,9 +87,10 @@ export default function Offer() {
     </section>
     <section id="services" aria-labelledby="services-title">
       <Heading data={services} id="services" />
-      {services.items.map(item => <div className="capability" key={item.title}>
-        <h3>{item.title}</h3><p>{item.text}</p>
-      </div>)}
+      {services.items.map(item => <Link className="capability" key={item.title} href={"/marketing/" + marketing[item.title].slug}
+        aria-labelledby={marketing[item.title].slug}>
+        <h3 id={marketing[item.title].slug}>{item.title}<ArrowRight aria-hidden /></h3><p>{item.text}</p>
+      </Link>)}
       <div className="actions">
         <Link href="/brand-development">Brand development <ArrowRight aria-hidden /></Link>
         <Link href="/social-media-marketing">Social media marketing <ArrowRight aria-hidden /></Link>

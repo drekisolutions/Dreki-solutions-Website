@@ -4,9 +4,15 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 import { copy, service } from "../app/offer/copy.ts";
 
+import { marketingPages } from "../app/offer/marketing.ts";
+
 const ORIGIN = "https://www.dreki-solutions.ai";
 
 const routeExpectations = [
+  ...marketingPages.map(page => ({
+    path: page.path, title: page.title + " | Dreki Solutions",
+    h1: page.headline, indexable: true, socialImage: true
+  })),
   {
     path: "/terms",
     title: "Terms and Conditions | Dreki Solutions",
@@ -291,7 +297,7 @@ test("keeps primary navigation focused and makes the free snapshot the main acti
     }
 
     assert.ok(
-      hrefs.includes(["/", "/snapshot"].includes(expected.path) ? "#snapshot" : "/snapshot"),
+      hrefs.includes((["/", "/snapshot"].includes(expected.path) || expected.path.startsWith("/marketing/")) ? "#snapshot" : "/snapshot"),
       `${expected.path} is missing the primary snapshot action`,
     );
   }
@@ -729,5 +735,29 @@ test("OpenAI Ads pixel is in the head and loads only after approval on marketing
     const excluded = sandbox(path, "allow");
     excluded.window.drekiAdMeasurement.set("allow");
     assert.equal(excluded.appended.length, 0, path);
+  }
+});
+
+test("five distinct marketing pages link from home and match their visible service, FAQ and snapshot", async () => {
+  const home = visibleMarkup((await fetchBuilt("/")).body);
+  const links = tagsNamed(home, "a").map(attributesFor).filter(tag => tag.get("class") === "capability");
+  assert.equal(links.length, 5);
+  for (const key of ["path", "title", "description", "headline"]) {
+    assert.equal(new Set(marketingPages.map(page => page[key])).size, 5);
+  }
+  for (const page of marketingPages) {
+    assert.ok(links.some(link => link.get("href") === page.path));
+    const {body} = await fetchBuilt(page.path);
+    const markup = visibleMarkup(body);
+    const text = textContent(markup);
+    const schemas = Array.from(body.matchAll(/<script[^>]+type="application\/ld\+json"[^>]*>(.*?)<\/script>/gs), m => JSON.parse(m[1]));
+    const schema = type => schemas.find(item => item["@type"] === type);
+    assert.equal(schema("Service").url, ORIGIN + page.path);
+    assert.equal(schema("Service").description, page.answer);
+    assert.equal(schema("BreadcrumbList").itemListElement.at(-1).item, ORIGIN + page.path);
+    assert.deepEqual(schema("FAQPage").mainEntity.map(q => [q.name,q.acceptedAnswer.text]),page.questions);
+    for (const line of [page.answer, ...page.questions.flat(), copy.snapshot.title]) assert.ok(text.includes(line), line);
+    assert.ok(tagsNamed(markup, "form").some(tag => attributesFor(tag).get("action") === "/api/snapshot-requests"));
+    assert.ok(tagsNamed(body, "meta").map(attributesFor).some(tag => tag.get("name")==="description" && tag.get("content")===page.description));
   }
 });

@@ -8,7 +8,11 @@ import { useStillMode } from "./ScrollEffects";
 
 const range = (count:number) => Array.from({length: count}, (_,i) => i);
 
-export default function Blueprint() {
+export default function Blueprint({ focus = "seo-ai-search" }: { focus?: string }) {
+  const icons = [Search, Megaphone, Play, Users, ChartColumn];
+  const index = ["seo-ai-search","paid-ads-creative","video-marketing","outbound-leads","marketing-analytics"].indexOf(focus);
+  if (index > 0) [icons[0], icons[index]] = [icons[index], icons[0]];
+  const [Center, Left, Right, BottomLeft, BottomRight] = icons;
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useStillMode();
   const {scrollYProgress} = useScroll({target:ref,offset:["start 0.25","end start"]});
@@ -64,8 +68,8 @@ export default function Blueprint() {
         </g>
       </motion.g>
       <motion.g style={{y:reduce ? 0 : lift}}>
-        {([ [Search,325,235,76], [Megaphone,135,142,43], [Play,513,115,43],
-          [Users,120,383,43], [ChartColumn,512,390,43] ] as const).map(([Icon,x,y,r])=>
+        {([ [Center,325,235,76], [Left,135,142,43], [Right,513,115,43],
+          [BottomLeft,120,383,43], [BottomRight,512,390,43] ] as const).map(([Icon,x,y,r])=>
           <g key={x} transform={`translate(${x} ${y})`}>
             <circle r={r+9} stroke="#ffdb8d" opacity=".4"/>
             <circle r={r} fill="url(#badge)" stroke="url(#gold-ring)" strokeWidth="3"/>

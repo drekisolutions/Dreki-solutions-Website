@@ -12,7 +12,7 @@ import ForgeAtmosphere, { ForgeMotionControl } from "./ForgeAtmosphere";
 
 export default function SiteChrome({ children }: { children: ReactNode }) {
   const pathname = usePathname();
-  const offer = pathname === "/" || pathname === "/snapshot";
+  const offer = pathname === "/" || pathname === "/snapshot" || pathname.startsWith("/marketing/");
   const action = offer ? "#snapshot" : "/snapshot";
   const navHref = (href: string) => pathname === "/" && href.startsWith("/#") ? href.slice(1) : href;
   const [menuOpen, setMenuOpen] = useState(false);

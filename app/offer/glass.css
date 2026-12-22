@@ -177,3 +177,19 @@ body.dreki-forge .offer #snapshot form fieldset :is(input:not([type=checkbox]),t
 .plan-drawing span:last-child {left:90.5%}
 .plan-drawing span svg {width:46%;height:46%;stroke-width:1.4}
 @media(max-width:767px) {.offer .plan-drawing {display:none}}
+
+.offer #services a.capability {
+  display:block;color:inherit;text-decoration:none;
+  background:linear-gradient(100deg, #e8bd7014, transparent) no-repeat;
+  background-size:0 100%;transition:background-size .25s;
+}
+.offer .capability h3 {display:flex;align-items:center;justify-content:space-between;gap:12px}
+.offer .capability h3 svg {width:22px;margin-right:10px;transition:transform .25s}
+.offer #services a.capability:is(:hover,:focus-visible) {background-size:100% 100%;border-color:var(--gold)}
+.offer .capability:is(:hover,:focus-visible) h3 svg {transform:translateX(6px)}
+.offer .pitch nav.kicker {margin:0 0 12px;text-transform:uppercase;flex-wrap:wrap}
+.offer .pitch nav.kicker a {font:inherit}
+.offer nav.closing {display:flex;flex-wrap:wrap;gap:12px 28px}
+@media (prefers-reduced-motion:reduce) {
+  .offer #services a.capability,.offer .capability h3 svg {transition:none}
+}
