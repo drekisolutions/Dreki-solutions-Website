@@ -6,39 +6,64 @@ import ServicesMenu, { type ServiceLink } from "./ServicesMenu";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { type ReactNode, useEffect, useRef, useState } from "react";
-import { contact, navigation } from "../site-data";
+import { contact, giveawayNavRemaining, navigation } from "../site-data";
 import { siteConfig } from "../site-config";
 import PageTurnLink from "./PageTurnLink";
 import ForgeAtmosphere, { ForgeMotionControl } from "./ForgeAtmosphere";
 
 export default function SiteChrome({ children, serviceLinks }: { children: ReactNode; serviceLinks: ServiceLink[] }) {
   const pathname = usePathname();
+  const giveaway = pathname === "/food-makers-giveaway";
   const offer = pathname === "/" || pathname === "/snapshot" || pathname.startsWith("/marketing/");
   const action = offer ? "#snapshot" : "/snapshot";
   const navHref = (href: string) => pathname === "/" && href.startsWith("/#") ? href.slice(1) : href;
+  // Keep time-limited links out of cached HTML. Refresh open and restored tabs.
+  const [showGiveaway, setShowGiveaway] = useState(false);
+  useEffect(() => {
+    let timer: number | undefined;
+    function refresh() {
+      window.clearTimeout(timer);
+      const remaining = giveawayNavRemaining(Date.now());
+      setShowGiveaway(remaining > 0);
+      if (remaining > 0) timer = window.setTimeout(refresh, Math.min(remaining, 86_400_000));
+    }
+    refresh();
+    window.addEventListener("pageshow", refresh);
+    document.addEventListener("visibilitychange", refresh);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("pageshow", refresh);
+      document.removeEventListener("visibilitychange", refresh);
+    };
+  }, []);
+  const topLinks = navigation.filter(item =>
+    item.href !== "/#services" && (item.href !== "/food-makers-giveaway" || showGiveaway)
+  );
+
   const [menuOpen, setMenuOpen] = useState(false);
   const [visibleEntryPath, setVisibleEntryPath] = useState<string | null>(null);
-  const entryFormVisible = visibleEntryPath === pathname;
+  const entryActionVisible = visibleEntryPath === pathname;
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    const formId =
-      pathname === "/free-audit"
-        ? "audit-request"
-        : pathname === "/food-makers-giveaway"
-          ? "giveaway-entry"
-          : null;
-    if (!formId) return;
-    const form = document.getElementById(formId);
-    if (!form) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => setVisibleEntryPath(entry.isIntersecting ? pathname : null),
-      { threshold: 0.15 },
-    );
-    observer.observe(form);
+    const targets = giveaway
+      ? document.querySelectorAll('#top a[href="#giveaway-entry"], #giveaway-entry')
+      : pathname === "/free-audit" && document.querySelectorAll("#audit-request");
+    if (!targets || !targets.length) return;
+
+    // Avoid a duplicate sticky action while either entry point is on screen.
+    const visible = new Set<Element>();
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) visible.add(entry.target);
+        else visible.delete(entry.target);
+      }
+      setVisibleEntryPath(visible.size ? pathname : null);
+    }, giveaway ? { rootMargin: "-68px 0px 0px" } : { threshold: 0.15 });
+    targets.forEach(target => observer.observe(target));
     return () => observer.disconnect();
-  }, [pathname]);
+  }, [pathname, giveaway]);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -135,7 +160,7 @@ export default function SiteChrome({ children, serviceLinks }: { children: React
         <div className="header-right">
           <nav className="desktop-nav" aria-label="Main navigation">
             <ServicesMenu key={pathname} links={serviceLinks} pathname={pathname} />
-            {navigation.filter(item => item.href !== "/#services").map((item) => (
+            {topLinks.map((item) => (
               <PageTurnLink
                 href={navHref(item.href)}
                 key={item.href}
@@ -152,7 +177,7 @@ export default function SiteChrome({ children, serviceLinks }: { children: React
           >
             Request a free snapshot
           </PageTurnLink>
-          {!offer && <ForgeMotionControl />}
+          {!offer && !giveaway && <ForgeMotionControl />}
           <button
             ref={menuButtonRef}
             className="menu-toggle"
@@ -182,7 +207,7 @@ export default function SiteChrome({ children, serviceLinks }: { children: React
       >
         <ServicesMenu key={String(menuOpen)} mobile links={serviceLinks} pathname={pathname}
           onNavigate={() => setMenuOpen(false)} />
-        {navigation.filter(item => item.href !== "/#services").map((item) => (
+        {topLinks.map((item) => (
           <PageTurnLink
             href={navHref(item.href)}
             key={item.href}
@@ -196,18 +221,18 @@ export default function SiteChrome({ children, serviceLinks }: { children: React
 
       {children}
 
-      {!offer && <ForgeAtmosphere />}
+      {!offer && !giveaway && <ForgeAtmosphere />}
       {pathname === "/free-audit" && (
-        <PageTurnLink className={`mobile-sticky-cta${entryFormVisible ? " is-hidden" : ""}`} href="#audit-request">
+        <PageTurnLink className={`mobile-sticky-cta${entryActionVisible ? " is-hidden" : ""}`} href="#audit-request">
           {siteConfig.primaryAction.label}
         </PageTurnLink>
       )}
-      {pathname === "/food-makers-giveaway" && (
-        <PageTurnLink className={`mobile-sticky-cta${entryFormVisible ? " is-hidden" : ""}`} href="#giveaway-entry">
+      {giveaway && (
+        <PageTurnLink className={`mobile-sticky-cta${entryActionVisible ? " is-hidden" : ""}`} href="#giveaway-entry">
           Enter the giveaway
         </PageTurnLink>
       )}
-      {!offer && pathname !== "/free-audit" && pathname !== "/food-makers-giveaway" && !/^\/(billing|checkout)(\/|$)/.test(pathname) && (
+      {!offer && pathname !== "/free-audit" && !giveaway && !/^\/(billing|checkout)(\/|$)/.test(pathname) && (
         <PageTurnLink className="mobile-sticky-cta" href={action}>Request a free snapshot</PageTurnLink>
       )}
 

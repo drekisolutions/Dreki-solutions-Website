@@ -1,6 +1,6 @@
 "use client";
 
-import { Search, Megaphone, Play, Users, ChartColumn } from "lucide-react";
+import { Apple, Cookie, Croissant, Gift, Wheat, Search, Megaphone, Play, Users, ChartColumn } from "lucide-react";
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
 
@@ -9,7 +9,9 @@ import { useStillMode } from "./ScrollEffects";
 const range = (count:number) => Array.from({length: count}, (_,i) => i);
 
 export default function Blueprint({ focus = "seo-ai-search" }: { focus?: string }) {
-  const icons = [Search, Megaphone, Play, Users, ChartColumn];
+  const icons = focus === "food-makers-giveaway"
+    ? [Gift, Wheat, Croissant, Apple, Cookie]
+    : [Search, Megaphone, Play, Users, ChartColumn];
   const index = ["seo-ai-search","paid-ads-creative","video-marketing","outbound-leads","marketing-analytics"].indexOf(focus);
   if (index > 0) [icons[0], icons[index]] = [icons[index], icons[0]];
   const [Center, Left, Right, BottomLeft, BottomRight] = icons;

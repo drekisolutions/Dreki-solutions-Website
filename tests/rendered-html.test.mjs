@@ -9,6 +9,13 @@ import { marketingPages } from "../app/offer/marketing.ts";
 const ORIGIN = "https://www.dreki-solutions.ai";
 
 const routeExpectations = [
+  {
+    path: "/food-makers-giveaway",
+    title: "New Year, New Marketing Giveaway | Dreki Solutions",
+    h1: "New Year, New Marketing Giveaway",
+    indexable: true,
+    socialImage: true,
+  },
   ...marketingPages.map(page => ({
     path: page.path, title: page.title + " | Dreki Solutions",
     h1: page.headline, indexable: true, socialImage: true
@@ -770,4 +777,22 @@ test("five distinct marketing pages link from home and match their visible servi
     assert.ok(tagsNamed(markup, "form").some(tag => attributesFor(tag).get("action") === "/api/snapshot-requests"));
     assert.ok(tagsNamed(body, "meta").map(attributesFor).some(tag => tag.get("name")==="description" && tag.get("content")===page.description));
   }
+});
+
+test("giveaway retains entry links, required controls, rules and scholarship disclosure", async () => {
+  const markup = visibleMarkup((await fetchBuilt("/food-makers-giveaway")).body);
+  const text = textContent(markup);
+  assert.equal(tagsNamed(markup, "a").filter(tag => attributesFor(tag).get("href") === "#giveaway-entry").length, 2);
+  assert.match(markup, /id="giveaway-entry"/);
+  assert.match(markup, /href="#giveaway-rules"/);
+  assert.match(markup, /id="giveaway-rules"/);
+  const fields = [...tagsNamed(markup, "input"), ...tagsNamed(markup, "textarea")];
+  assert.deepEqual(fields.filter(tag => /\srequired\b/.test(tag)).map(tag => attributesFor(tag).get("name")).sort(),
+    ["owner_name","business_name","email","website_or_instagram","product_category","biggest_marketing_goal","case_study_consent","rules_accepted"].sort());
+  assert.match(text, /One entry per business/);
+  assert.match(text, /The scholarship is optional/);
+  assert.match(text, /After Month 12, the price returns to the standard monthly rate/);
+  assert.match(text, /Thursday, Dec 31, 2026 at 11:59 PM ET/);
+  assert.match(text, /Saturday, Jan 2, 2027/);
+  assert.match(text, /Friday, Jan 15, 2027/);
 });

@@ -1,3 +1,4 @@
+import { giveawayNavRemaining } from "../app/site-data.ts";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -147,4 +148,11 @@ test("public giveaway copy uses the Saturday announcement date and stays plain",
   assert.match(text, /company_website_confirm/);
   assert.match(text, /13174 Hill Highway, Manitou Beach, Michigan 49253/);
   assert.match(text, /GIVEAWAY_WEBHOOK_URL/);
+});
+
+test("giveaway navigation expires at the start of 11:59 PM Eastern, independent of the entry flow", () => {
+  const cutoff = Date.parse("2027-01-01T04:59:00Z");
+  assert.equal(giveawayNavRemaining(cutoff - 1), 1);
+  assert.equal(giveawayNavRemaining(cutoff), 0);
+  assert.equal(giveawayNavRemaining(cutoff + 1), 0);
 });

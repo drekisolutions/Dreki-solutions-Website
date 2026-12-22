@@ -85,7 +85,7 @@ export default function ScrollEffects() {
       },{target:track,offset:["start 66%","end 65%"]}));
       cleanup.push(() => track.style.removeProperty("--journey"));
     }
-    for (const selector of ["#search .tiles","#how-it-works .tile","#services .capability","#about .offer-heading","#faq .offer-heading"]) {
+    for (const selector of ["#giveaway-prizes .tiles", "#giveaway-selection .tile", "#search .tiles","#how-it-works .tile","#services .capability","#about .offer-heading","#faq .offer-heading"]) {
       root.querySelectorAll<HTMLElement>(selector).forEach(el=>{
         cleanup.push(inView(el,()=>{
           const group = el.matches(".tiles,.comparison");
