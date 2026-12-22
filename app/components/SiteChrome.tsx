@@ -262,6 +262,7 @@ export default function SiteChrome({ children, serviceLinks }: { children: React
 
           <nav className="footer-nav" aria-label="Footer navigation">
             <PageTurnLink href={action}>Free snapshot</PageTurnLink>
+            <PageTurnLink href="/watch">Watch the video</PageTurnLink>
             <PageTurnLink href="/about">About</PageTurnLink>
             <PageTurnLink href="/contact">Contact</PageTurnLink>
           </nav>

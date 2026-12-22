@@ -107,7 +107,7 @@ const routeExpectations = [
   },
 ];
 
-const primaryNavigation = ["/#services", "/#how-it-works", "/#faq", "/about"];
+const primaryNavigation = ["/#services", "/watch", "/#how-it-works", "/#faq", "/about"];
 
 const retiredRoutes = [
   "/agents",
@@ -784,6 +784,15 @@ test("five distinct marketing pages link from home and match their visible servi
     assert.ok(tagsNamed(markup, "form").some(tag => attributesFor(tag).get("action") === "/api/snapshot-requests"));
     assert.ok(tagsNamed(body, "meta").map(attributesFor).some(tag => tag.get("name")==="description" && tag.get("content")===page.description));
   }
+});
+
+test("home page plays the services video before the service list", async () => {
+  const markup = visibleMarkup((await fetchBuilt("/")).body);
+  const section = markup.split('id="watch"')[1]?.split("</section>")[0] ?? "";
+  assert.ok(markup.indexOf('id="watch"') < markup.indexOf('id="services"'));
+  assert.equal(attributesFor(tagsNamed(section, "video")[0]).get("preload"), "none");
+  assert.ok(section.includes("/video/dreki-services-1080.mp4"));
+  assert.ok(section.includes('href="#snapshot"'));
 });
 
 test("video page serves its media, transcript, schema and snapshot form", async () => {

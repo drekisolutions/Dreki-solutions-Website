@@ -6,6 +6,11 @@ export const copy = {
     "note": "Get a free one-page snapshot of how customers find and contact your business online. No purchase required.",
     "trust": "Veteran-owned. SBA-certified Service-Disabled Veteran-Owned Small Business (SDVOSB). Manitou Beach, Michigan."
   },
+  "watch": {
+    "label": "SEE THE WORK",
+    "title": "Watch a brand get built in 74 seconds.",
+    "intro": "We made up a pool company, then built its brand, its marketing and its search code."
+  },
   "services": {
     "label": "MARKETING SERVICES",
     "title": "Where do you need help?",
