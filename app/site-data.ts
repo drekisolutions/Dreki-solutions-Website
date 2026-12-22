@@ -4,12 +4,19 @@ export const contact = {
   phoneHref: "tel:+15172157573",
 } as const;
 
+// Navigation only. New York is on EST (UTC-5) on December 31.
+const giveawayNavEnd = Date.parse("2026-12-31T23:59:00-05:00");
+
+export function giveawayNavRemaining(now: number) {
+  return Math.max(0, giveawayNavEnd - now);
+}
+
 export const navigation = [
+  { href: "/#services", label: "Services" },
   { href: "/#how-it-works", label: "How it works" },
-  { href: "/#diagnostic", label: "Diagnostic" },
-  { href: "/#capabilities", label: "Capabilities" },
   { href: "/#faq", label: "FAQ" },
   { href: "/about", label: "About" },
+  { href: "/food-makers-giveaway", label: "Giveaway" },
 ] as const;
 
 export const consultationMailto =

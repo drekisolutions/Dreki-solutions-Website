@@ -4,9 +4,22 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 import { copy, service } from "../app/offer/copy.ts";
 
+import { marketingPages } from "../app/offer/marketing.ts";
+
 const ORIGIN = "https://www.dreki-solutions.ai";
 
 const routeExpectations = [
+  {
+    path: "/food-makers-giveaway",
+    title: "New Year, New Marketing Giveaway | Dreki Solutions",
+    h1: "New Year, New Marketing Giveaway",
+    indexable: true,
+    socialImage: true,
+  },
+  ...marketingPages.map(page => ({
+    path: page.path, title: page.title + " | Dreki Solutions",
+    h1: page.headline, indexable: true, socialImage: true
+  })),
   {
     path: "/terms",
     title: "Terms and Conditions | Dreki Solutions",
@@ -24,15 +37,15 @@ const routeExpectations = [
   {
     path: "/",
     title:
-      "AI Revenue and Operations Partner for Contractors | Dreki Solutions",
-    h1: "Faster quotes and steady follow-up for commercial contractors and industrial services companies.",
+      "SEO, AEO & Digital Marketing | Dreki Solutions",
+    h1: "Help customers find you in search and AI answers.",
     indexable: true,
     socialImage: true,
   },
   {
     path: "/snapshot",
-    title: "Free Operations and Quote-Flow Snapshot | Dreki Solutions",
-    h1: "Request your free Operations and Quote-Flow Snapshot.",
+    title: "Free Business Audit Snapshot | Dreki Solutions",
+    h1: "Request your free business audit snapshot.",
     indexable: true,
     socialImage: true,
   },
@@ -87,7 +100,7 @@ const routeExpectations = [
   },
 ];
 
-const primaryNavigation = ["/#how-it-works", "/#diagnostic", "/#capabilities", "/#faq", "/about"];
+const primaryNavigation = ["/#services", "/#how-it-works", "/#faq", "/about"];
 
 const retiredRoutes = [
   "/agents",
@@ -286,12 +299,22 @@ test("keeps primary navigation focused and makes the free snapshot the main acti
       attributesFor(tag).get("href"),
     );
 
+    for (const id of ["desktop-services", "mobile-services"]) {
+      const trigger = tagsNamed(markup, "button").map(attributesFor).find(tag => tag.get("aria-controls") === id);
+      assert.equal(trigger?.get("aria-expanded"), "false");
+      const panel = markup.split('id="' + id + '"')[1]?.split("</div>")[0];
+      assert.ok(panel, id);
+      const paths = tagsNamed(panel, "a").map(tag => attributesFor(tag).get("href"));
+      assert.deepEqual(paths, [...marketingPages.map(page => page.path), expected.path === "/" ? "#services" : "/#services"]);
+    }
+
+    assert.ok(!hrefs.includes(expected.path === "/" ? "#search" : "/#search"), "SEO belongs under Services");
     for (const route of primaryNavigation) {
       assert.ok(hrefs.includes(expected.path === "/" && route.startsWith("/#") ? route.slice(1) : route), `${expected.path} is missing ${route}`);
     }
 
     assert.ok(
-      hrefs.includes(["/", "/snapshot"].includes(expected.path) ? "#snapshot" : "/snapshot"),
+      hrefs.includes((["/", "/snapshot"].includes(expected.path) || expected.path.startsWith("/marketing/")) ? "#snapshot" : "/snapshot"),
       `${expected.path} is missing the primary snapshot action`,
     );
   }
@@ -416,12 +439,12 @@ test("existing service pages retain deliverables without public prices", async (
     assert.doesNotMatch(text, /\$\s*\d/);
 });
 
-test("Offer 2 copy without public pricing, actions, order, fields and FAQ schema", async () => {
+test("Marketing copy without public pricing, actions, order, fields and FAQ schema", async () => {
   const { body } = await fetchBuilt("/");
   const markup = visibleMarkup(body);
   const text = textContent(markup);
   let position = -1;
-  for (const id of ["top","problem","how-it-works","diagnostic","retainer","capabilities","fit","about","faq","snapshot"]) {
+  for (const id of ["top","services","search","how-it-works","about","faq","snapshot"]) {
     const index = markup.indexOf('id="'+id+'"');
     assert.ok(index > position, id);
     position = index;
@@ -431,10 +454,10 @@ test("Offer 2 copy without public pricing, actions, order, fields and FAQ schema
     else Object.values(value).forEach(check);
   };
   check(copy);
-  assert.match(text, /\$10M to \$50M/);
-  assert.doesNotMatch(text.replaceAll("$10M to $50M", ""), /\$\s*\d|\bUSD\b|bank transfer|credited in full/i);
+  assert.deepEqual(copy.services.items.map(item => item.title), ["SEO & AI Search", "Ads & Creative", "Video", "Outbound & Leads", "Analytics"]);
+  assert.doesNotMatch(text, /\$\s*\d|\bUSD\b|bank transfer|credited in full/i);
   assert.doesNotMatch(body, /\$3,?500|\$10,?000|"(?:price|priceCurrency|priceSpecification)"\s*:/i);
-  assert.doesNotMatch(text, /small businesses|social media marketing and brand development|\$1,000 a month|\$1,500|\$750|coming soon|manage billing|owner editor|[\u2013\u2014]/i);
+  assert.doesNotMatch(text, /commercial contractors|workflow diagnostic|AI revenue and operations partner|\$1,000 a month|\$1,500|\$750|coming soon|manage billing|owner editor|[\u2013\u2014]/i);
   assert.ok((text.match(/Request a free snapshot/g) ?? []).length >= 5);
   assert.equal(tagsNamed(markup, "details").length, 8);
   const schemas = Array.from(body.matchAll(/<script[^>]+type="application\/ld\+json"[^>]*>(.*?)<\/script>/gs), m => JSON.parse(m[1]));
@@ -444,7 +467,12 @@ test("Offer 2 copy without public pricing, actions, order, fields and FAQ schema
   const questions = schemas.find(s => s["@type"] === "FAQPage").mainEntity;
   assert.deepEqual(questions.map(q => ({question:q.name,answer:q.acceptedAnswer.text})),copy.faq.questions);
   for (const path of ["/", "/snapshot"]) {
-    const page = visibleMarkup((await fetchBuilt(path)).body);
+    const html = (await fetchBuilt(path)).body;
+    assert.doesNotMatch(html, /operations and quote-flow snapshot|where do quotes or follow-up slow down/i);
+    const page = visibleMarkup(html);
+    assert.match(textContent(page), /Request your free business audit snapshot\./);
+    assert.match(textContent(page), /What would you like us to look at in your business\?/);
+    assert.doesNotMatch(page, /class="kicker">\s*\d+\s*\//);
     const names = [...tagsNamed(page,"input"),...tagsNamed(page,"textarea")].map(t => attributesFor(t).get("name")).sort();
     assert.deepEqual(names, ["firstName","lastName","email","company","website","phone","bottleneck","company_url_confirm","termsAccepted"].sort());
     assert.doesNotMatch(textContent(page), /[\u2013\u2014]/);
@@ -725,4 +753,46 @@ test("OpenAI Ads pixel is in the head and loads only after approval on marketing
     excluded.window.drekiAdMeasurement.set("allow");
     assert.equal(excluded.appended.length, 0, path);
   }
+});
+
+test("five distinct marketing pages link from home and match their visible service, FAQ and snapshot", async () => {
+  const home = visibleMarkup((await fetchBuilt("/")).body);
+  const links = tagsNamed(home, "a").map(attributesFor).filter(tag => tag.get("class") === "capability");
+  assert.equal(links.length, 5);
+  for (const key of ["path", "title", "description", "headline"]) {
+    assert.equal(new Set(marketingPages.map(page => page[key])).size, 5);
+  }
+  for (const page of marketingPages) {
+    assert.ok(links.some(link => link.get("href") === page.path));
+    const {body} = await fetchBuilt(page.path);
+    const markup = visibleMarkup(body);
+    const text = textContent(markup);
+    const schemas = Array.from(body.matchAll(/<script[^>]+type="application\/ld\+json"[^>]*>(.*?)<\/script>/gs), m => JSON.parse(m[1]));
+    const schema = type => schemas.find(item => item["@type"] === type);
+    assert.equal(schema("Service").url, ORIGIN + page.path);
+    assert.equal(schema("Service").description, page.answer);
+    assert.equal(schema("BreadcrumbList").itemListElement.at(-1).item, ORIGIN + page.path);
+    assert.deepEqual(schema("FAQPage").mainEntity.map(q => [q.name,q.acceptedAnswer.text]),page.questions);
+    for (const line of [page.answer, ...page.questions.flat(), copy.snapshot.title]) assert.ok(text.includes(line), line);
+    assert.ok(tagsNamed(markup, "form").some(tag => attributesFor(tag).get("action") === "/api/snapshot-requests"));
+    assert.ok(tagsNamed(body, "meta").map(attributesFor).some(tag => tag.get("name")==="description" && tag.get("content")===page.description));
+  }
+});
+
+test("giveaway retains entry links, required controls, rules and scholarship disclosure", async () => {
+  const markup = visibleMarkup((await fetchBuilt("/food-makers-giveaway")).body);
+  const text = textContent(markup);
+  assert.equal(tagsNamed(markup, "a").filter(tag => attributesFor(tag).get("href") === "#giveaway-entry").length, 2);
+  assert.match(markup, /id="giveaway-entry"/);
+  assert.match(markup, /href="#giveaway-rules"/);
+  assert.match(markup, /id="giveaway-rules"/);
+  const fields = [...tagsNamed(markup, "input"), ...tagsNamed(markup, "textarea")];
+  assert.deepEqual(fields.filter(tag => /\srequired\b/.test(tag)).map(tag => attributesFor(tag).get("name")).sort(),
+    ["owner_name","business_name","email","website_or_instagram","product_category","biggest_marketing_goal","case_study_consent","rules_accepted"].sort());
+  assert.match(text, /One entry per business/);
+  assert.match(text, /The scholarship is optional/);
+  assert.match(text, /After Month 12, the price returns to the standard monthly rate/);
+  assert.match(text, /Thursday, Dec 31, 2026 at 11:59 PM ET/);
+  assert.match(text, /Saturday, Jan 2, 2027/);
+  assert.match(text, /Friday, Jan 15, 2027/);
 });

@@ -59,7 +59,6 @@ body:has(.offer) .skip-link {min-height:44px}
   display:flex;gap:12px;align-items:center;color:var(--gold-pale);
   font:600 clamp(10px,1vw,12px)/1.5 var(--font-body);letter-spacing:.14em;margin-bottom:20px;
 }
-.offer .kicker:before {content:"";display:block;width:26px;height:1px;background:var(--gold)}
 .offer a {display:inline-flex;align-items:center;gap:10px;min-height:44px;color:var(--glacial);font-weight:550}
 .offer a:hover {color:var(--gold-pale)}
 .offer a svg {width:17px}
@@ -75,7 +74,6 @@ body.dreki-forge:has(.offer) :is(.request,.header-cta):hover {
 }
 body.dreki-forge:has(.offer) .header-cta {font-size:clamp(10px,3vw,14px);min-height:44px;padding:8px clamp(7px,2vw,18px)}
 .offer #top {position:relative;isolation:isolate;display:grid;padding:clamp(38px,6vw,98px) 0 0}
-.offer #top:before {content:"";position:absolute;inset:0 -25% 0 0;background:url('/brand/dreki-lattice-backdrop.webp') right center/cover;opacity:.09;z-index:-2;mask-image:linear-gradient(90deg,transparent,#000)}
 .offer #top h1 {font-size:clamp(21px,6.1vw,43px);line-height:1.19;letter-spacing:-.04em}
 .offer .pitch>h1+p {color:var(--ivory);max-width:63ch;line-height:1.6;font-size:clamp(16px,1.24vw,19px);margin-top:22px}
 .offer .actions,.offer .closing {display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px}
@@ -83,19 +81,15 @@ body.dreki-forge:has(.offer) .header-cta {font-size:clamp(10px,3vw,14px);min-hei
 .offer .fine {font-size:14px;line-height:1.55;margin:14px 0 0}
 .offer .trust {grid-column:1/-1;display:flex;align-items:center;gap:14px;padding:22px 0;border-top:1px solid var(--line);margin-top:clamp(30px,5vw,78px);font-size:14px}
 .offer .trust svg,.offer .tile>svg,.offer li svg {color:var(--gold);flex:none}
-.emblem {position:relative;color:var(--gold);aspect-ratio:1;width:min(70%,320px);margin:30px auto 0;background:radial-gradient(circle,#c879491a,transparent 70%)}
-.emblem svg {display:block;width:100%;height:100%}
-.emblem img {position:absolute;width:55%;top:22.5%;left:22.5%;height:auto}
 .offer-heading {max-width:880px;margin-bottom:32px}
 .offer .tiles,.offer .comparison,.offer #about,.offer #faq,.offer #snapshot {display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
 .offer .tile,.offer details {background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:clamp(20px,2.25vw,36px)}
 .offer .tile>svg {margin-bottom:22px;width:28px;height:28px}
 .offer .step {font-family:var(--font-body);font-size:13px;color:var(--gold-pale)}
 .offer .step span {font:600 17px var(--font-display)}
-.offer .step:before {content:"";width:7px;height:7px;transform:rotate(45deg);background:var(--copper)}
 .offer .tile p+a,.offer #about a {margin-top:22px}
 .offer .note {margin:28px 0 0;color:var(--ivory);padding-left:18px;border-left:2px solid var(--gold)}
-.offer #diagnostic > .request {margin-top:24px}
+.offer #search > .request {margin-top:24px}
 .offer ul {list-style:none;margin-top:18px}
 .offer li {display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line-soft)}
 .offer li svg {width:18px;margin-top:2px}
@@ -133,8 +127,6 @@ body.dreki-forge .offer #snapshot form fieldset :is(input:not([type=checkbox]),t
   .offer .actions a {justify-content:center}
   .offer #top .fine {text-align:center}
   .offer .trust {align-items:flex-start}
-  .offer .emblem {display:none}
-  .offer #top:before {opacity:.15}
   .offer .tile {padding:18px}
 }
 @media (min-width:768px) {
@@ -143,7 +135,6 @@ body.dreki-forge .offer #snapshot form fieldset :is(input:not([type=checkbox]),t
   .offer .capability p {margin:0}
   .offer #top {grid-template-columns:1.55fr 1fr;gap:0 3%;align-items:center}
   .offer #top h1 {font-size:clamp(30px,3.6vw,53px)}
-  .offer .emblem {width:100%;margin:0}
 }
 @media (min-width:1024px) {
   .offer .tiles {grid-template-columns:repeat(3,minmax(0,1fr))}

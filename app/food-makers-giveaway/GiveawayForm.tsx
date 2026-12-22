@@ -133,9 +133,9 @@ export default function GiveawayForm() {
 
   if (status === "success") {
     return (
-      <section id="giveaway-entry" className={`${styles.formSection} ${styles.formCard}`} aria-labelledby="giveaway-form-title">
-        <div ref={statusRef} tabIndex={-1} role="status" className={styles.success}>
-          <p className="eyebrow">Entry received</p>
+      <section id="giveaway-entry" className={styles.formSection} aria-labelledby="giveaway-form-title">
+        <div ref={statusRef} tabIndex={-1} role="status" className={`tile ${styles.success}`}>
+          <p className="kicker">Entry received</p>
           <h2 id="giveaway-form-title">{giveawayMessages.receivedTitle}</h2>
           <p>{message}</p>
           <p>
@@ -147,12 +147,12 @@ export default function GiveawayForm() {
   }
 
   return (
-    <section id="giveaway-entry" className={`${styles.formSection} ${styles.formCard}`} aria-labelledby="giveaway-form-title">
+    <section id="giveaway-entry" className={styles.formSection} aria-labelledby="giveaway-form-title">
       <div className={styles.formHeading}>
         <h2 id="giveaway-form-title">Enter the giveaway</h2>
         <p className={styles.intro}>All fields are required. No purchase necessary to enter.</p>
       </div>
-      <form className={styles.form} onSubmit={submit} noValidate>
+      <form className="tile" onSubmit={submit} noValidate>
         <fieldset className={styles.fields} disabled={status === "sending"}>
           <legend className={styles.trap}>Giveaway entry</legend>
           <div className={styles.grid}>
@@ -263,13 +263,13 @@ export default function GiveawayForm() {
               aria-describedby={errors.rules_accepted ? "rules_accepted-error" : undefined}
             />
             <span>
-              I agree to the giveaway rules.
+              I agree to the <a href="#giveaway-rules">giveaway rules</a>.
               {errors.rules_accepted && (
                 <span id="rules_accepted-error" className={styles.fieldError}> {errors.rules_accepted}</span>
               )}
             </span>
           </label>
-          <button className="button button-primary" type="submit" aria-busy={status === "sending"}>
+          <button className="request" type="submit" aria-busy={status === "sending"}>
             {status === "sending" ? "Sending your entry..." : "Enter the giveaway"}
           </button>
         </fieldset>

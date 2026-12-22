@@ -1,3 +1,4 @@
+import { marketingPages, marketing } from "./offer/marketing";
 import type { Metadata } from "next";
 import { monthlyContentOptions } from "./service-pricing";
 
@@ -39,6 +40,21 @@ export type ContentRegistryEntry = {
 const updatedDate = "2026-07-23" as const;
 
 export const contentRegistry = [
+  ...marketingPages.map(page => ({
+    route: page.path,
+    slug: page.slug,
+    title: page.title,
+    description: page.description,
+    publicationStatus: "published",
+    indexingStatus: "index",
+    pageType: "service",
+    audience: "Small businesses",
+    primaryIntent: "Request a free business audit snapshot",
+    relatedPages: ["/", "/snapshot", ...page.related.map(area => "/marketing/" + marketing[area].slug)],
+    updatedDate: "2026-12-21",
+    structuredDataEligibility: ["service", "breadcrumb"],
+    socialImage: "/og.png",
+  } as const)),
   {
     route: "/free-audit",
     slug: "free-audit",
@@ -57,14 +73,14 @@ export const contentRegistry = [
   {
     route: "/",
     slug: "home",
-    title: "AI Revenue and Operations Partner for Contractors",
-    description: "Dreki Solutions helps commercial contractors, industrial services firms and distributors speed up quotes and follow-up. Start with a free Operations and Quote-Flow Snapshot.",
+    title: "SEO, AEO & Digital Marketing",
+    description: "Explore SEO and AI search, ads and creative, video, outbound leads and analytics for small businesses. Request a free business audit snapshot from Dreki Solutions.",
     publicationStatus: "published",
     indexingStatus: "index",
     pageType: "home",
-    audience: "Commercial contractors, industrial services firms and distributors",
+    audience: "Small businesses",
     primaryIntent: "Request a free snapshot",
-    relatedPages: ["/snapshot", "/about"],
+    relatedPages: [...marketingPages.map(page => page.path), "/snapshot", "/social-media-marketing", "/brand-development", "/about"],
     updatedDate: "2026-12-21",
     structuredDataEligibility: ["organization", "service"],
     socialImage: "/og.png",
@@ -72,12 +88,12 @@ export const contentRegistry = [
   {
     route: "/snapshot",
     slug: "snapshot",
-    title: "Free Operations and Quote-Flow Snapshot",
-    description: "Request a free 1-page Operations and Quote-Flow Snapshot from Dreki Solutions. See where inquiries, quotes and follow-up slow down.",
+    title: "Free Business Audit Snapshot",
+    description: "Request a free one-page business audit snapshot from Dreki Solutions. See how customers find your business online, what builds trust and how easy it is to contact you.",
     publicationStatus: "published",
     indexingStatus: "index",
     pageType: "conversion",
-    audience: "Commercial contractors, industrial services firms and distributors",
+    audience: "Small businesses",
     primaryIntent: "Request a free snapshot",
     relatedPages: ["/", "/privacy", "/terms"],
     updatedDate: "2026-12-21",

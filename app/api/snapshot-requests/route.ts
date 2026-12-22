@@ -1,3 +1,4 @@
+import { marketingPages } from "../../offer/marketing.ts";
 import { deliverSnapshotRequest, isSnapshotDeliveryConfigured } from "../../../lib/snapshot/delivery.ts";
 import { validateSnapshotRequest } from "../../../lib/snapshot/validation.ts";
 
@@ -55,7 +56,8 @@ export async function POST(request: Request) {
   const data = validateSnapshotRequest(payload);
   if (!data) return reply(400, "invalid_submission");
   if (!isSnapshotDeliveryConfigured()) return reply(503, "delivery_unavailable");
-  const path = payload && typeof payload === "object" && "source" in payload && payload.source === "/" ? "/" : "/snapshot";
+  const originPath = payload && typeof payload === "object" && "source" in payload ? payload.source : null;
+  const path = originPath === "/" ? "/" : marketingPages.find(page => page.path === originPath)?.path ?? "/snapshot";
   const source = new URL(path, request.url).href;
   if (!(await deliverSnapshotRequest(data, source))) return reply(502, "delivery_failed");
   return reply(200, "received");

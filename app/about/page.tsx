@@ -52,11 +52,11 @@ export default function AboutPage() {
             Small Business (SDVOSB).
           </p>
           <p>
-            Dreki does three things: social media marketing, brand development,
-            and a free digital presence snapshot. You approve the work before it
+            Dreki helps with SEO and AI search, ads and creative, video,
+            outbound leads and analytics. You approve the work before it
             goes out.
           </p>
-          <a className="button button-primary" href="/free-audit">
+          <a className="button button-primary" href="/snapshot">
             Start with a free snapshot
           </a>
         </div>
