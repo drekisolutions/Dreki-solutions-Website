@@ -21,5 +21,5 @@ export const transcript = [
   "This is Little Tern Pool Company. We made it up. First, a mark. Drawn on a grid, so it holds up on a truck door and on a phone. Then the type. Then color, pulled straight from the bird. Then the guidelines, so nobody stretches your logo ever again.",
   "Now we put it to work. One idea becomes an ad. The ad becomes a video. The video becomes a week of posts. You approve the calendar. Nothing goes out without your say.",
   "Then we go under the hood. SEO. Clear titles, real service pages, and schema, so Google knows what you do and where you do it. Then AEO. A straight answer, right next to the question people ask. That’s what an AI assistant can quote.",
-  "Brand, marketing, and search. That’s Dreki. Want to see what your customers see? Request your free audit. One page, no purchase required. Tap the button to get started.",
+  "Brand, marketing, and search. That’s Dreki. Want to see what your customers see? Request your free audit snapshot. One page, no purchase required. Tap the button to get started.",
 ] as const;
