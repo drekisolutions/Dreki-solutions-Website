@@ -16,7 +16,7 @@ export function buildSnapshotEmail(data: Snapshot, source: string) {
       "Company: " + data.company,
       "Website: " + data.website,
       "Phone: " + data.phone,
-      "Bottleneck: " + data.bottleneck,
+      "Requested focus: " + data.bottleneck,
       "Terms and Privacy Policy agreement: yes",
       "Request ID: " + data.submissionId,
       "Source URL: " + source,

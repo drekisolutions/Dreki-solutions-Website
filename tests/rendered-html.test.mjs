@@ -31,8 +31,8 @@ const routeExpectations = [
   },
   {
     path: "/snapshot",
-    title: "Free Operations and Quote-Flow Snapshot | Dreki Solutions",
-    h1: "Request your free Operations and Quote-Flow Snapshot.",
+    title: "Free Business Audit Snapshot | Dreki Solutions",
+    h1: "Request your free business audit snapshot.",
     indexable: true,
     socialImage: true,
   },
@@ -444,7 +444,12 @@ test("Offer 2 copy without public pricing, actions, order, fields and FAQ schema
   const questions = schemas.find(s => s["@type"] === "FAQPage").mainEntity;
   assert.deepEqual(questions.map(q => ({question:q.name,answer:q.acceptedAnswer.text})),copy.faq.questions);
   for (const path of ["/", "/snapshot"]) {
-    const page = visibleMarkup((await fetchBuilt(path)).body);
+    const html = (await fetchBuilt(path)).body;
+    assert.doesNotMatch(html, /operations and quote-flow snapshot|where do quotes or follow-up slow down/i);
+    const page = visibleMarkup(html);
+    assert.match(textContent(page), /Request your free business audit snapshot\./);
+    assert.match(textContent(page), /What would you like us to look at in your business\?/);
+    assert.doesNotMatch(page, /class="kicker">\s*\d+\s*\//);
     const names = [...tagsNamed(page,"input"),...tagsNamed(page,"textarea")].map(t => attributesFor(t).get("name")).sort();
     assert.deepEqual(names, ["firstName","lastName","email","company","website","phone","bottleneck","company_url_confirm","termsAccepted"].sort());
     assert.doesNotMatch(textContent(page), /[\u2013\u2014]/);

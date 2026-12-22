@@ -9,6 +9,7 @@ import "@fontsource-variable/inter/wght.css";
 import "./globals.css";
 import "./forge-theme.css";
 import "./offer/offer.css";
+import "./offer/glass.css";
 
 const defaultTitle =
   getContentEntry("/").title + " | Dreki Solutions";

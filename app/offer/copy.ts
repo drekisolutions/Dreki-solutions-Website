@@ -3,11 +3,11 @@ export const copy = {
     "label": "AI REVENUE AND OPERATIONS PARTNER",
     "title": "Faster quotes and steady follow-up for commercial contractors and industrial services companies.",
     "intro": "Dreki Solutions maps how inquiries become quotes and follow-ups, then builds the workflows that keep them moving. Built for $10M to $50M commercial contractors, industrial services firms and distributors.",
-    "note": "The snapshot is a free 1-page review of your operations and quote flow. No purchase required.",
+    "note": "Get a free one-page snapshot of how customers find and contact your business online. No purchase required.",
     "trust": "Veteran-owned. SBA-certified Service-Disabled Veteran-Owned Small Business (SDVOSB). Manitou Beach, Michigan."
   },
   "problem": {
-    "label": "01 / THE PROBLEM",
+    "label": "THE PROBLEM",
     "title": "Where quotes slow down.",
     "intro": "In many commercial and industrial companies, the work between an inquiry and a signed quote runs across inboxes, spreadsheets and separate systems. Here is where it tends to stall.",
     "items": [
@@ -24,16 +24,16 @@ export const copy = {
         "text": "The CRM, estimating tools and ERP often do not share information. Quote status and follow-up then depend on someone remembering."
       }
     ],
-    "note": "The first step is to see where your own flow slows down. That is what the free snapshot shows."
+    "note": "Before a quote request reaches your team, customers need to find your business and get in touch. That’s where the free snapshot starts."
   },
   "steps": {
-    "label": "02 / HOW IT WORKS",
+    "label": "HOW IT WORKS",
     "title": "Three steps, starting with a free snapshot.",
     "items": [
       {
         "label": "STEP 1 / FREE",
-        "title": "Operations and Quote-Flow Snapshot",
-        "text": "A free 1-page review of how inquiries reach you, how quotes go out, and how follow-up happens, with a few ideas on routing and follow-up."
+        "title": "Business Audit Snapshot",
+        "text": "See how your business appears online, what helps customers trust you and how easy it is to reach you."
       },
       {
         "label": "STEP 2 / 14 DAYS",
@@ -48,7 +48,7 @@ export const copy = {
     ]
   },
   "diagnostic": {
-    "label": "03 / THE DIAGNOSTIC",
+    "label": "THE DIAGNOSTIC",
     "title": "14 days, one working pilot, one clear plan.",
     "intro": "The diagnostic is a paid, fixed-scope first project. You see real work before you decide on a monthly retainer.",
     "items": [
@@ -67,7 +67,7 @@ export const copy = {
     ]
   },
   "retainer": {
-    "label": "04 / THE MONTHLY PARTNERSHIP",
+    "label": "THE MONTHLY PARTNERSHIP",
     "title": "What the AI Revenue and Operations Partner does each month.",
     "groups": [
       {
@@ -96,7 +96,7 @@ export const copy = {
     ]
   },
   "capabilities": {
-    "label": "05 / WHAT DREKI DOES",
+    "label": "WHAT DREKI DOES",
     "title": "Five capabilities. One operations focus for this offer.",
     "intro": "The AI Revenue and Operations Partner centers on AI operations and automation. Dreki also works in four other areas, scoped separately when they fit.",
     "items": [
@@ -124,7 +124,7 @@ export const copy = {
     "note": "Paid ads, SEO/AEO/GEO, signals and TAM, and creative and analytics are separate from the monthly operations scope unless agreed in writing."
   },
   "fit": {
-    "label": "06 / FIT",
+    "label": "FIT",
     "title": "Who this is for.",
     "groups": [
       {
@@ -147,7 +147,7 @@ export const copy = {
     ]
   },
   "about": {
-    "label": "07 / ABOUT DREKI",
+    "label": "ABOUT DREKI",
     "title": "Veteran-owned, based in Manitou Beach, Michigan.",
     "paragraphs": [
       "Dreki Solutions LLC was founded by Brett Moser, a U.S. Army veteran. Dreki Solutions LLC is an SBA-certified Service-Disabled Veteran-Owned Small Business (SDVOSB).",
@@ -155,12 +155,12 @@ export const copy = {
     ]
   },
   "faq": {
-    "label": "08 / QUESTIONS",
+    "label": "QUESTIONS",
     "title": "Common questions.",
     "questions": [
       {
-        "question": "What is the free Operations and Quote-Flow Snapshot?",
-        "answer": "It is a free 1-page review of how inquiries reach you, how quotes go out, and how follow-up happens, with a few ideas on routing and follow-up. Request it with the form on this page. No purchase required."
+        "question": "What does the free business audit snapshot include?",
+        "answer": "The one-page snapshot looks at how customers find your business online, whether your website and business information build trust, and how easy it is to contact you. It highlights what to improve first. The full business audit is a separate, paid service. No purchase required."
       },
       {
         "question": "Who is this for?",
@@ -193,9 +193,9 @@ export const copy = {
     ]
   },
   "snapshot": {
-    "label": "09 / FREE SNAPSHOT",
-    "title": "Request your free Operations and Quote-Flow Snapshot.",
-    "intro": "Tell us where inquiries and quotes slow down. Brett will follow up by email about your snapshot."
+    "label": "FREE SNAPSHOT",
+    "title": "Request your free business audit snapshot.",
+    "intro": "See how customers find your business online, what builds their trust and how easily they can contact you. Brett will follow up by email about your free one-page snapshot. A full business audit is a separate, paid service."
   },
   "closing": "Start with the free snapshot. Decide on the rest after you see it."
 } as const;
@@ -217,14 +217,14 @@ export const service = {
     "@type": "BusinessAudience",
     "audienceType": "Commercial contractors, industrial services firms and distributors"
   },
-  "description": "Dreki Solutions maps how inquiries become quotes and follow-ups, then builds the workflows that keep them moving. It starts with a free 1-page Operations and Quote-Flow Snapshot, followed by a 14-day Paid Workflow Diagnostic and a monthly retainer.",
+  "description": "Dreki Solutions maps how inquiries become quotes and follow-ups, then builds the workflows that keep them moving. The free business audit snapshot reviews how customers find, trust and contact your business online. The 14-day Paid Workflow Diagnostic and monthly retainer are separate services.",
   "hasOfferCatalog": {
     "@type": "OfferCatalog",
     "name": "Offer path",
     "itemListElement": [
       {
         "@type": "Offer",
-        "name": "Free 1-page Operations and Quote-Flow Snapshot"
+        "name": "Free Business Audit Snapshot"
       },
       {
         "@type": "Offer",

@@ -5,7 +5,7 @@ export const fields = [
   ["company", "Company name", "text", "organization", 160, true],
   ["website", "Company website", "url", "url", 200, false],
   ["phone", "Phone number", "tel", "tel", 40, false],
-  ["bottleneck", "Where do quotes or follow-up slow down?", "textarea", "off", 1000, false],
+  ["bottleneck", "What would you like us to look at in your business?", "textarea", "off", 1000, false],
 ] as const;
 
 type Field = typeof fields[number][0];
