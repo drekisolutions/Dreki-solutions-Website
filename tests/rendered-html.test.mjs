@@ -118,6 +118,8 @@ const retiredRoutes = [
   "/products",
   "/portfolio",
   "/engagements",
+  "/blog",
+  "/blog/old-article",
 ];
 
 const forbiddenPublicClaims = [

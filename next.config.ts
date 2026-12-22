@@ -36,6 +36,8 @@ const retiredRoutes = [
   "/products",
   "/portfolio",
   "/engagements",
+  "/blog",
+  "/blog/:path*",
 ];
 
 const nextConfig: NextConfig = {

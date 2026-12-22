@@ -267,7 +267,6 @@ export default function SiteChrome({ children, serviceLinks }: { children: React
             <PageTurnLink href="/contact">Contact</PageTurnLink>
           </nav>
           <nav className="footer-nav" aria-label="Company navigation">
-            <PageTurnLink href="/blog">Blog</PageTurnLink>
             <PageTurnLink href="/privacy">Privacy</PageTurnLink>
             <PageTurnLink href="/terms">Terms</PageTurnLink>
             <AdMeasurementPreferences />
