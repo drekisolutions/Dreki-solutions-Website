@@ -17,15 +17,23 @@ export default function SiteChrome({ children, serviceLinks }: { children: React
   const action = offer ? "#snapshot" : "/snapshot";
   const navHref = (href: string) => pathname === "/" && href.startsWith("/#") ? href.slice(1) : href;
   const [menuOpen, setMenuOpen] = useState(false);
-  const [auditVisible, setAuditVisible] = useState(false);
+  const [visibleEntryPath, setVisibleEntryPath] = useState<string | null>(null);
+  const entryFormVisible = visibleEntryPath === pathname;
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    const form = document.getElementById("audit-request");
+    const formId =
+      pathname === "/free-audit"
+        ? "audit-request"
+        : pathname === "/food-makers-giveaway"
+          ? "giveaway-entry"
+          : null;
+    if (!formId) return;
+    const form = document.getElementById(formId);
     if (!form) return;
     const observer = new IntersectionObserver(
-      ([entry]) => setAuditVisible(entry.isIntersecting),
+      ([entry]) => setVisibleEntryPath(entry.isIntersecting ? pathname : null),
       { threshold: 0.15 },
     );
     observer.observe(form);
@@ -190,11 +198,16 @@ export default function SiteChrome({ children, serviceLinks }: { children: React
 
       {!offer && <ForgeAtmosphere />}
       {pathname === "/free-audit" && (
-        <PageTurnLink className={`mobile-sticky-cta${auditVisible ? " is-hidden" : ""}`} href="#audit-request">
+        <PageTurnLink className={`mobile-sticky-cta${entryFormVisible ? " is-hidden" : ""}`} href="#audit-request">
           {siteConfig.primaryAction.label}
         </PageTurnLink>
       )}
-      {!offer && pathname !== "/free-audit" && !/^\/(billing|checkout)(\/|$)/.test(pathname) && (
+      {pathname === "/food-makers-giveaway" && (
+        <PageTurnLink className={`mobile-sticky-cta${entryFormVisible ? " is-hidden" : ""}`} href="#giveaway-entry">
+          Enter the giveaway
+        </PageTurnLink>
+      )}
+      {!offer && pathname !== "/free-audit" && pathname !== "/food-makers-giveaway" && !/^\/(billing|checkout)(\/|$)/.test(pathname) && (
         <PageTurnLink className="mobile-sticky-cta" href={action}>Request a free snapshot</PageTurnLink>
       )}
 
