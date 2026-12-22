@@ -1,8 +1,8 @@
 export const copy = {
   "hero": {
-    "label": "SEO, AEO AND DIGITAL MARKETING",
+    "label": "AI MARKETING AGENCY FOR SMALL BUSINESSES",
     "title": "Help customers find you in search and AI answers.",
-    "intro": "Dreki helps small businesses show up where customers look, from Google to ChatGPT. We build search content, ads and videos, then track which channels bring in inquiries.",
+    "intro": "Dreki is a veteran-owned AI marketing agency for small businesses. We help you show up where customers look, from Google to ChatGPT, then track which channels bring in inquiries.",
     "note": "Get a free one-page snapshot of how customers find and contact your business online. No purchase required.",
     "trust": "Veteran-owned. SBA-certified Service-Disabled Veteran-Owned Small Business (SDVOSB). Manitou Beach, Michigan."
   },
@@ -90,6 +90,10 @@ export const copy = {
     "title": "Common questions.",
     "questions": [
       {
+        "question": "What does an AI marketing agency do for a small business?",
+        "answer": "An AI marketing agency uses AI tools to help with research and first drafts, such as customer questions, ad copy and video scripts. At Dreki, that work supports your search content, ads, videos and outreach. You review the work before it goes out."
+      },
+      {
         "question": "What does the free business audit snapshot include?",
         "answer": "The one-page snapshot looks at how customers find your business online, whether your website and business information build trust, and how easy it is to contact you. It highlights what to improve first. The full business audit is a separate, paid service. No purchase required."
       },
@@ -135,7 +139,7 @@ export const service = {
   "@context": "https://schema.org",
   "@type": "Service",
   "@id": "https://www.dreki-solutions.ai/#marketing",
-  "name": "SEO, AEO & Digital Marketing",
+  "name": "AI Marketing for Small Businesses",
   "serviceType": "Digital marketing",
   "provider": {
     "@id": "https://www.dreki-solutions.ai/#organization"
@@ -148,7 +152,7 @@ export const service = {
     "@type": "BusinessAudience",
     "audienceType": "Small businesses"
   },
-  "description": "Dreki helps small businesses show up where customers look, from Google to ChatGPT. We build search content, ads and videos, then track which channels bring in inquiries.",
+  "description": "Dreki is a veteran-owned AI marketing agency for small businesses. We help you show up where customers look, from Google to ChatGPT, then track which channels bring in inquiries.",
   "hasOfferCatalog": {
     "@type": "OfferCatalog",
     "name": "Marketing services",

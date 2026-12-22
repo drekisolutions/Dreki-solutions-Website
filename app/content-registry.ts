@@ -73,8 +73,8 @@ export const contentRegistry = [
   {
     route: "/",
     slug: "home",
-    title: "SEO, AEO & Digital Marketing",
-    description: "Explore SEO and AI search, ads and creative, video, outbound leads and analytics for small businesses. Request a free business audit snapshot from Dreki Solutions.",
+    title: "AI Marketing Agency for Small Businesses",
+    description: "Veteran-owned AI marketing agency for small businesses. SEO and AI search, ads, video and outbound leads. Request a free snapshot of how customers find you.",
     publicationStatus: "published",
     indexingStatus: "index",
     pageType: "home",
