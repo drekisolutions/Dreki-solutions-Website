@@ -197,6 +197,22 @@ export const contentRegistry = [
     socialImage: "/og.png",
   },
   {
+    route: "/food-makers-giveaway",
+    slug: "food-makers-giveaway",
+    title: "New Year, New Marketing Giveaway",
+    description:
+      "One small-batch food maker can receive a $9,000 marketing package from Dreki Solutions. Other qualified entrants can use a $600 scholarship. Entries close Dec 31, 2026 at 11:59 PM ET.",
+    publicationStatus: "published",
+    indexingStatus: "index",
+    pageType: "conversion",
+    audience: "Small-batch food makers",
+    primaryIntent: "Enter the New Year, New Marketing Giveaway",
+    relatedPages: ["/privacy", "/terms", "/contact"],
+    updatedDate: "2026-12-22",
+    structuredDataEligibility: ["none"],
+    socialImage: "/og.png",
+  },
+  {
     route: "/terms",
     slug: "terms",
     title: "Terms and Conditions",
