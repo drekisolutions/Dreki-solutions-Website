@@ -93,7 +93,7 @@ const routeExpectations = [
   },
 ];
 
-const primaryNavigation = ["/#services", "/#search", "/#how-it-works", "/#faq", "/about"];
+const primaryNavigation = ["/#services", "/#how-it-works", "/#faq", "/about"];
 
 const retiredRoutes = [
   "/agents",
@@ -301,6 +301,7 @@ test("keeps primary navigation focused and makes the free snapshot the main acti
       assert.deepEqual(paths, [...marketingPages.map(page => page.path), expected.path === "/" ? "#services" : "/#services"]);
     }
 
+    assert.ok(!hrefs.includes(expected.path === "/" ? "#search" : "/#search"), "SEO belongs under Services");
     for (const route of primaryNavigation) {
       assert.ok(hrefs.includes(expected.path === "/" && route.startsWith("/#") ? route.slice(1) : route), `${expected.path} is missing ${route}`);
     }
