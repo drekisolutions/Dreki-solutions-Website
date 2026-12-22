@@ -121,26 +121,26 @@ body.dreki-forge .offer #snapshot form fieldset :is(input:not([type=checkbox]),t
   .offer #top h1 {font-size:clamp(28px,3.24vw,50px)}
   .drawing {margin:0 -12% 0 -5%}
   .offer .trust {margin-top:clamp(24px,3vw,46px)}
-  .offer #problem,.offer #how-it-works,.offer #capabilities {
+  .offer #search,.offer #how-it-works,.offer #services {
     display:grid;grid-template-columns:minmax(0,.87fr) minmax(0,1.13fr);gap:28px 6%;align-items:start;
   }
-  .offer #problem .tiles {display:grid;grid-template-columns:1fr;gap:0}
-  .offer #problem .tile {
+  .offer #search .tiles {display:grid;grid-template-columns:1fr;gap:0}
+  .offer #search .tile {
     display:grid;grid-template-columns:48px 1fr;gap:8px 20px;
     border:0;border-radius:0;border-top:var(--rim);padding:24px 0;
     background:none;box-shadow:none;backdrop-filter:none;
   }
-  .offer #problem .tile svg {grid-row:span 2;margin:0}
-  .offer #problem .tile p {margin:0}
-  .offer #problem .note {grid-column:1/-1;margin-top:0}
-  .offer #capabilities .offer-heading {grid-row:span 5}
-  .offer #capabilities .capability {display:block;padding:16px 0}
-  .offer #capabilities .capability p {margin-top:8px}
-  .offer #capabilities .note {grid-column:1/-1}
+  .offer #search .tile svg {grid-row:span 2;margin:0}
+  .offer #search .tile p {margin:0}
+  .offer #search > .request {grid-column:2;justify-self:start;margin-top:0}
+  .offer #services .offer-heading {grid-row:span 5}
+  .offer #services .capability {display:block;padding:16px 0}
+  .offer #services .capability p {margin-top:8px}
+  .offer #services .actions {grid-column:2;margin-top:0}
   .offer #how-it-works .tiles {padding-left:42px}
   .offer #how-it-works .tile::before {left:-41px}
   @media (min-height:620px) and (prefers-reduced-motion:no-preference) {
-    .offer :is(#problem,#how-it-works,#capabilities,#faq,#snapshot) .offer-heading {position:sticky;top:132px}
+    .offer :is(#search,#how-it-works,#services,#faq,#snapshot) .offer-heading {position:sticky;top:132px}
   }
 }
 @media (min-width:981px) and (max-width:1150px) {

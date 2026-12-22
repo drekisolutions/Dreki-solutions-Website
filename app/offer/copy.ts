@@ -1,148 +1,75 @@
 export const copy = {
   "hero": {
-    "label": "AI REVENUE AND OPERATIONS PARTNER",
-    "title": "Faster quotes and steady follow-up for commercial contractors and industrial services companies.",
-    "intro": "Dreki Solutions maps how inquiries become quotes and follow-ups, then builds the workflows that keep them moving. Built for $10M to $50M commercial contractors, industrial services firms and distributors.",
+    "label": "SEO, AEO AND DIGITAL MARKETING",
+    "title": "Help customers find you in search and AI answers.",
+    "intro": "Dreki helps small businesses show up where customers look, from Google to ChatGPT. We build search content, ads and videos, then track which channels bring in inquiries.",
     "note": "Get a free one-page snapshot of how customers find and contact your business online. No purchase required.",
     "trust": "Veteran-owned. SBA-certified Service-Disabled Veteran-Owned Small Business (SDVOSB). Manitou Beach, Michigan."
   },
-  "problem": {
-    "label": "THE PROBLEM",
-    "title": "Where quotes slow down.",
-    "intro": "In many commercial and industrial companies, the work between an inquiry and a signed quote runs across inboxes, spreadsheets and separate systems. Here is where it tends to stall.",
+  "services": {
+    "label": "MARKETING SERVICES",
+    "title": "Where do you need help?",
+    "intro": "Start with the part of your marketing that needs attention. If you’re unsure, the free business audit snapshot can help you choose.",
     "items": [
       {
-        "title": "Slow bid and quote turnaround.",
-        "text": "Estimates wait on plans, specs and site notes being pulled together by hand. The longer a quote takes, the longer the customer waits."
+        "title": "SEO & AI Search",
+        "text": "We research what customers ask, fix technical issues and improve service and location pages. We also check how AI tools describe your business."
       },
       {
-        "title": "Missed inquiries.",
-        "text": "Requests arrive by web form, phone and email. When nobody owns the next step, some inquiries wait too long or get no reply."
+        "title": "Ads & Creative",
+        "text": "We develop copy and visuals for Google and Meta campaigns, test creative ideas and review budgets and search terms."
       },
       {
-        "title": "Disconnected systems.",
-        "text": "The CRM, estimating tools and ERP often do not share information. Quote status and follow-up then depend on someone remembering."
+        "title": "Video",
+        "text": "We script and edit short videos for ads and social posts that show what you do and answer common customer questions."
+      },
+      {
+        "title": "Outbound & Leads",
+        "text": "We identify potential customers by market and territory, look for signs they may be ready to buy and draft outreach and follow-ups for your review."
+      },
+      {
+        "title": "Analytics",
+        "text": "We connect campaign reporting with website activity so you can compare visits, inquiries and ad spend by channel."
       }
-    ],
-    "note": "Before a quote request reaches your team, customers need to find your business and get in touch. That’s where the free snapshot starts."
+    ]
+  },
+  "search": {
+    "label": "SEO AND AI SEARCH",
+    "title": "What do customers see when they ask about you?",
+    "intro": "Take a question like “Who offers this service near me?” A customer might open a results page or ask an AI assistant for a shortlist.",
+    "items": [
+      {
+        "title": "SEO helps people find your pages.",
+        "text": "Search engine optimization makes it easier for search engines to crawl your site and match a service page to a relevant search."
+      },
+      {
+        "title": "AEO makes answers easy to find.",
+        "text": "Answer engine optimization puts a clear answer next to the question. State what you offer, where you work and how to request a quote."
+      },
+      {
+        "title": "GEO checks how AI describes you.",
+        "text": "Generative engine optimization includes checking tools like ChatGPT, Gemini and Perplexity for missing or incorrect details and clarifying the source material."
+      }
+    ]
   },
   "steps": {
     "label": "HOW IT WORKS",
-    "title": "Three steps, starting with a free snapshot.",
+    "title": "Start with a free business audit snapshot.",
     "items": [
       {
-        "label": "STEP 1 / FREE",
-        "title": "Business Audit Snapshot",
-        "text": "See how your business appears online, what helps customers trust you and how easy it is to reach you."
+        "label": "Snapshot",
+        "title": "See what customers see.",
+        "text": "Share your website and what you want us to look at. Brett will follow up by email about your one-page snapshot."
       },
       {
-        "label": "STEP 2 / 14 DAYS",
-        "title": "Paid Workflow Diagnostic",
-        "text": "We map your inquiry-to-quote-to-follow-up flow and time each step, build and test 1 working pilot workflow, and deliver a 90-day automation plan."
+        "label": "Priorities",
+        "title": "Choose what to improve first.",
+        "text": "Review where people find you, what helps them trust you and how easy it is to get in touch. Decide whether you want help with any of those gaps."
       },
       {
-        "label": "STEP 3 / MONTHLY",
-        "title": "AI Revenue and Operations Partner",
-        "text": "Dreki builds, maintains and improves your quote and follow-up workflows, with weekly operations calls and a monthly executive review."
-      }
-    ]
-  },
-  "diagnostic": {
-    "label": "THE DIAGNOSTIC",
-    "title": "14 days, one working pilot, one clear plan.",
-    "intro": "The diagnostic is a paid, fixed-scope first project. You see real work before you decide on a monthly retainer.",
-    "items": [
-      {
-        "title": "A full map of your flow.",
-        "text": "We map your current inquiry-to-quote-to-follow-up flow, with the timing at each step."
-      },
-      {
-        "title": "1 working pilot workflow.",
-        "text": "We build and test one workflow, for example an estimate draft copilot or an inquiry router. Your team reviews what it produces."
-      },
-      {
-        "title": "A 90-day automation plan.",
-        "text": "The plan shows which workflows come next, in what order, and the expected effort, before you commit to the monthly retainer."
-      }
-    ]
-  },
-  "retainer": {
-    "label": "THE MONTHLY PARTNERSHIP",
-    "title": "What the AI Revenue and Operations Partner does each month.",
-    "groups": [
-      {
-        "title": "Included each month:",
-        "items": [
-          "Bid and estimate copilot: a workflow that drafts estimates from plans, specs or site notes for your estimator to review.",
-          "Inquiry intake and speed-to-response: capture web, phone and email inquiries, route them, and draft replies for approval.",
-          "CRM automation: HubSpot pipeline stages, follow-up tasks, quote status tracking and stale deal alerts.",
-          "Quote follow-up sequences, drafted for your approval.",
-          "Weekly operations dashboard: response times, open quotes, win rate and follow-up completion.",
-          "Target account and bid opportunity mapping.",
-          "Workflow documentation and SOPs for your team.",
-          "Brett's time: a weekly 30-minute operations call, a monthly executive review, workflow design and review before anything goes live, one team AI training session a month, and fixes and escalations."
-        ]
-      },
-      {
-        "title": "Not included:",
-        "items": [
-          "Paid ad management, media buying or ad spend.",
-          "Full ERP replacement or custom software outside the agreed workflows.",
-          "Your own software licenses, such as CRM, ERP or estimating seats.",
-          "Any external send or live system change without approval. You or Brett approve before anything goes live.",
-          "Work beyond the monthly plan or Brett's monthly hours. That needs a separate written change order."
-        ]
-      }
-    ]
-  },
-  "capabilities": {
-    "label": "WHAT DREKI DOES",
-    "title": "Five capabilities. One operations focus for this offer.",
-    "intro": "The AI Revenue and Operations Partner centers on AI operations and automation. Dreki also works in four other areas, scoped separately when they fit.",
-    "items": [
-      {
-        "title": "AI operations and automation",
-        "text": "Workflows for inquiry intake, estimates, CRM updates and follow-up, with your team approving what goes out."
-      },
-      {
-        "title": "Paid ads",
-        "text": "Google and Meta campaign builds, bid and budget checks, and creative testing."
-      },
-      {
-        "title": "SEO, AEO and GEO",
-        "text": "Technical fixes, service and location pages, and checks on how your company appears in Google and in AI answers such as ChatGPT, Perplexity and Gemini."
-      },
-      {
-        "title": "Signals and TAM",
-        "text": "Target account and bid opportunity mapping for your accounts and territories."
-      },
-      {
-        "title": "Creative and analytics",
-        "text": "Ad and content creative, plus tracking and reporting on what is working."
-      }
-    ],
-    "note": "Paid ads, SEO/AEO/GEO, signals and TAM, and creative and analytics are separate from the monthly operations scope unless agreed in writing."
-  },
-  "fit": {
-    "label": "FIT",
-    "title": "Who this is for.",
-    "groups": [
-      {
-        "title": "Good fit:",
-        "items": [
-          "Commercial contractors, industrial services firms and distributors.",
-          "Companies with about $10M to $50M in annual revenue.",
-          "Owners, presidents or operations leaders who want quotes out faster and follow-up that happens every time.",
-          "Teams that use a CRM, estimating tools or an ERP and want them to work together."
-        ]
-      },
-      {
-        "title": "Probably not a fit:",
-        "items": [
-          "Companies looking mainly for social media posting or a new logo.",
-          "Teams that want software installed without anyone reviewing what it sends.",
-          "Businesses that need a full ERP replacement."
-        ]
+        "label": "Review",
+        "title": "Track the work you approve.",
+        "text": "If you choose to work with Dreki, we agree on the scope and what to measure. You review the work before it goes out."
       }
     ]
   },
@@ -150,8 +77,7 @@ export const copy = {
     "label": "ABOUT DREKI",
     "title": "Veteran-owned, based in Manitou Beach, Michigan.",
     "paragraphs": [
-      "Dreki Solutions LLC was founded by Brett Moser, a U.S. Army veteran. Dreki Solutions LLC is an SBA-certified Service-Disabled Veteran-Owned Small Business (SDVOSB).",
-      "Brett reviews and approves the workflow design before anything goes live, and nothing is sent to your customers without your approval."
+      "Dreki Solutions LLC was founded by Brett Moser, a U.S. Army veteran. Dreki Solutions LLC is an SBA-certified Service-Disabled Veteran-Owned Small Business (SDVOSB)."
     ]
   },
   "faq": {
@@ -163,32 +89,32 @@ export const copy = {
         "answer": "The one-page snapshot looks at how customers find your business online, whether your website and business information build trust, and how easy it is to contact you. It highlights what to improve first. The full business audit is a separate, paid service. No purchase required."
       },
       {
-        "question": "Who is this for?",
-        "answer": "Owners, presidents and operations leaders at commercial contractors, industrial services firms and distributors, generally with $10M to $50M in annual revenue."
+        "question": "Who does Dreki work with?",
+        "answer": "Dreki works with small businesses across the United States from Manitou Beach, Michigan."
       },
       {
-        "question": "What does the 14-day diagnostic include?",
-        "answer": "A full map of your inquiry-to-quote-to-follow-up flow with timing at each step, 1 working pilot workflow built and tested, and a 90-day automation plan."
+        "question": "Can you guarantee a Google ranking or AI mention?",
+        "answer": "No. Search engines and AI platforms decide which sources to show. We can check visibility, correct errors on your site and track changes."
       },
       {
-        "question": "Do I have to commit to a monthly retainer?",
-        "answer": "No. The 14-day diagnostic is a separate project. You can review the pilot workflow and the 90-day plan before deciding whether to continue."
+        "question": "Do I need all five marketing services?",
+        "answer": "No. You can start with one area, such as improving a service page or reviewing a Google Ads campaign."
       },
       {
-        "question": "What happens during the monthly partnership?",
-        "answer": "Dreki builds, maintains and improves your quote and follow-up workflows. Brett meets with your team weekly and leads a monthly executive review."
+        "question": "Can you help with social media and branding?",
+        "answer": "Yes. Dreki offers social media planning, posts and videos, along with brand kits and personal brand development."
       },
       {
-        "question": "Will anything be sent to my customers automatically?",
-        "answer": "No. Replies and follow-up sequences are drafted for approval, and you or Brett approve before anything goes live."
+        "question": "What does outbound marketing involve?",
+        "answer": "We research potential customers, identify signals of interest and prepare outreach for you to review. Nothing goes to your customers without your approval."
       },
       {
-        "question": "Do you replace our CRM or ERP?",
-        "answer": "No. Dreki works with the tools you already use, such as HubSpot, and connects them with workflows. Full ERP replacement is out of scope."
+        "question": "How do you measure marketing performance?",
+        "answer": "We choose measures that fit the work. For example, we can compare ad spend with inquiries from each campaign when conversion tracking is in place."
       },
       {
-        "question": "Are paid ads or SEO included in the monthly partnership?",
-        "answer": "No. Paid ad management and media buying are separate scope. SEO, AEO and GEO, signals and TAM, and creative and analytics can be scoped separately."
+        "question": "What happens after the free snapshot?",
+        "answer": "You decide what to do next. You can use the recommendations yourself or ask Dreki about a project. There is no purchase requirement."
       }
     ]
   },
@@ -203,9 +129,9 @@ export const copy = {
 export const service = {
   "@context": "https://schema.org",
   "@type": "Service",
-  "@id": "https://www.dreki-solutions.ai/#offer2",
-  "name": "AI Revenue and Operations Partner",
-  "serviceType": "AI operations and workflow automation for quote and follow-up processes",
+  "@id": "https://www.dreki-solutions.ai/#marketing",
+  "name": "SEO, AEO & Digital Marketing",
+  "serviceType": "Digital marketing",
   "provider": {
     "@id": "https://www.dreki-solutions.ai/#organization"
   },
@@ -215,27 +141,15 @@ export const service = {
   },
   "audience": {
     "@type": "BusinessAudience",
-    "audienceType": "Commercial contractors, industrial services firms and distributors"
+    "audienceType": "Small businesses"
   },
-  "description": "Dreki Solutions maps how inquiries become quotes and follow-ups, then builds the workflows that keep them moving. The free business audit snapshot reviews how customers find, trust and contact your business online. The 14-day Paid Workflow Diagnostic and monthly retainer are separate services.",
+  "description": "Dreki helps small businesses show up where customers look, from Google to ChatGPT. We build search content, ads and videos, then track which channels bring in inquiries.",
   "hasOfferCatalog": {
     "@type": "OfferCatalog",
-    "name": "Offer path",
-    "itemListElement": [
-      {
-        "@type": "Offer",
-        "name": "Free Business Audit Snapshot"
-      },
-      {
-        "@type": "Offer",
-        "name": "14-day Paid Workflow Diagnostic",
-        "description": "Includes 1 working pilot workflow and a 90-day automation plan."
-      },
-      {
-        "@type": "Offer",
-        "name": "AI Revenue and Operations Partner retainer",
-        "description": "Dreki builds, maintains and improves your quote and follow-up workflows, with weekly operations calls and a monthly executive review."
-      }
-    ]
+    "name": "Marketing services",
+    "itemListElement": copy.services.items.map(({title, text}) => ({
+      "@type": "Offer",
+      itemOffered: { "@type": "Service", name: title, description: text }
+    }))
   }
 } as const;

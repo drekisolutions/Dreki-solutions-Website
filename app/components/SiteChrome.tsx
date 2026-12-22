@@ -201,7 +201,7 @@ export default function SiteChrome({ children }: { children: ReactNode }) {
               />
             </PageTurnLink>
             <p>
-              AI Revenue and Operations Partner for commercial contractors, industrial services firms and distributors.
+              SEO and AI search, ads and creative, video, outbound leads and analytics for small businesses.
             </p>
             <p className="footer-certification">
               SBA-certified Service-Disabled Veteran-Owned Small Business

@@ -1,7 +1,7 @@
 import Blueprint from "./Blueprint";
 import ScrollEffects from "./ScrollEffects";
 import Link from "next/link";
-import { SearchCheck, Route, Handshake, ArrowRight, ArrowDown, Check, Minus, Timer, Inbox, Network, Map, Workflow, Milestone, ShieldCheck } from "lucide-react";
+import { SearchCheck, Route, Handshake, ArrowRight, ArrowDown, Search, MessageCircleQuestion, Sparkles, ShieldCheck } from "lucide-react";
 import { copy, service } from "./copy";
 import SnapshotForm from "./SnapshotForm";
 
@@ -32,34 +32,21 @@ function Heading({ data, id, standalone }: { data: Intro; id: string; standalone
 function Cards({ id, data }: {
   id: string; data: Intro & {items: readonly {title: string; text: string; label?: string}[]; note?: string};
 }) {
-  const icons = id === "problem" ? [Timer, Inbox, Network] : [Map, Workflow, Milestone];
+  const icons = [Search, MessageCircleQuestion, Sparkles];
   return <section id={id} aria-labelledby={id+"-title"} data-sc-act="flow">
     <Heading id={id} data={data} />
     <div className="tiles">
       {data.items.map((item, i) => {
         const Icon = icons[i];
         return <div className="tile" key={item.title}>
-          {item.label ? <p className="step"><span>{item.label.split(" / ")[0]}</span> / {item.label.split(" / ")[1]}</p> : <Icon aria-hidden />}
+          {item.label ? <p className="step">{item.label}</p> : <Icon aria-hidden />}
           <h3>{item.title}</h3><p>{item.text}</p>
           {item.label && i === 0 && <Action />}
         </div>;
       })}
     </div>
     {data.note && <p className="note">{data.note}</p>}
-    {id === "diagnostic" && <Action />}
-  </section>;
-}
-
-function Comparison({ id, data }: {id:string; data: typeof copy.fit | typeof copy.retainer}) {
-  return <section id={id} aria-labelledby={id+"-title"} data-sc-act="flow">
-    <Heading id={id} data={data} />
-    <div className="comparison">{data.groups.map((group,i) => {
-      const Icon = i ? Minus : Check;
-      return <div key={group.title} className="tile">
-        <h3>{group.title}</h3>
-        <ul>{group.items.map(item => <li key={item}><Icon aria-hidden />{item}</li>)}</ul>
-      </div>;
-    })}</div>
+    {id === "search" && <Action />}
   </section>;
 }
 
@@ -76,7 +63,7 @@ function Schema({ value }: {value: object}) {
 }
 
 export default function Offer() {
-  const { hero, problem, steps, diagnostic, retainer, capabilities, fit, about, faq } = copy;
+  const { hero, services, search, steps, about, faq } = copy;
   return <main className="offer" id="main-content">
     <ScrollEffects />
     <Schema value={service} />
@@ -91,24 +78,24 @@ export default function Offer() {
         <p className="kicker">{hero.label}</p>
         <h1 id="top-title">{hero.title}</h1>
         <p>{hero.intro}</p>
-        <div className="actions"><Action /><a href="#how-it-works">See how it works <ArrowDown aria-hidden /></a></div>
+        <div className="actions"><Action /><a href="#services">Explore services <ArrowDown aria-hidden /></a></div>
         <p className="fine">{hero.note}</p>
       </div>
       <Blueprint />
       <p className="trust"><ShieldCheck aria-hidden />{hero.trust}</p>
     </section>
-    <Cards id="problem" data={problem} />
-    <Cards id="how-it-works" data={steps} />
-    <Cards id="diagnostic" data={diagnostic} />
-    <Comparison id="retainer" data={retainer} />
-    <section id="capabilities" aria-labelledby="capabilities-title">
-      <Heading data={capabilities} id="capabilities" />
-      {capabilities.items.map(item => <div className="capability" key={item.title}>
+    <section id="services" aria-labelledby="services-title">
+      <Heading data={services} id="services" />
+      {services.items.map(item => <div className="capability" key={item.title}>
         <h3>{item.title}</h3><p>{item.text}</p>
       </div>)}
-      <p className="note">{capabilities.note}</p>
+      <div className="actions">
+        <Link href="/brand-development">Brand development <ArrowRight aria-hidden /></Link>
+        <Link href="/social-media-marketing">Social media marketing <ArrowRight aria-hidden /></Link>
+      </div>
     </section>
-    <Comparison id="fit" data={fit} />
+    <Cards id="search" data={search} />
+    <Cards id="how-it-works" data={steps} />
     <section id="about" aria-labelledby="about-title">
       <Heading data={about} id="about" />
       <div>{about.paragraphs.map(text => <p key={text}>{text}</p>)}

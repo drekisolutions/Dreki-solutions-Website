@@ -89,7 +89,7 @@ body.dreki-forge:has(.offer) .header-cta {font-size:clamp(10px,3vw,14px);min-hei
 .offer .step span {font:600 17px var(--font-display)}
 .offer .tile p+a,.offer #about a {margin-top:22px}
 .offer .note {margin:28px 0 0;color:var(--ivory);padding-left:18px;border-left:2px solid var(--gold)}
-.offer #diagnostic > .request {margin-top:24px}
+.offer #search > .request {margin-top:24px}
 .offer ul {list-style:none;margin-top:18px}
 .offer li {display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line-soft)}
 .offer li svg {width:18px;margin-top:2px}

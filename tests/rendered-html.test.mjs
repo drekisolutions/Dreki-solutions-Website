@@ -24,8 +24,8 @@ const routeExpectations = [
   {
     path: "/",
     title:
-      "AI Revenue and Operations Partner for Contractors | Dreki Solutions",
-    h1: "Faster quotes and steady follow-up for commercial contractors and industrial services companies.",
+      "SEO, AEO & Digital Marketing | Dreki Solutions",
+    h1: "Help customers find you in search and AI answers.",
     indexable: true,
     socialImage: true,
   },
@@ -87,7 +87,7 @@ const routeExpectations = [
   },
 ];
 
-const primaryNavigation = ["/#how-it-works", "/#diagnostic", "/#capabilities", "/#faq", "/about"];
+const primaryNavigation = ["/#services", "/#search", "/#how-it-works", "/#faq", "/about"];
 
 const retiredRoutes = [
   "/agents",
@@ -416,12 +416,12 @@ test("existing service pages retain deliverables without public prices", async (
     assert.doesNotMatch(text, /\$\s*\d/);
 });
 
-test("Offer 2 copy without public pricing, actions, order, fields and FAQ schema", async () => {
+test("Marketing copy without public pricing, actions, order, fields and FAQ schema", async () => {
   const { body } = await fetchBuilt("/");
   const markup = visibleMarkup(body);
   const text = textContent(markup);
   let position = -1;
-  for (const id of ["top","problem","how-it-works","diagnostic","retainer","capabilities","fit","about","faq","snapshot"]) {
+  for (const id of ["top","services","search","how-it-works","about","faq","snapshot"]) {
     const index = markup.indexOf('id="'+id+'"');
     assert.ok(index > position, id);
     position = index;
@@ -431,10 +431,10 @@ test("Offer 2 copy without public pricing, actions, order, fields and FAQ schema
     else Object.values(value).forEach(check);
   };
   check(copy);
-  assert.match(text, /\$10M to \$50M/);
-  assert.doesNotMatch(text.replaceAll("$10M to $50M", ""), /\$\s*\d|\bUSD\b|bank transfer|credited in full/i);
+  assert.deepEqual(copy.services.items.map(item => item.title), ["SEO & AI Search", "Ads & Creative", "Video", "Outbound & Leads", "Analytics"]);
+  assert.doesNotMatch(text, /\$\s*\d|\bUSD\b|bank transfer|credited in full/i);
   assert.doesNotMatch(body, /\$3,?500|\$10,?000|"(?:price|priceCurrency|priceSpecification)"\s*:/i);
-  assert.doesNotMatch(text, /small businesses|social media marketing and brand development|\$1,000 a month|\$1,500|\$750|coming soon|manage billing|owner editor|[\u2013\u2014]/i);
+  assert.doesNotMatch(text, /commercial contractors|workflow diagnostic|AI revenue and operations partner|\$1,000 a month|\$1,500|\$750|coming soon|manage billing|owner editor|[\u2013\u2014]/i);
   assert.ok((text.match(/Request a free snapshot/g) ?? []).length >= 5);
   assert.equal(tagsNamed(markup, "details").length, 8);
   const schemas = Array.from(body.matchAll(/<script[^>]+type="application\/ld\+json"[^>]*>(.*?)<\/script>/gs), m => JSON.parse(m[1]));
