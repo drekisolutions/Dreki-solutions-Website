@@ -3,7 +3,7 @@ import Blueprint from "../offer/Blueprint";
 import ScrollEffects from "../offer/ScrollEffects";
 import type { Metadata } from "next";
 import { metadataFromRegistry } from "../content-registry";
-import { businessAddress, giveawaySchedule } from "@/lib/giveaway/content";
+import { giveawayEmail, businessAddress, giveawaySchedule } from "@/lib/giveaway/content";
 import GiveawayForm from "./GiveawayForm";
 import styles from "./giveaway.module.css";
 
@@ -186,7 +186,7 @@ export default function FoodMakersGiveawayPage() {
             Dreki Solutions may check eligibility and disqualify an entry that is incomplete, fraudulent, or breaks these rules. The winner is responsible for taxes on the prize. Dreki Solutions may issue a tax form if required. Entry information is used to run the giveaway, contact entrants about the giveaway and the scholarship, and deliver the prize or scholarship. See the <a href="/privacy">Privacy Policy</a>. By entering, you agree to these rules.
           </p>
           <p>
-            Questions: <a href="mailto:brett@dreki-solutions.ai">brett@dreki-solutions.ai</a>
+            Questions: <a href={`mailto:${giveawayEmail}`}>{giveawayEmail}</a>
           </p>
           <p className={styles.address}>Dreki Solutions LLC, {businessAddress}.</p>
         </div>

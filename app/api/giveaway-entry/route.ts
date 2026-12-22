@@ -1,4 +1,4 @@
-import { giveawayMessages } from "../../../lib/giveaway/content.ts";
+import { giveawayEmail, giveawayMessages } from "../../../lib/giveaway/content.ts";
 import { validateGiveawayEntry } from "../../../lib/giveaway/validation.ts";
 
 const MAX_BODY_BYTES = 16 * 1_024;
@@ -205,7 +205,7 @@ export async function POST(request: Request): Promise<Response> {
         ok: false,
         code: "rate_limited",
         message:
-          "Too many attempts. Please wait and try again, or email brett@dreki-solutions.ai.",
+          `Too many attempts. Please wait and try again, or email ${giveawayEmail}.`,
       },
       429,
     );

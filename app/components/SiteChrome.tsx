@@ -4,6 +4,7 @@ import AdMeasurementPreferences from "./AdMeasurementPreferences";
 
 import ServicesMenu, { type ServiceLink } from "./ServicesMenu";
 import Image from "next/image";
+import { giveawayEmail } from "@/lib/giveaway/content";
 import { usePathname } from "next/navigation";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { contact, giveawayNavRemaining, navigation } from "../site-data";
@@ -14,6 +15,7 @@ import ForgeAtmosphere, { ForgeMotionControl } from "./ForgeAtmosphere";
 export default function SiteChrome({ children, serviceLinks }: { children: ReactNode; serviceLinks: ServiceLink[] }) {
   const pathname = usePathname();
   const giveaway = pathname === "/food-makers-giveaway";
+  const footerEmail = giveaway ? giveawayEmail : contact.email;
   const offer = pathname === "/" || pathname === "/snapshot" || pathname.startsWith("/marketing/");
   const action = offer ? "#snapshot" : "/snapshot";
   const navHref = (href: string) => pathname === "/" && href.startsWith("/#") ? href.slice(1) : href;
@@ -270,7 +272,7 @@ export default function SiteChrome({ children, serviceLinks }: { children: React
             <AdMeasurementPreferences />
           </nav>
           <div className="footer-contact">
-            <a href={`mailto:${contact.email}`}>{contact.email}</a>
+            <a href={`mailto:${footerEmail}`}>{footerEmail}</a>
             <a href={contact.phoneHref}>{contact.phoneDisplay}</a>
           </div>
         </div>

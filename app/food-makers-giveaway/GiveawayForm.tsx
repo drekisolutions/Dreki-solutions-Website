@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState, type FormEvent } from "react";
-import { giveawayMessages } from "@/lib/giveaway/content";
+import { giveawayEmail, giveawayMessages } from "@/lib/giveaway/content";
 import styles from "./giveaway.module.css";
 
 type FieldName =
@@ -139,7 +139,7 @@ export default function GiveawayForm() {
           <h2 id="giveaway-form-title">{giveawayMessages.receivedTitle}</h2>
           <p>{message}</p>
           <p>
-            Questions: <a href="mailto:brett@dreki-solutions.ai">brett@dreki-solutions.ai</a>
+            Questions: <a href={`mailto:${giveawayEmail}`}>{giveawayEmail}</a>
           </p>
         </div>
       </section>
@@ -276,11 +276,11 @@ export default function GiveawayForm() {
         {status === "error" && message && (
           <div ref={statusRef} tabIndex={-1} role="alert" className={styles.error}>
             {message}{" "}
-            <a href="mailto:brett@dreki-solutions.ai?subject=New%20Year%20New%20Marketing%20Giveaway%20entry">Email Dreki</a>
+            <a href={`mailto:${giveawayEmail}?subject=New%20Year%20New%20Marketing%20Giveaway%20entry`}>Email Dreki</a>
           </div>
         )}
         <noscript>
-          <p>Enable JavaScript to submit this form, or email brett@dreki-solutions.ai.</p>
+          <p>Enable JavaScript to submit this form, or email {giveawayEmail}.</p>
         </noscript>
       </form>
     </section>

@@ -784,6 +784,8 @@ test("giveaway retains entry links, required controls, rules and scholarship dis
   const text = textContent(markup);
   assert.equal(tagsNamed(markup, "a").filter(tag => attributesFor(tag).get("href") === "#giveaway-entry").length, 2);
   assert.match(markup, /id="giveaway-entry"/);
+  assert.match(markup, /href="mailto:brett@drekihq\.com"/);
+  assert.doesNotMatch(markup, /brett@dreki-solutions\.ai/);
   assert.match(markup, /href="#giveaway-rules"/);
   assert.match(markup, /id="giveaway-rules"/);
   const fields = [...tagsNamed(markup, "input"), ...tagsNamed(markup, "textarea")];

@@ -1,3 +1,5 @@
+export const giveawayEmail = "brett@drekihq.com";
+
 export const giveawaySchedule = {
   openLabel: "Tuesday, Dec 22, 2026",
   closeLabel: "Thursday, Dec 31, 2026 at 11:59 PM ET",
@@ -10,9 +12,9 @@ export const businessAddress =
 
 export const giveawayMessages = {
   notConnected:
-    "The entry form is not connected yet. Email brett@dreki-solutions.ai with the same details and we will record your entry.",
+    `The entry form is not connected yet. Email ${giveawayEmail} with the same details and we will record your entry.`,
   sendFailed:
-    "We could not send your entry. Your details are still here. Try again, or email brett@dreki-solutions.ai.",
+    `We could not send your entry. Your details are still here. Try again, or email ${giveawayEmail}.`,
   checkFields: "Check every required field and try again.",
   notAccepted: "We could not accept this entry.",
   notOpen: `Entries open ${giveawaySchedule.openLabel}.`,
