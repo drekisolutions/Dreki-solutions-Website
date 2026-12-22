@@ -49,6 +49,13 @@ If that variable is unset, the API does not call a webhook and the page asks
 the visitor to email `brett@dreki-solutions.ai`. The payload includes an empty
 `company_website_confirm` field for the spam check.
 
+## Services video
+
+`/watch` hosts the 74 second services video that marketing emails link to. Media
+lives in `public/video/`. Sent emails load `dreki-services-preview.gif` from
+there, so keep that path. When the video changes, update the files, `duration`,
+chapter times and transcript in `app/watch/video.ts`.
+
 ## Voice capture
 
 Sofia files confirmed caller messages through `POST /api/voice/capture`. Delivery creates a ClickUp task and sends email with the existing Gmail credential. The checklist for `VOICE_CLICKUP_LIST_ID` and `VOICE_NOTIFY_EMAIL` is in `docs/voice-env.md`.
