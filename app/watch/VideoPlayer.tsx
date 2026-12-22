@@ -6,10 +6,11 @@ import styles from "./watch.module.css";
 
 export type StepTime = { start: number; time: string; title: string; text: string };
 
-export default function VideoPlayer({ sources, poster, steps }: {
+export default function VideoPlayer({ sources, poster, steps, preload = "metadata" }: {
   sources: { large: string; small: string };
   poster: string;
   steps: readonly StepTime[];
+  preload?: "metadata" | "none";
 }) {
   const player = useRef<HTMLVideoElement>(null);
   const [started, setStarted] = useState(false);
@@ -29,7 +30,7 @@ export default function VideoPlayer({ sources, poster, steps }: {
 
   return <div className={styles.stage}>
     <div className={styles.screen}>
-      <video ref={player} controls={started} playsInline preload="metadata" poster={poster}
+      <video ref={player} controls={started} playsInline preload={preload} poster={poster}
         width={1920} height={1080} aria-label="Dreki services video, 74 seconds, captions on screen"
         onPlay={() => setStarted(true)}>
         <source src={sources.small} type="video/mp4" media="(max-width: 767px)" />

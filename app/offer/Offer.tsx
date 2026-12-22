@@ -5,6 +5,8 @@ import Link from "next/link";
 import { SearchCheck, Route, Handshake, ArrowRight, ArrowDown, Search, MessageCircleQuestion, Sparkles, ShieldCheck } from "lucide-react";
 import { copy, service } from "./copy";
 import SnapshotForm from "./SnapshotForm";
+import VideoPlayer from "../watch/VideoPlayer";
+import { steps as chapters, video } from "../watch/video";
 
 export function Action() {
   return <a className="request" href="#snapshot">Request a free snapshot <ArrowRight aria-hidden /></a>;
@@ -84,6 +86,10 @@ export default function Offer() {
       </div>
       <Blueprint />
       <p className="trust"><ShieldCheck aria-hidden />{hero.trust}</p>
+    </section>
+    <section id="watch" aria-labelledby="watch-title">
+      <Heading id="watch" data={copy.watch} />
+      <VideoPlayer sources={video.sources} poster={video.poster} steps={chapters} preload="none" />
     </section>
     <section id="services" aria-labelledby="services-title">
       <Heading data={services} id="services" />

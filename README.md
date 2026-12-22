@@ -51,7 +51,8 @@ the visitor to email `brett@dreki-solutions.ai`. The payload includes an empty
 
 ## Services video
 
-`/watch` hosts the 74 second services video that marketing emails link to. Media
+`/watch` hosts the 74 second services video that marketing emails link to. The home
+page plays the same video, and the header and footer link to `/watch`. Media
 lives in `public/video/`. Sent emails load `dreki-services-preview.gif` from
 there, so keep that path. When the video changes, update the files, `duration`,
 chapter times and transcript in `app/watch/video.ts`.
