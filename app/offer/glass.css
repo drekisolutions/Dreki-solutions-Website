@@ -7,7 +7,7 @@ body.dreki-forge:has(.offer) .site-header {
   box-shadow: inset 0 1px #fff1, 0 8px 40px #03050a33;
 }
 body.dreki-forge .desktop-nav {gap:clamp(5px,.6vw,10px)}
-body.dreki-forge :is(.desktop-nav,.mobile-menu) a {
+body.dreki-forge :is(.desktop-nav,.mobile-menu) :is(a,.services-toggle) {
   display:inline-flex;justify-content:center;align-items:center;
   border:1px solid #f8e7be38;border-top-color:#fff1ce52;
   min-height:44px;font:500 clamp(12px,.98vw,15px)/1.2 var(--font-inter);
@@ -18,10 +18,11 @@ body.dreki-forge :is(.desktop-nav,.mobile-menu) a {
   text-transform:none;letter-spacing:0;
 }
 body.dreki-forge .desktop-nav a::after {content:none}
-body.dreki-forge .mobile-menu a {font-size:18px;min-height:54px;margin-bottom:14px}
+body.dreki-forge .mobile-menu :is(a,.services-toggle) {font-size:18px;min-height:54px;margin-bottom:14px}
 body.dreki-forge .site-header .menu-toggle {border-radius:50%}
 body.dreki-forge .desktop-nav a[aria-current],
-body.dreki-forge :is(.desktop-nav,.mobile-menu) a:is(:hover,:focus-visible) {
+body.dreki-forge .services-toggle:is([aria-expanded="true"],[data-active]),
+body.dreki-forge :is(.desktop-nav,.mobile-menu) :is(a,.services-toggle):is(:hover,:focus-visible) {
   color:#ffdfa0;border-color:#d6a750bf;background-color:#c9a45e1a;
 }
 body.dreki-forge .site-header .header-cta,
@@ -37,8 +38,10 @@ body.dreki-forge:has(.offer) :is(.request,.header-cta) {
   45% {scale:1.05;box-shadow:inset 0 1px #fff4,0 0 0 4px #ecc07012,0 4px 22px #dfa74b44}
 }
 @media(prefers-reduced-motion:no-preference) {
-  body.dreki-forge :is(.desktop-nav a,.mobile-menu a,.header-cta):is(:hover,:focus-visible) {
-    animation:dreki-pulse 1.45s cubic-bezier(.45,0,.3,1) infinite;
+  @media (hover:hover) and (pointer:fine) {
+    body.dreki-forge :is(.desktop-nav a,.mobile-menu a,.services-toggle,.header-cta):is(:hover,:focus-visible) {
+      animation:dreki-pulse 1.45s cubic-bezier(.45,0,.3,1) infinite;
+    }
   }
   body.dreki-forge:has(.offer) .offer .request:hover {transform:translateY(-1px) scale(1.02)}
   body.dreki-forge:has(.offer) .offer .request:active {transform:scale(.96)}
@@ -146,7 +149,7 @@ body.dreki-forge .offer #snapshot form fieldset :is(input:not([type=checkbox]),t
 @media (min-width:981px) and (max-width:1150px) {
   body:has(.offer) .header-right {gap:12px}
   body:has(.offer) .brand-link img {width:150px}
-  body.dreki-forge .desktop-nav a {font-size:12px;padding-inline:10px}
+  body.dreki-forge .desktop-nav :is(a,.services-toggle) {font-size:12px;padding-inline:10px}
 }
 @media(max-width:767px) {
   .offer .actions {gap:8px}
@@ -193,3 +196,38 @@ body.dreki-forge .offer #snapshot form fieldset :is(input:not([type=checkbox]),t
 @media (prefers-reduced-motion:reduce) {
   .offer #services a.capability,.offer .capability h3 svg {transition:none}
 }
+
+.services-menu {position:relative}
+.services-toggle {gap:6px;color:var(--ivory);cursor:pointer}
+.services-toggle[aria-expanded="true"] svg {transform:rotate(180deg)}
+.desktop-nav .services-panel {
+  position:absolute;top:calc(100% + 12px);left:0;width:260px;
+  max-height:calc(100dvh - 100px);overflow-y:auto;overscroll-behavior:contain;
+}
+.desktop-nav .services-menu:has([aria-expanded="true"])::after {
+  content:"";position:absolute;top:100%;left:0;width:260px;height:13px;
+}
+.services-panel {
+  padding:9px;border-radius:24px;border:1px solid #e2bf7e55;
+  background:linear-gradient(145deg,#322919f0,#10161af7 52%,#101318ee);
+  backdrop-filter:blur(25px) saturate(145%);
+  box-shadow:inset 0 1px #fff1,0 18px 45px #0007;
+}
+body.dreki-forge :is(.desktop-nav,.mobile-menu) .services-panel a {
+  justify-content:flex-start;gap:13px;width:100%;min-height:46px;
+  margin:0;padding:10px 16px;font-size:15px;color:#faf5e9;
+  border-color:transparent;background:transparent;box-shadow:none;
+}
+body.dreki-forge .services-panel a svg {color:#f5ce85}
+body.dreki-forge .services-panel a:last-child {margin-top:6px;border-top-color:#f5ce853d}
+body.dreki-forge :is(.desktop-nav,.mobile-menu) .services-panel a:is(:hover,:focus-visible,[aria-current]) {
+  background:#dfaf531a;color:#ffdfa0;border-color:#d6a75099;
+}
+.mobile-menu .services-toggle {width:100%}
+.mobile-menu .services-panel {margin:-4px 0 14px}
+body.dreki-forge .mobile-menu .services-panel a {min-height:48px;font-size:16px}
+@media(prefers-reduced-motion:no-preference) {
+  .services-toggle svg {transition:transform .2s}
+  .services-panel:not([hidden]) {animation:services-in .18s ease-out}
+}
+@keyframes services-in {from {opacity:0;transform:translateY(-5px)}}

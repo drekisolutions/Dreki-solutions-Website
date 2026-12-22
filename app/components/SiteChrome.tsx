@@ -2,6 +2,7 @@
 
 import AdMeasurementPreferences from "./AdMeasurementPreferences";
 
+import ServicesMenu, { type ServiceLink } from "./ServicesMenu";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { type ReactNode, useEffect, useRef, useState } from "react";
@@ -10,7 +11,7 @@ import { siteConfig } from "../site-config";
 import PageTurnLink from "./PageTurnLink";
 import ForgeAtmosphere, { ForgeMotionControl } from "./ForgeAtmosphere";
 
-export default function SiteChrome({ children }: { children: ReactNode }) {
+export default function SiteChrome({ children, serviceLinks }: { children: ReactNode; serviceLinks: ServiceLink[] }) {
   const pathname = usePathname();
   const offer = pathname === "/" || pathname === "/snapshot" || pathname.startsWith("/marketing/");
   const action = offer ? "#snapshot" : "/snapshot";
@@ -34,7 +35,12 @@ export default function SiteChrome({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!menuOpen) return;
 
+    const desktop = window.matchMedia("(min-width: 981px)");
+    const closeOnDesktop = () => { if (desktop.matches) setMenuOpen(false); };
+    desktop.addEventListener("change", closeOnDesktop);
+
     const handleMenuKeyDown = (event: KeyboardEvent) => {
+      if (event.defaultPrevented) return;
       if (event.key === "Escape") {
         setMenuOpen(false);
         window.requestAnimationFrame(() => menuButtonRef.current?.focus());
@@ -44,8 +50,8 @@ export default function SiteChrome({ children }: { children: ReactNode }) {
       if (event.key !== "Tab") return;
 
       const menuLinks = Array.from(
-        menuRef.current?.querySelectorAll<HTMLAnchorElement>("a[href]") ?? [],
-      );
+        menuRef.current?.querySelectorAll<HTMLElement>("button, a[href]") ?? [],
+      ).filter(element => !element.closest("[hidden]"));
       const focusable = menuButtonRef.current
         ? [menuButtonRef.current, ...menuLinks]
         : menuLinks;
@@ -71,10 +77,11 @@ export default function SiteChrome({ children }: { children: ReactNode }) {
     document.addEventListener("keydown", handleMenuKeyDown);
     document.body.dataset.menuOpen = "true";
     window.requestAnimationFrame(() => {
-      menuRef.current?.querySelector<HTMLAnchorElement>("a[href]")?.focus();
+      menuRef.current?.querySelector<HTMLElement>("button, a[href]")?.focus();
     });
 
     return () => {
+      desktop.removeEventListener("change", closeOnDesktop);
       document.removeEventListener("keydown", handleMenuKeyDown);
       delete document.body.dataset.menuOpen;
     };
@@ -119,7 +126,8 @@ export default function SiteChrome({ children }: { children: ReactNode }) {
 
         <div className="header-right">
           <nav className="desktop-nav" aria-label="Main navigation">
-            {navigation.map((item) => (
+            <ServicesMenu key={pathname} links={serviceLinks} pathname={pathname} />
+            {navigation.filter(item => item.href !== "/#services").map((item) => (
               <PageTurnLink
                 href={navHref(item.href)}
                 key={item.href}
@@ -164,7 +172,9 @@ export default function SiteChrome({ children }: { children: ReactNode }) {
         aria-hidden={!menuOpen}
         inert={!menuOpen}
       >
-        {navigation.map((item) => (
+        <ServicesMenu key={String(menuOpen)} mobile links={serviceLinks} pathname={pathname}
+          onNavigate={() => setMenuOpen(false)} />
+        {navigation.filter(item => item.href !== "/#services").map((item) => (
           <PageTurnLink
             href={navHref(item.href)}
             key={item.href}

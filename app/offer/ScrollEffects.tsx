@@ -43,7 +43,7 @@ function Tracer() {
       }
       x.set(e.clientX); y.set(e.clientY);
       opacity.set(e.target instanceof Element && e.target.closest("a, button, input, textarea, summary, label") ? .34 : 1);
-      const el = e.target instanceof Element ? e.target.closest<HTMLElement>(".offer .tile,.offer details,.desktop-nav a") : null;
+      const el = e.target instanceof Element ? e.target.closest<HTMLElement>(".offer .tile,.offer details,.desktop-nav a,.services-toggle") : null;
       if (active !== el) {
         active?.classList.remove("lit");
         active = el;

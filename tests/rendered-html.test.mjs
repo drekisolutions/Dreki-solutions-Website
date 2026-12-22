@@ -292,6 +292,15 @@ test("keeps primary navigation focused and makes the free snapshot the main acti
       attributesFor(tag).get("href"),
     );
 
+    for (const id of ["desktop-services", "mobile-services"]) {
+      const trigger = tagsNamed(markup, "button").map(attributesFor).find(tag => tag.get("aria-controls") === id);
+      assert.equal(trigger?.get("aria-expanded"), "false");
+      const panel = markup.split('id="' + id + '"')[1]?.split("</div>")[0];
+      assert.ok(panel, id);
+      const paths = tagsNamed(panel, "a").map(tag => attributesFor(tag).get("href"));
+      assert.deepEqual(paths, [...marketingPages.map(page => page.path), expected.path === "/" ? "#services" : "/#services"]);
+    }
+
     for (const route of primaryNavigation) {
       assert.ok(hrefs.includes(expected.path === "/" && route.startsWith("/#") ? route.slice(1) : route), `${expected.path} is missing ${route}`);
     }

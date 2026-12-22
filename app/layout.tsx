@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import AnalyticsGate from "./components/AnalyticsGate";
 import { openAiAdsBootstrap } from "./openai-ads-pixel";
+import { marketingPages } from "./offer/marketing";
 import SiteChrome from "./components/SiteChrome";
 import { getContentEntry } from "./content-registry";
 import { absoluteUrl, siteConfig } from "./site-config";
@@ -97,7 +98,9 @@ export default function RootLayout({
         <script id="openai-ads-pixel" dangerouslySetInnerHTML={{ __html: openAiAdsBootstrap }} />
       </head>
       <body className="dreki-forge">
-        <SiteChrome>{children}</SiteChrome>
+        <SiteChrome serviceLinks={marketingPages.map(({area, path}) => ({area, path}))}>
+          {children}
+        </SiteChrome>
         <AnalyticsGate cloudflareToken={analyticsToken} />
         <script
           type="application/ld+json"
