@@ -1,6 +1,7 @@
 "use client";
 
 import { usePathname, useRouter } from "next/navigation";
+import Link from "next/link";
 import { type MouseEvent, type ReactNode, useEffect, useRef } from "react";
 
 type ViewTransitionDocument = Document & {
@@ -102,7 +103,7 @@ export default function PageTurnLink({
           new Promise<void>((resolve) => {
             resolveRouteRef.current = resolve;
             router.push(href);
-            timeoutRef.current = window.setTimeout(resolve, 2400);
+            timeoutRef.current = window.setTimeout(resolve, 250);
           }),
       );
       void transition.finished.finally(() => {
@@ -114,12 +115,12 @@ export default function PageTurnLink({
     }
 
     root.dataset.pageTransition = "fallback";
-    timeoutRef.current = window.setTimeout(() => router.push(href), 560);
-    window.setTimeout(() => root.removeAttribute("data-page-transition"), 1520);
+    router.push(href);
+    window.setTimeout(() => root.removeAttribute("data-page-transition"), 320);
   };
 
   return (
-    <a
+    <Link
       href={href}
       className={className}
       aria-label={ariaLabel}
@@ -127,6 +128,6 @@ export default function PageTurnLink({
       onClick={handleClick}
     >
       {children}
-    </a>
+    </Link>
   );
 }

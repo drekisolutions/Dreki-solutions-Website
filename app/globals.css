@@ -1845,16 +1845,16 @@ p {
 }
 
 html[data-page-transition="fallback"] .page-turn-curtain {
-  animation: fallback-page-turn 1520ms cubic-bezier(0.65, 0, 0.25, 1) both;
+  animation: fallback-page-turn 320ms cubic-bezier(0.65, 0, 0.25, 1) both;
 }
 
 ::view-transition-old(root) {
-  animation: page-fold-old 840ms cubic-bezier(0.65, 0, 0.25, 1) both;
+  animation: page-fold-old 220ms cubic-bezier(0.65, 0, 0.25, 1) both;
   transform-origin: left center;
 }
 
 ::view-transition-new(root) {
-  animation: page-fold-new 1040ms cubic-bezier(0.2, 0.72, 0.2, 1) both;
+  animation: page-fold-new 300ms cubic-bezier(0.2, 0.72, 0.2, 1) both;
 }
 
 @keyframes header-glare {
