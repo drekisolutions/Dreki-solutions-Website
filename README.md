@@ -39,6 +39,16 @@ bounded request bodies, an empty honeypot, and best-effort per-instance
 throttling reduce abuse; configure platform rate limits for shared enforcement
 across serverless instances if traffic requires it.
 
+## Food makers giveaway
+
+`/food-makers-giveaway` is the New Year, New Marketing Giveaway page for
+small-batch food makers. The entry form posts JSON to `/api/giveaway-entry`,
+which forwards it to the server-only `GIVEAWAY_WEBHOOK_URL`. Production should
+use `https://drekisolutions.app.n8n.cloud/webhook/food-makers-giveaway-entry`.
+If that variable is unset, the API does not call a webhook and the page asks
+the visitor to email `brett@dreki-solutions.ai`. The payload includes an empty
+`company_website_confirm` field for the spam check.
+
 ## Voice capture
 
 Sofia files confirmed caller messages through `POST /api/voice/capture`. Delivery creates a ClickUp task and sends email with the existing Gmail credential. The checklist for `VOICE_CLICKUP_LIST_ID` and `VOICE_NOTIFY_EMAIL` is in `docs/voice-env.md`.
