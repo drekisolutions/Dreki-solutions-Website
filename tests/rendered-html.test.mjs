@@ -37,7 +37,7 @@ const routeExpectations = [
   {
     path: "/",
     title:
-      "SEO, AEO & Digital Marketing | Dreki Solutions",
+      "AI Marketing Agency for Small Businesses | Dreki Solutions",
     h1: "Help customers find you in search and AI answers.",
     indexable: true,
     socialImage: true,
@@ -466,7 +466,7 @@ test("Marketing copy without public pricing, actions, order, fields and FAQ sche
   assert.doesNotMatch(body, /\$3,?500|\$10,?000|"(?:price|priceCurrency|priceSpecification)"\s*:/i);
   assert.doesNotMatch(text, /commercial contractors|workflow diagnostic|AI revenue and operations partner|\$1,000 a month|\$1,500|\$750|coming soon|manage billing|owner editor|[\u2013\u2014]/i);
   assert.ok((text.match(/Request a free snapshot/g) ?? []).length >= 5);
-  assert.equal(tagsNamed(markup, "details").length, 8);
+  assert.equal(tagsNamed(markup, "details").length, copy.faq.questions.length);
   const schemas = Array.from(body.matchAll(/<script[^>]+type="application\/ld\+json"[^>]*>(.*?)<\/script>/gs), m => JSON.parse(m[1]));
   assert.deepEqual(schemas.find(s => s["@type"] === "Service"), service);
   assert.ok(schemas.some(s => s["@type"] === "Organization" && s["@id"] === service.provider["@id"]));

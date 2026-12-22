@@ -18,9 +18,9 @@ type LandingPage = {
 export const marketing = {
   "SEO & AI Search": {
     slug: "seo-ai-search",
-    title: "SEO, AEO & AI Search for Small Businesses",
-    description: "Improve service pages, address technical SEO issues and check how AI assistants describe your business. Explore Dreki’s SEO, AEO and GEO services.",
-    headline: "SEO and AI search for small businesses",
+    title: "AI Search Optimization & AEO for Small Business",
+    description: "AI search optimization, SEO and AEO for small businesses. We improve your service pages and check how ChatGPT, Gemini and Perplexity describe you.",
+    headline: "AI search optimization and SEO for small businesses",
     answer: "Dreki helps customers find accurate answers about your business in search engines and AI tools. We review your website, research customer questions and improve the pages that answer them.",
     focus: "Can customers find the right service in the right place?",
     work: [
@@ -30,6 +30,9 @@ export const marketing = {
     ],
     example: ["“Do you repair commercial doors in my area?”", "A page that says only “door services” leaves the customer guessing. A useful answer names the kinds of doors you repair, lists the areas you actually serve and explains what to include in a repair request."],
     questions: [
+      ["What is answer engine optimization (AEO)?", "Answer engine optimization means writing your website so Google, ChatGPT and other AI tools can pull a clear answer from it and name your business as the source. For a small business, that usually means plain pages that say what you do, where you work and how to hire you."],
+      ["What does an AEO agency do?", "An AEO agency finds the questions your customers ask, puts direct answers on the right service pages and labels them so search engines can read them. Dreki also checks that your business details match across your website and listings."],
+      ["How can I check whether AI tools name my business?", "Once a month, ask ChatGPT, Gemini and Google the same five questions your customers ask most. Write down whether your business is named and whether the details are right, then fix anything wrong or missing on your own site first."],
       ["How do SEO, AEO and GEO differ?", "Search engine optimization (SEO) helps people discover your pages. Answer engine optimization (AEO) makes specific answers easy to extract. Generative engine optimization (GEO) focuses on how AI systems represent your business when composing a response."],
       ["Do I need a page for every city?", "Only create a location page when you can give customers useful local information. If the service and details are the same across several towns, a clear service area on one page may be enough."],
       ["Can Dreki guarantee an AI citation or a top ranking?", "No. Search engines and AI platforms choose which sources to show. We can improve your pages and check how visibility changes for the questions your customers ask."]
