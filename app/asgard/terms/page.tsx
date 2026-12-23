@@ -3,6 +3,7 @@ import Link from "next/link";
 import { absoluteUrl } from "@/app/site-config";
 
 export const metadata: Metadata = {
+  robots: { index: false, follow: true },
   title: "Asgard OS: access and setup",
   description: "Account access, permissions and workflow activation for the authorized Asgard OS agency operator.",
   alternates: { canonical: absoluteUrl("/asgard/terms") },

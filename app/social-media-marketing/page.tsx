@@ -1,3 +1,4 @@
+import { PageSchema } from "../page-schema";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { metadataFromRegistry } from "../content-registry";
@@ -11,6 +12,7 @@ export const metadata: Metadata = metadataFromRegistry(
 export default function SocialMediaMarketingPage() {
   return (
     <main className="page-main legal-page service-page" id="main-content">
+      <PageSchema path="/social-media-marketing" name="Social media marketing for small businesses" description="Monthly content planning, production and approved posting for owner-led small businesses." kind="WebPage" serviceType="Social media marketing" />
       <section
         className="page-section legal-section"
         aria-labelledby="social-media-title"
@@ -79,6 +81,11 @@ export default function SocialMediaMarketingPage() {
             </p>
           </section>
 
+          <section aria-labelledby="social-media-measure-title">
+            <h2 id="social-media-measure-title">How do you measure social media marketing?</h2>
+            <p>Views and engagement help show what holds attention. Website visits and recorded inquiries help show whether the content supports a business goal. See our <Link href="/marketing/marketing-analytics">marketing analytics and conversion tracking</Link> service; a social interaction is not automatically a sale.</p>
+            <p>For content that needs footage, see <Link href="/marketing/video-marketing">short-form video marketing</Link>. For paid distribution, see <Link href="/marketing/paid-ads-creative">Google and Meta advertising</Link>.</p>
+          </section>
           <section aria-labelledby="social-media-start-title">
             <h2 id="social-media-start-title">How do I start?</h2>
             <p>
@@ -87,7 +94,7 @@ export default function SocialMediaMarketingPage() {
               A full audit is a separate, paid service.
             </p>
             <p>
-              <a className="button button-primary" href="/free-audit">
+              <a className="button button-primary" href="/snapshot">
                 Request your free snapshot
               </a>
             </p>

@@ -3,7 +3,7 @@ export const copy = {
     "label": "AI MARKETING AGENCY FOR SMALL BUSINESSES",
     "title": "Help customers find you in search and AI answers.",
     "intro": "Dreki is a veteran-owned AI marketing agency for small businesses. We help you show up where customers look, from Google to ChatGPT, then track which channels bring in inquiries.",
-    "note": "Get a free one-page snapshot of how customers find and contact your business online. No purchase required.",
+    "note": "Get a free one-page digital presence snapshot of how customers find, trust and contact your business online. No purchase required.",
     "trust": "Veteran-owned. SBA-certified Service-Disabled Veteran-Owned Small Business (SDVOSB). Manitou Beach, Michigan."
   },
   "watch": {
@@ -14,7 +14,7 @@ export const copy = {
   "services": {
     "label": "MARKETING SERVICES",
     "title": "Where do you need help?",
-    "intro": "Start with the part of your marketing that needs attention. If you’re unsure, the free business audit snapshot can help you choose.",
+    "intro": "Start with the part of your marketing that needs attention. If you’re unsure, the free digital presence snapshot can help you choose.",
     "items": [
       {
         "title": "SEO & AI Search",
@@ -59,7 +59,7 @@ export const copy = {
   },
   "steps": {
     "label": "HOW IT WORKS",
-    "title": "Start with a free business audit snapshot.",
+    "title": "Start with a free digital presence snapshot.",
     "items": [
       {
         "label": "Snapshot",
@@ -94,7 +94,7 @@ export const copy = {
         "answer": "An AI marketing agency uses AI tools to help with research and first drafts, such as customer questions, ad copy and video scripts. At Dreki, that work supports your search content, ads, videos and outreach. You review the work before it goes out."
       },
       {
-        "question": "What does the free business audit snapshot include?",
+        "question": "What does the free digital presence snapshot include?",
         "answer": "The one-page snapshot looks at how customers find your business online, whether your website and business information build trust, and how easy it is to contact you. It highlights what to improve first. The full business audit is a separate, paid service. No purchase required."
       },
       {
@@ -129,7 +129,7 @@ export const copy = {
   },
   "snapshot": {
     "label": "FREE SNAPSHOT",
-    "title": "Request your free business audit snapshot.",
+    "title": "Request your free digital presence snapshot.",
     "intro": "See how customers find your business online, what builds their trust and how easily they can contact you. Brett will follow up by email about your free one-page snapshot. A full business audit is a separate, paid service."
   },
   "closing": "Start with the free snapshot. Decide on the rest after you see it."

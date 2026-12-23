@@ -42,7 +42,7 @@ export default function VideoPlayer({ sources, poster, steps, preload = "metadat
     </div>
     <noscript><a href={sources.small}>Play the video</a></noscript>
     <div className={styles.action}>
-      <a className="request" href="#snapshot">Request a free audit snapshot <ArrowRight aria-hidden /></a>
+      <a className="request" href="#snapshot">Request a free digital presence snapshot <ArrowRight aria-hidden /></a>
       <p className="fine">One page, no purchase required.</p>
     </div>
     <ol className={styles.steps} aria-label="Jump to a part of the video">

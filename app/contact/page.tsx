@@ -1,3 +1,4 @@
+import { PageSchema } from "../page-schema";
 import type { Metadata } from "next";
 import { isLeadCaptureConfigured } from "@/lib/leads/configuration";
 import { LeadForm } from "../components/lead-form";
@@ -11,15 +12,15 @@ export default function ContactPage() {
 
   return (
     <main className="page-main launch-page" id="main-content">
+      <PageSchema path="/contact" name="Contact Dreki Solutions" description="Contact Dreki about SEO, AI search, advertising, social media, brand development or a free digital presence snapshot." kind="ContactPage" />
       <section className="contact-hero" aria-labelledby="contact-title">
         <div>
           <p className="eyebrow">Get in touch</p>
           <h1 id="contact-title">Tell us about your business.</h1>
           <p>
-            Share where you are today and what you want help with: social
-            media, your brand, or a look at how you show up online. The free snapshot is the best place to start.
+            Share where you are today and what you want help with: SEO and AI search, advertising, video, social media, your brand or lead research. The free digital presence snapshot is the best place to start.
           </p>
-          <a className="button button-primary" href="/free-audit">
+          <a className="button button-primary" href="/snapshot">
             Request a Free Digital Presence Snapshot
           </a>
         </div>
@@ -28,8 +29,7 @@ export default function ContactPage() {
           <a href={`mailto:${contact.email}`}>{contact.email}</a>
           <a href={contact.phoneHref}>{contact.phoneDisplay}</a>
           <p>
-            Online delivery will activate when the approved HubSpot and
-            verification settings are present. Direct email remains available.
+            Based in Manitou Beach, Michigan. Working with small businesses across the United States. Direct email and phone are available.
           </p>
         </address>
       </section>

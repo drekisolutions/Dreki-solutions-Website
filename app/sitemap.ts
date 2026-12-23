@@ -30,6 +30,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const newsletters = await publishedPosts("newsletter").catch(() => []);
   return [
     ...pages,
+    ...(newsletters.length ? [{ url: absoluteUrl("/newsletter"), lastModified: new Date(Math.max(...newsletters.map(post => new Date(post.publishedAt).getTime()))) }] : []),
     ...newsletters.map((post) => ({
       url: absoluteUrl(`/newsletter/${post.slug}`),
       lastModified: new Date(post.publishedAt),

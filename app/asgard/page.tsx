@@ -3,6 +3,7 @@ import Link from "next/link";
 import { absoluteUrl } from "@/app/site-config";
 
 export const metadata: Metadata = {
+  robots: { index: false, follow: true },
   title: "Asgard OS",
   description: "An agency review workspace from Dreki Solutions LLC.",
   alternates: { canonical: absoluteUrl("/asgard") },

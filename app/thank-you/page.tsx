@@ -16,7 +16,7 @@ export default function ThankYouPage() {
         eyebrow="Inquiry received"
         title="Thank you for reaching out."
         lede="Dreki will review your message and the contact details you provided."
-        primaryHref="/free-audit"
+        primaryHref="/snapshot"
         primaryLabel="Request a Free Snapshot"
         secondaryHref="/"
         secondaryLabel="Return Home"
@@ -76,7 +76,7 @@ export default function ThankYouPage() {
               description: "See what is included and how long it takes.",
             },
             {
-              href: "/free-audit",
+              href: "/snapshot",
               label: "Free digital presence snapshot",
               description: "A free review of how customers find you online.",
             },

@@ -1,3 +1,4 @@
+import { PageSchema } from "../page-schema";
 import type { Metadata } from "next";
 import Image from "next/image";
 import {
@@ -28,6 +29,7 @@ const principles = [
 export default function AboutPage() {
   return (
     <main className="page-main launch-page" id="main-content">
+      <PageSchema path="/about" name="About Brett Moser and Dreki Solutions" description="Veteran-owned digital marketing agency based in Manitou Beach, Michigan." kind="AboutPage" />
       <section className="about-hero launch-about-hero" aria-labelledby="about-title">
         <div className="about-portrait" aria-hidden="true">
           <Image
@@ -43,7 +45,7 @@ export default function AboutPage() {
           <p className="eyebrow">Dreki Solutions LLC</p>
           <h1 id="about-title">Good work deserves to be found.</h1>
           <p>
-            U.S. Army veteran Brett Moser founded Dreki Solutions to help
+            Based in Manitou Beach, Michigan, U.S. Army veteran <span id="brett-moser">Brett Moser</span> founded Dreki Solutions to help
             owner-led small businesses get found, look the part, and stay in
             front of customers.
           </p>
@@ -52,9 +54,7 @@ export default function AboutPage() {
             Small Business (SDVOSB).
           </p>
           <p>
-            Dreki helps with SEO and AI search, ads and creative, video,
-            outbound leads and analytics. You approve the work before it
-            goes out.
+            Dreki serves small businesses nationwide with SEO, AI search optimization, ads and creative, video, outbound leads and analytics. We also provide social media and brand development. You approve the work before it goes out.
           </p>
           <a className="button button-primary" href="/snapshot">
             Start with a free snapshot
@@ -83,7 +83,7 @@ export default function AboutPage() {
         id="about-process"
         eyebrow="How Dreki works"
         title="From a first look to a steady presence."
-        intro="Every engagement starts with the free digital presence snapshot."
+        intro="Start with a free digital presence snapshot. A full audit is a separate, paid service."
         className="launch-section--contrast"
       >
         <LaunchWorkflow label="Dreki delivery process" steps={processSteps} />

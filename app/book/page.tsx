@@ -1,3 +1,4 @@
+import { PageSchema } from "../page-schema";
 import type { Metadata } from "next";
 import PageTurnLink from "../components/PageTurnLink";
 import {
@@ -28,13 +29,14 @@ const preparation = [
 export default function BookPage() {
   return (
     <main className="page-main launch-page" id="main-content">
+      <PageSchema path="/book" name="Book a small business marketing consultation" description="Discuss your business goals and whether Dreki marketing services are the right fit." kind="WebPage" />
       <LaunchHero
         eyebrow="Book a call"
         title="Talk through your marketing."
-        lede="Use the call to go over your goals and whether social media marketing or brand development is a fit for your business."
+        lede="Use the call to go over your goals and whether SEO, AI search optimization, ads, social media or brand development is a fit for your business."
         primaryHref="/contact#consultation"
         primaryLabel="Request a Call"
-        secondaryHref="/free-audit"
+        secondaryHref="/snapshot"
         secondaryLabel="Start with a Free Snapshot"
       >
         <div className="launch-signal-panel">

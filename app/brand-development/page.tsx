@@ -1,3 +1,4 @@
+import { PageSchema } from "../page-schema";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { metadataFromRegistry } from "../content-registry";
@@ -8,6 +9,7 @@ export const metadata: Metadata = metadataFromRegistry("/brand-development");
 export default function BrandDevelopmentPage() {
   return (
     <main className="page-main legal-page service-page" id="main-content">
+      <PageSchema path="/brand-development" name="Brand development for small businesses" description="Business brand kits, owner personal branding and ongoing content support." kind="WebPage" serviceType="Brand development" />
       <section
         className="page-section legal-section"
         aria-labelledby="brand-development-title"
@@ -70,7 +72,12 @@ export default function BrandDevelopmentPage() {
 
           <section aria-labelledby="brand-time-title">
             <h2 id="brand-time-title">How long does it take?</h2>
-            <p>About 1 to 2 weeks.</p>
+            <p>About 1 to 2 weeks, depending on the scope and time needed for your review.</p>
+          </section>
+          <section aria-labelledby="brand-identity-title">
+            <h2 id="brand-identity-title">What is included in a brand identity?</h2>
+            <p>A business brand kit includes the logo, color palette, typography and usage guidelines. Owner personal branding focuses on positioning and profiles. Ongoing content is a separate option.</p>
+            <p>See how a fictional company's visual identity becomes marketing assets in our <Link href="/watch">74-second brand demonstration</Link>. It is a demonstration, not a client case study.</p>
           </section>
 
           <section aria-labelledby="brand-start-title">
@@ -81,7 +88,7 @@ export default function BrandDevelopmentPage() {
               A full audit is a separate, paid service.
             </p>
             <p>
-              <a className="button button-primary" href="/free-audit">
+              <a className="button button-primary" href="/snapshot">
                 Request your free snapshot
               </a>
             </p>

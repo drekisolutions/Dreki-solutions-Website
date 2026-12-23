@@ -74,17 +74,27 @@ const structuredData = {
     addressCountry: "US",
   },
   name: siteConfig.legalName,
+  alternateName: siteConfig.name,
+  description: "Veteran-owned digital marketing agency based in Manitou Beach, Michigan, serving small businesses across the United States.",
+  areaServed: { "@type": "Country", name: "United States" },
   url: absoluteUrl("/"),
   logo: absoluteUrl("/brand/dreki-icon-1024.webp"),
   email: "brett@dreki-solutions.ai",
   telephone: "+1-517-215-7573",
-  founder: { "@type": "Person", name: "Brett Moser" },
+  founder: { "@type": "Person", "@id": absoluteUrl("/about#brett-moser"), name: "Brett Moser", url: absoluteUrl("/about") },
+  contactPoint: { "@type": "ContactPoint", contactType: "customer inquiries", email: "brett@dreki-solutions.ai", telephone: "+1-517-215-7573" },
 };
 
 const serializedStructuredData = JSON.stringify(structuredData).replace(
   /</g,
   "\\u003c",
 );
+
+const websiteStructuredData = {
+  "@context": "https://schema.org", "@type": "WebSite", "@id": absoluteUrl("/#website"),
+  url: absoluteUrl("/"), name: siteConfig.name, inLanguage: "en-US",
+  publisher: { "@id": absoluteUrl("/#organization") }
+};
 
 const analyticsToken =
   process.env.NEXT_PUBLIC_CLOUDFLARE_WEB_ANALYTICS_TOKEN?.trim();
@@ -101,6 +111,7 @@ export default function RootLayout({
         <SiteChrome serviceLinks={marketingPages.map(({area, path}) => ({area, path}))}>
           {children}
         </SiteChrome>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteStructuredData).replace(/</g, "\\u003c") }} />
         <AnalyticsGate cloudflareToken={analyticsToken} />
         <script
           type="application/ld+json"

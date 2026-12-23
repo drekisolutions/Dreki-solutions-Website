@@ -29,9 +29,9 @@ const routeExpectations = [
   },
   {
     path: "/free-audit",
-    title: "Free Digital Presence Snapshot | Dreki Solutions",
+    title: "Digital Presence Snapshot Request | Dreki Solutions",
     h1: "See your business the way customers do.",
-    indexable: true,
+    indexable: false,
     socialImage: true,
   },
   {
@@ -44,8 +44,8 @@ const routeExpectations = [
   },
   {
     path: "/snapshot",
-    title: "Free Business Audit Snapshot | Dreki Solutions",
-    h1: "Request your free business audit snapshot.",
+    title: "Free Digital Presence Snapshot | Dreki Solutions",
+    h1: "Request your free digital presence snapshot.",
     indexable: true,
     socialImage: true,
   },
@@ -72,21 +72,21 @@ const routeExpectations = [
   },
   {
     path: "/about",
-    title: "About | Dreki Solutions",
+    title: "About Brett Moser & Dreki Solutions | Dreki Solutions",
     h1: "Good work deserves to be found.",
     indexable: true,
     socialImage: true,
   },
   {
     path: "/contact",
-    title: "Contact | Dreki Solutions",
+    title: "Contact Dreki for Marketing & SEO | Dreki Solutions",
     h1: "Tell us about your business.",
     indexable: true,
     socialImage: true,
   },
   {
     path: "/book",
-    title: "Book a Call | Dreki Solutions",
+    title: "Book a Small Business Marketing Consultation | Dreki Solutions",
     h1: "Talk through your marketing.",
     indexable: true,
     socialImage: true,
@@ -479,7 +479,7 @@ test("Marketing copy without public pricing, actions, order, fields and FAQ sche
     const html = (await fetchBuilt(path)).body;
     assert.doesNotMatch(html, /operations and quote-flow snapshot|where do quotes or follow-up slow down/i);
     const page = visibleMarkup(html);
-    assert.match(textContent(page), /Request your free business audit snapshot\./);
+    assert.match(textContent(page), /Request your free digital presence snapshot\./);
     assert.match(textContent(page), /What would you like us to look at in your business\?/);
     assert.doesNotMatch(page, /class="kicker">\s*\d+\s*\//);
     const names = [...tagsNamed(page,"input"),...tagsNamed(page,"textarea")].map(t => attributesFor(t).get("name")).sort();
@@ -839,4 +839,23 @@ test("giveaway retains entry links, required controls, rules and scholarship dis
   assert.match(text, /Thursday, Dec 31, 2026 at 11:59 PM ET/);
   assert.match(text, /Saturday, Jan 2, 2027/);
   assert.match(text, /Friday, Jan 15, 2027/);
+});
+
+
+test("keeps legacy snapshot and internal pages accessible but not indexable", async () => {
+  for (const route of ["/free-audit", "/asgard", "/asgard/privacy", "/asgard/terms", "/billing", "/billing/cancel", "/checkout/success"]) {
+    const response = await fetchBuilt(route);
+    assert.equal(response.status, 200, route);
+    assert.ok(tagsNamed(response.body, "meta").map(attributesFor).some(a => a.get("name") === "robots" && a.get("content")?.includes("noindex")), route);
+  }
+  const sitemap = await fetchBuilt("/sitemap.xml");
+  assert.ok(!sitemap.body.includes("/free-audit</loc>"));
+  assert.ok(!sitemap.body.includes("/asgard"));
+  for (const route of ["/about", "/contact", "/book", "/social-media-marketing", "/brand-development"]) {
+    const html = (await fetchBuilt(route)).body;
+    assert.ok(!visibleMarkup(html).includes('href="/free-audit"'), route + " points to legacy snapshot");
+    const schemas = [...html.matchAll(/<script[^>]+type="application\/ld\+json"[^>]*>(.*?)<\/script>/gs)].map(m => JSON.parse(m[1]));
+    assert.ok(schemas.some(x => x["@type"] === "WebSite"));
+    assert.ok(schemas.some(x => x["@graph"]?.some(n => n.url === ORIGIN+route)));
+  }
 });

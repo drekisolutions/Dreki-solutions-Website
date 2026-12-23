@@ -4,6 +4,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { publishedPost } from "@/lib/blog/store";
 import { absoluteUrl } from "@/app/site-config";
+import { Schema } from "@/app/offer/Offer";
 import ArticleBody from "@/app/components/blog/ArticleBody";
 import "../../blog/blog.css";
 export const dynamic = "force-dynamic";
@@ -22,6 +23,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: post.seoTitle || post.title,
       description: post.seoDescription || post.excerpt,
       publishedTime: post.publishedAt,
+      url: absoluteUrl("/newsletter/" + post.slug),
+      siteName: "Dreki Solutions",
       ...(image ? { images: [absoluteUrl(image)] } : {}),
     },
     twitter: {
@@ -35,6 +38,7 @@ export default async function NewsletterEdition({ params }: Props) {
   if (!post) notFound();
   return (
     <main id="main-content" className="blog-article">
+      <Schema value={{ "@context": "https://schema.org", "@type": "Article", headline: post.title, description: post.excerpt, datePublished: post.publishedAt, mainEntityOfPage: absoluteUrl("/newsletter/" + post.slug), author: { "@id": absoluteUrl("/#organization") }, publisher: { "@id": absoluteUrl("/#organization") }, ...(post.imageUrl ? { image: absoluteUrl(post.imageUrl) } : {}) }} />
       <Link className="blog-back" href="/newsletter">
         ← The Dispatch archive
       </Link>
@@ -65,8 +69,8 @@ export default async function NewsletterEdition({ params }: Props) {
       <ArticleBody body={post.body} richDoc={post.richDoc} />
       <aside className="blog-article-cta">
         <h2>The next edition, in your inbox.</h2>
-        <Link href="/#newsletter" className="button button-primary">
-          Subscribe to The Dispatch ↗
+        <Link href="/newsletter" className="button button-primary">
+          Read The Dispatch archive ↗
         </Link>
       </aside>
     </main>

@@ -59,7 +59,7 @@ export default function SnapshotForm() {
 
   if (state === "success") return <div className="tile" role="status" tabIndex={-1} ref={node => node?.focus()}>
     <h3>Your snapshot request is in.</h3>
-    <p>Your request has been sent to Brett at Dreki. He will follow up by email about your free business audit snapshot. No appointment has been booked.</p>
+    <p>Your request has been sent to Brett at Dreki. He will follow up by email about your free digital presence snapshot. No appointment has been booked.</p>
   </div>;
 
   return <form method="post" action="/api/snapshot-requests" noValidate className="tile" onSubmit={send} onFocus={() => { started.current ??= Date.now(); }}>

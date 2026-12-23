@@ -31,7 +31,7 @@ export const siteConfig = {
   primaryAudience: "Owner-led small businesses",
   primaryAction: {
     label: "Start with a free snapshot",
-    href: "/free-audit",
+    href: "/snapshot",
   },
   meetingUrl: normalizeMeetingUrl(
     process.env.NEXT_PUBLIC_HUBSPOT_MEETING_URL?.trim(),

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { absoluteUrl } from "@/app/site-config";
 
 export const metadata: Metadata = {
+  robots: { index: false, follow: true },
   title: "Asgard OS: Google data",
   description: "How Asgard OS accesses, processes and retains Google account data, and the controls available to the authorized owner.",
   alternates: { canonical: absoluteUrl("/asgard/privacy") },

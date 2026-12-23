@@ -5,12 +5,17 @@ import { publishedPosts } from "@/lib/blog/store";
 import { absoluteUrl } from "@/app/site-config";
 import "../blog/blog.css";
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+ const posts = await publishedPosts("newsletter").catch(() => []);
+ return {
   title: "The Dispatch",
   description:
     "Ideas, field notes, and practical next steps from Dreki Solutions.",
   alternates: { canonical: absoluteUrl("/newsletter") },
-};
+  robots: { index: posts.length > 0, follow: true },
+  openGraph: { type: "website", title: "The Dispatch | Dreki Solutions", description: "Ideas, field notes and practical next steps from Dreki Solutions.", url: absoluteUrl("/newsletter") },
+ };
+}
 export default async function NewsletterArchive() {
   const posts = await publishedPosts("newsletter");
   return (
@@ -20,7 +25,7 @@ export default async function NewsletterArchive() {
       </Link>
       <header>
         <p className="forge-kicker">DREKI / THE DISPATCH</p>
-        <h1>The next edition.</h1>
+        <h1>The Dispatch: small business marketing field notes</h1>
         <p className="blog-excerpt">
           Ideas, field notes, and practical next steps for your business.
         </p>
@@ -50,8 +55,8 @@ export default async function NewsletterArchive() {
       ) : (
         <p>The first edition is on its way.</p>
       )}
-      <Link className="button button-primary" href="/#newsletter">
-        Subscribe to The Dispatch ↗
+      <Link className="button button-primary" href="/contact">
+        Contact Dreki about The Dispatch ↗
       </Link>
     </main>
   );
