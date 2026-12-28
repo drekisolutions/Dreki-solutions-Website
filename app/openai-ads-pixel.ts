@@ -24,7 +24,7 @@ export const openAiAdsBootstrap = `(function(w,d){
     get:function(){return choice;},
     sync:function(){if(choice==="allow"&&allowed()&&!w.oaiq)start();},
     set:function(value){
-      if(!allowed()||(value!=="allow"&&value!=="decline"))return;
+      if(value!=="allow"&&value!=="decline")return;
       choice=value;
       try{w.localStorage.setItem(key,value);}catch(e){}
       if(value==="allow"){

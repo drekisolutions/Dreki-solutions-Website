@@ -289,6 +289,11 @@ export default function SiteChrome({ children, serviceLinks }: { children: React
             Site information is general in nature and does not create a
             professional-services relationship.
           </p>
+          <p>
+            This site uses cookies and pixels from Meta and others to measure
+            visits and to measure and target ads.{" "}
+            <a href="/privacy#ad-measurement-privacy">Learn more or opt out</a>.
+          </p>
         </div>
       </footer>
 

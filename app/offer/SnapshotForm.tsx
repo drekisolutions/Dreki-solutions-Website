@@ -2,6 +2,7 @@
 
 import { useRef, useState, type FormEvent } from "react";
 import { fields, validateFields, type Errors } from "../../lib/snapshot/validation";
+import { trackMetaConversion } from "../meta-pixel";
 
 const invalid = "Please check every required field and try again.";
 const unavailable = "We could not send your request. Your details are still here. Please try again or email brett@dreki-solutions.ai.";
@@ -50,6 +51,7 @@ export default function SnapshotForm() {
       if (!response.ok) return fail(response.status === 429 ? limited : response.status === 400 ? invalid : unavailable);
       if ((await response.json())?.ok !== true) return fail(unavailable);
       setState("success");
+      trackMetaConversion("Lead", "Free snapshot request", previous.current.id);
     } catch {
       fail(unavailable);
     } finally {
