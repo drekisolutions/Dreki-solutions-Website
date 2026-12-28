@@ -1,5 +1,5 @@
-// Public identifier from Meta Events Manager. The pixel stays off while empty.
-export const META_PIXEL_ID = "";
+// Public identifier from Meta Events Manager.
+export const META_PIXEL_ID = "1172332009007644";
 export const AD_MEASUREMENT_KEY = "dreki.ad-measurement.v1";
 
 type Fbq = ((...args: unknown[]) => void) & {
