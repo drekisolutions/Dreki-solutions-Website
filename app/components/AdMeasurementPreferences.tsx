@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
+import { applyMetaChoice, isMeasurablePath, isMetaAllowed } from "../meta-pixel";
 
 type Choice = "allow" | "decline";
 type Control = { available: () => boolean; get: () => Choice | null; set: (choice: Choice) => void; sync: () => void };
@@ -13,14 +14,16 @@ export default function AdMeasurementPreferences() {
   const [available, setAvailable] = useState(false);
   const [open, setOpen] = useState(false);
   const [choice, setChoice] = useState<Choice | null>(null);
+  const [metaOn, setMetaOn] = useState(false);
   useEffect(() => {
     const api = control();
-    const isPublic = api?.available() ?? false;
-    if (isPublic) api?.sync();
+    const isPublic = isMeasurablePath(pathname);
+    if (api?.available()) api.sync();
     const frame = window.requestAnimationFrame(() => {
       const saved = api?.get() ?? null;
       setAvailable(isPublic);
       setChoice(saved);
+      setMetaOn(isMetaAllowed());
       setOpen(isPublic && !saved && new URLSearchParams(window.location.search).has("oppref"));
     });
     return () => window.cancelAnimationFrame(frame);
@@ -28,7 +31,9 @@ export default function AdMeasurementPreferences() {
   if (!available) return null;
   function choose(value: Choice) {
     control()?.set(value);
+    applyMetaChoice(pathname);
     setChoice(value);
+    setMetaOn(isMetaAllowed());
     setOpen(false);
   }
   return (
@@ -39,11 +44,11 @@ export default function AdMeasurementPreferences() {
       </button>
       {open && (
         <section id="ad-measurement-options" aria-label="Ad measurement settings">
-          <p>Allow optional cookies that help Dreki measure ChatGPT ads? This won&apos;t affect access to the site.</p>
-          {choice && <p>Current setting: {choice === "allow" ? "Allowed" : "Off"}</p>}
+          <p>Choose whether Dreki may use cookies to measure and target its Meta ads and to measure its ChatGPT ads. This won&apos;t affect access to the site.</p>
+          <p>Meta ads: {metaOn ? "On" : "Off"}. ChatGPT ads: {choice === "allow" ? "On" : "Off"}.</p>
           <div className="ad-measurement-actions">
-            <button type="button" onClick={() => choose("allow")}>Allow measurement</button>
-            <button type="button" onClick={() => choose("decline")}>Keep it off</button>
+            <button type="button" onClick={() => choose("allow")}>Allow both</button>
+            <button type="button" onClick={() => choose("decline")}>Turn both off</button>
           </div>
           <a href="/privacy#ad-measurement-privacy">Privacy details</a>
         </section>

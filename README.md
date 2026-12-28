@@ -21,6 +21,12 @@ Keep enhanced measurement for browser history changes enabled in the Google
 Analytics web stream to track navigation between pages. Optional Cloudflare
 Web Analytics uses `NEXT_PUBLIC_CLOUDFLARE_WEB_ANALYTICS_TOKEN` when configured.
 
+The Meta Pixel ID lives in `app/meta-pixel.ts`. It sends a `PageView` on public
+pages, a `Lead` after a confirmed snapshot, audit or contact request, and a
+`CompleteRegistration` after a confirmed giveaway entry. It sends no form
+details, never loads on billing, checkout, admin or Asgard pages, and follows
+the footer's Ad measurement settings and Global Privacy Control.
+
 ## Free digital presence audit
 
 `/free-audit` collects owner first/last name, email, company, city, state,

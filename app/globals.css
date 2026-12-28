@@ -1811,7 +1811,7 @@ p {
 .footer-legal {
   display: grid;
   width: var(--shell);
-  grid-template-columns: 0.55fr 1.1fr 0.9fr;
+  grid-template-columns: 0.55fr 1.1fr 0.9fr 0.9fr;
   gap: 34px;
   padding: 24px 0 32px;
   margin-inline: auto;

@@ -7,6 +7,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { trackMetaConversion } from "@/app/meta-pixel";
 import { contact } from "@/app/site-data";
 import {
   AREA_OF_INTEREST_OPTIONS,
@@ -187,6 +188,7 @@ export default function LeadForm({
       startedAt.current = window.performance.now();
       submissionIdRef.current = window.crypto.randomUUID();
       setStatus({ kind: "success" });
+      trackMetaConversion("Lead", "Strategy call request", submissionId);
       focusStatus();
     } catch {
       setStatus({

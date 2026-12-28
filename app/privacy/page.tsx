@@ -13,7 +13,7 @@ export default function PrivacyPage() {
         <article className="legal-document">
           <p className="eyebrow">Dreki Solutions LLC</p>
           <h1 id="privacy-title">Privacy Policy</h1>
-          <p className="legal-effective">Effective: December 8, 2026</p>
+          <p className="legal-effective">Effective: December 28, 2026</p>
 
           <p>
             Dreki Solutions LLC (&quot;we,&quot; &quot;us&quot;) operates
@@ -23,7 +23,36 @@ export default function PrivacyPage() {
           </p>
 
           <section id="ad-measurement-privacy" aria-labelledby="privacy-ad-measurement-title">
-            <h2 id="privacy-ad-measurement-title">Optional ChatGPT ad measurement</h2>
+            <h2 id="privacy-ad-measurement-title">Ad measurement and your choices</h2>
+            <p>
+              We use the Meta Pixel to measure and improve our Facebook and
+              Instagram ads. We and third parties, including Meta, may use
+              cookies, pixels and similar technologies to collect or receive
+              information from this website and elsewhere on the internet, and
+              use it to measure ads, target ads and deliver ads. The pixel
+              tells Meta which pages you visit, which ad brought you here,
+              basic browser and device details, and that a request or entry form was
+              sent. We do not send Meta what you type into our forms.
+            </p>
+            <p>
+              You can turn this off at any time in Ad measurement settings in
+              the footer. The pixel also stays off when your browser sends a
+              Global Privacy Control signal, and it is off until you allow it
+              if your device is set to a European time zone. You can also limit
+              ad targeting at{" "}
+              <a href="https://www.aboutads.info/choices" rel="noreferrer" target="_blank">
+                aboutads.info/choices
+              </a>{" "}
+              or{" "}
+              <a href="https://www.youronlinechoices.eu/" rel="noreferrer" target="_blank">
+                youronlinechoices.eu
+              </a>
+              . Review the{" "}
+              <a href="https://www.facebook.com/privacy/policy/" rel="noreferrer" target="_blank">
+                Meta Privacy Policy
+              </a>
+              .
+            </p>
             <p>
               If you allow ad measurement, the OpenAI Ads pixel uses first-party
               cookies and campaign identifiers to help us measure our ChatGPT ads.

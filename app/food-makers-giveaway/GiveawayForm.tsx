@@ -2,6 +2,7 @@
 
 import { useRef, useState, type FormEvent } from "react";
 import { giveawayEmail, giveawayMessages } from "@/lib/giveaway/content";
+import { trackMetaConversion } from "../meta-pixel";
 import styles from "./giveaway.module.css";
 
 type FieldName =
@@ -117,6 +118,7 @@ export default function GiveawayForm() {
         throw new Error(result.message || giveawayMessages.sendFailed);
       }
       setStatus("success");
+      trackMetaConversion("CompleteRegistration", "Food makers giveaway entry");
       setMessage(result.message || giveawayMessages.receivedBody);
     } catch (error) {
       setStatus("error");

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import AnalyticsGate from "./components/AnalyticsGate";
+import MetaPixel from "./components/MetaPixel";
 import { openAiAdsBootstrap } from "./openai-ads-pixel";
 import { marketingPages } from "./offer/marketing";
 import SiteChrome from "./components/SiteChrome";
@@ -113,6 +114,7 @@ export default function RootLayout({
         </SiteChrome>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteStructuredData).replace(/</g, "\\u003c") }} />
         <AnalyticsGate cloudflareToken={analyticsToken} />
+        <MetaPixel />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: serializedStructuredData }}

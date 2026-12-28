@@ -3,6 +3,7 @@
 import { useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { SMS_PURPOSE, SMS_DISCLOSURES, SMS_HELP, SMS_STOP, SMS_OPTIONAL, US_STATES } from "@/lib/audit/content";
+import { trackMetaConversion } from "../meta-pixel";
 import styles from "./audit.module.css";
 
 export default function AuditForm() {
@@ -46,6 +47,7 @@ export default function AuditForm() {
             : "We couldn’t send your request. Your details are still here. Please try again or email brett@dreki-solutions.ai.");
       }
       setStatus("success");
+      trackMetaConversion("Lead", "Free audit request", submission.current.id);
     } catch (error) {
       setStatus("error");
       setMessage(error instanceof Error && error.name === "Error"
