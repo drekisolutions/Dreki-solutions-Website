@@ -9,6 +9,7 @@ type Fbq = ((...args: unknown[]) => void) & {
   loaded: boolean;
   version: string;
   disablePushState: boolean;
+  allowDuplicatePageViews: boolean;
 };
 type PixelWindow = Window & { fbq?: Fbq; _fbq?: Fbq };
 
@@ -47,6 +48,8 @@ function load(w: PixelWindow, pixelId: string) {
   fbq.version = "2.0";
   // MetaPixel sends one PageView per route, so private routes stay excluded.
   fbq.disablePushState = true;
+  // Without this, Meta drops every PageView after the first full page load.
+  fbq.allowDuplicatePageViews = true;
   w.fbq = fbq;
   w._fbq ??= fbq;
   const script = document.createElement("script");

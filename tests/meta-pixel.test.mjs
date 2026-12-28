@@ -34,6 +34,7 @@ test("loads once and sends one PageView per public route", () => {
     ["track", "PageView"],
   ]);
   assert.equal(globalThis.window.fbq.disablePushState, true);
+  assert.equal(globalThis.window.fbq.allowDuplicatePageViews, true);
 });
 
 test("never loads on private routes, without an ID, or against a visitor's choice", () => {
