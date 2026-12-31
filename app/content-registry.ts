@@ -73,15 +73,15 @@ export const contentRegistry = [
   {
     route: "/",
     slug: "home",
-    title: "AI Marketing Agency for Small Businesses",
-    description: "Michigan-based, veteran-owned AI marketing agency serving small businesses nationwide: SEO, AEO, GEO, ads, video and branding. Get a free digital presence snapshot.",
+    title: "Industrial Workflow Automation in Michigan",
+    description: "Dreki Solutions helps Michigan manufacturers and industrial equipment service businesses reduce delays in quoting, customer support and routine operations. Request a workflow consultation.",
     publicationStatus: "published",
     indexingStatus: "index",
     pageType: "home",
-    audience: "Small businesses",
-    primaryIntent: "Request a free snapshot",
-    relatedPages: [...marketingPages.map(page => page.path), "/watch", "/snapshot", "/social-media-marketing", "/brand-development", "/about"],
-    updatedDate: "2026-12-23",
+    audience: "Michigan manufacturers and industrial equipment sales and service businesses",
+    primaryIntent: "Request a workflow consultation",
+    relatedPages: ["/book", "/contact", "/about", "/snapshot", "/marketing/seo-ai-search"],
+    updatedDate: "2026-12-31",
     structuredDataEligibility: ["organization", "service"],
     socialImage: "/og.png",
   },
@@ -152,7 +152,7 @@ export const contentRegistry = [
     slug: "about",
     title: "About Brett Moser & Dreki Solutions",
     description:
-      "Meet Brett Moser, Army veteran and founder of Dreki Solutions in Manitou Beach, Michigan. SBA-certified SDVOSB providing SEO, AI search and marketing services.",
+      "Meet Brett Moser, Army veteran and founder of Dreki Solutions in Manitou Beach, Michigan. SBA-certified SDVOSB focused on secure, practical industrial workflow automation.",
     publicationStatus: "published",
     indexingStatus: "index",
     pageType: "company",
@@ -166,9 +166,9 @@ export const contentRegistry = [
   {
     route: "/contact",
     slug: "contact",
-    title: "Contact Dreki for Marketing & SEO",
+    title: "Contact Dreki for Industrial Workflow Automation",
     description:
-      "Contact Dreki Solutions in Manitou Beach, Michigan, for SEO, AI search, social media, brand development or a free digital presence snapshot.",
+      "Contact Dreki Solutions in Manitou Beach, Michigan, about quote-flow, product support or routine operations automation. Request a workflow consultation.",
     publicationStatus: "published",
     indexingStatus: "index",
     pageType: "conversion",
@@ -182,9 +182,9 @@ export const contentRegistry = [
   {
     route: "/book",
     slug: "book",
-    title: "Book a Small Business Marketing Consultation",
+    title: "Request an Industrial Workflow Consultation",
     description:
-      "Talk with Dreki about SEO, AI search, advertising, social media or branding. Discuss your small business goals and choose a next step.",
+      "Talk with Dreki about the real bottlenecks in your industrial sales, service or operations workflow and decide whether a focused improvement is worthwhile.",
     publicationStatus: "published",
     indexingStatus: "index",
     pageType: "conversion",
@@ -234,7 +234,7 @@ export const contentRegistry = [
     description:
       "One small-batch food maker can receive a $9,000 marketing package from Dreki Solutions. Other qualified entrants can use a $600 scholarship. Entries close Dec 31, 2026 at 11:59 PM ET.",
     publicationStatus: "published",
-    indexingStatus: "index",
+    indexingStatus: "noindex",
     pageType: "conversion",
     audience: "Small-batch food makers",
     primaryIntent: "Enter the New Year, New Marketing Giveaway",

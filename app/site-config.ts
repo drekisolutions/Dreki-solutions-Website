@@ -28,7 +28,7 @@ export const siteConfig = {
   siteUrl: normalizeSiteUrl(
     process.env.SITE_URL ?? process.env.NEXT_PUBLIC_SITE_URL,
   ),
-  primaryAudience: "Owner-led small businesses",
+  primaryAudience: "Michigan manufacturers and industrial equipment sales and service businesses",
   primaryAction: {
     label: "Start with a free snapshot",
     href: "/snapshot",

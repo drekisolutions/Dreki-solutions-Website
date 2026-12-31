@@ -2,7 +2,8 @@ import { runInNewContext } from "node:vm";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
-import { copy, service } from "../app/offer/copy.ts";
+import { copy } from "../app/offer/copy.ts";
+import { industrial, industrialService } from "../app/offer/industrial.ts";
 
 import { marketingPages } from "../app/offer/marketing.ts";
 
@@ -13,7 +14,7 @@ const routeExpectations = [
     path: "/food-makers-giveaway",
     title: "New Year, New Marketing Giveaway | Dreki Solutions",
     h1: "New Year, New Marketing Giveaway",
-    indexable: true,
+    indexable: false,
     socialImage: true,
   },
   ...marketingPages.map(page => ({
@@ -37,8 +38,8 @@ const routeExpectations = [
   {
     path: "/",
     title:
-      "AI Marketing Agency for Small Businesses | Dreki Solutions",
-    h1: "Help customers find you in search and AI answers.",
+      "Industrial Workflow Automation in Michigan | Dreki Solutions",
+    h1: "Keep your industrial business moving.",
     indexable: true,
     socialImage: true,
   },
@@ -73,21 +74,21 @@ const routeExpectations = [
   {
     path: "/about",
     title: "About Brett Moser & Dreki Solutions | Dreki Solutions",
-    h1: "Good work deserves to be found.",
+    h1: "Good work deserves to keep moving.",
     indexable: true,
     socialImage: true,
   },
   {
     path: "/contact",
-    title: "Contact Dreki for Marketing & SEO | Dreki Solutions",
+    title: "Contact Dreki for Industrial Workflow Automation | Dreki Solutions",
     h1: "Tell us about your business.",
     indexable: true,
     socialImage: true,
   },
   {
     path: "/book",
-    title: "Book a Small Business Marketing Consultation | Dreki Solutions",
-    h1: "Talk through your marketing.",
+    title: "Request an Industrial Workflow Consultation | Dreki Solutions",
+    h1: "Talk through your workflow.",
     indexable: true,
     socialImage: true,
   },
@@ -107,7 +108,7 @@ const routeExpectations = [
   },
 ];
 
-const primaryNavigation = ["/#services", "/watch", "/#how-it-works", "/#faq", "/about"];
+const primaryNavigation = ["/#services", "/#snapshot", "/#how-it-works", "/#faq", "/about"];
 
 const retiredRoutes = [
   "/agents",
@@ -301,7 +302,7 @@ test("redirects retired agent, industry, product, and portfolio routes to the ho
   }
 });
 
-test("keeps primary navigation focused and makes the free snapshot the main action", async () => {
+test("keeps primary navigation focused on industrial workflows and preserves the snapshot on legacy pages", async () => {
   for (const expected of routeExpectations) {
     const markup = visibleMarkup((await fetchBuilt(expected.path)).body);
     const hrefs = tagsNamed(markup, "a").map((tag) =>
@@ -314,7 +315,7 @@ test("keeps primary navigation focused and makes the free snapshot the main acti
       const panel = markup.split('id="' + id + '"')[1]?.split("</div>")[0];
       assert.ok(panel, id);
       const paths = tagsNamed(panel, "a").map(tag => attributesFor(tag).get("href"));
-      assert.deepEqual(paths, [...marketingPages.map(page => page.path), expected.path === "/" ? "#services" : "/#services"]);
+      assert.deepEqual(paths, [...industrial.services.items.map(item => "/#" + item.id), expected.path === "/" ? "#services" : "/#services"]);
     }
 
     assert.ok(!hrefs.includes(expected.path === "/" ? "#search" : "/#search"), "SEO belongs under Services");
@@ -323,7 +324,7 @@ test("keeps primary navigation focused and makes the free snapshot the main acti
     }
 
     assert.ok(
-      hrefs.includes((["/", "/snapshot", "/watch"].includes(expected.path) || expected.path.startsWith("/marketing/")) ? "#snapshot" : "/snapshot"),
+      hrefs.includes((["/snapshot", "/watch"].includes(expected.path) || expected.path.startsWith("/marketing/")) ? "#snapshot" : (["/social-media-marketing","/brand-development","/free-audit"].includes(expected.path) ? "/snapshot" : "/book")),
       `${expected.path} is missing the primary snapshot action`,
     );
   }
@@ -462,20 +463,20 @@ test("Marketing copy without public pricing, actions, order, fields and FAQ sche
     if (typeof value === "string") assert.ok(text.includes(value), value);
     else Object.values(value).forEach(check);
   };
-  check(copy);
-  assert.deepEqual(copy.services.items.map(item => item.title), ["SEO & AI Search", "Ads & Creative", "Video", "Outbound & Leads", "Analytics"]);
+  check(industrial.hero); check(industrial.watch); check(industrial.search); check(industrial.steps); check(industrial.about); check(industrial.faq); check(industrial.closing); for (const {title,text:detail,id} of industrial.services.items) {check(title); check(detail); assert.ok(markup.includes('id="'+id+'"'));}
+  assert.deepEqual(industrial.services.items.map(item => item.title), ["Quote and sales workflow", "Customer and product support", "Day-to-day operations"]);
   assert.doesNotMatch(text, /\$\s*\d|\bUSD\b|bank transfer|credited in full/i);
   assert.doesNotMatch(body, /\$3,?500|\$10,?000|"(?:price|priceCurrency|priceSpecification)"\s*:/i);
   assert.doesNotMatch(text, /commercial contractors|workflow diagnostic|AI revenue and operations partner|\$1,000 a month|\$1,500|\$750|coming soon|manage billing|owner editor|[\u2013\u2014]/i);
-  assert.ok((text.match(/Request a free snapshot/g) ?? []).length >= 5);
-  assert.equal(tagsNamed(markup, "details").length, copy.faq.questions.length);
+  assert.ok((text.match(/Request a workflow consultation/g) ?? []).length >= 4); assert.match(text, /full audit is separate paid work/i);
+  assert.equal(tagsNamed(markup, "details").length, industrial.faq.questions.length);
   const schemas = Array.from(body.matchAll(/<script[^>]+type="application\/ld\+json"[^>]*>(.*?)<\/script>/gs), m => JSON.parse(m[1]));
-  assert.deepEqual(schemas.find(s => s["@type"] === "Service"), service);
-  assert.ok(schemas.some(s => s["@type"] === "Organization" && s["@id"] === service.provider["@id"]));
+  assert.deepEqual(schemas.find(s => s["@type"] === "Service"), industrialService);
+  assert.ok(schemas.some(s => s["@type"] === "Organization" && s["@id"] === industrialService.provider["@id"]));
   assert.doesNotMatch(JSON.stringify(schemas), /"(aggregateRating|review|award|foundingDate|streetAddress|numberOfEmployees|sameAs)":/);
   const questions = schemas.find(s => s["@type"] === "FAQPage").mainEntity;
-  assert.deepEqual(questions.map(q => ({question:q.name,answer:q.acceptedAnswer.text})),copy.faq.questions);
-  for (const path of ["/", "/snapshot"]) {
+  assert.deepEqual(questions.map(q => ({question:q.name,answer:q.acceptedAnswer.text})),industrial.faq.questions);
+  for (const path of ["/snapshot"]) {
     const html = (await fetchBuilt(path)).body;
     assert.doesNotMatch(html, /operations and quote-flow snapshot|where do quotes or follow-up slow down/i);
     const page = visibleMarkup(html);
@@ -764,15 +765,15 @@ test("OpenAI Ads pixel is in the head and loads only after approval on marketing
   }
 });
 
-test("five distinct marketing pages link from home and match their visible service, FAQ and snapshot", async () => {
+test("five legacy marketing pages keep their visible service, FAQ and snapshot", async () => {
   const home = visibleMarkup((await fetchBuilt("/")).body);
   const links = tagsNamed(home, "a").map(attributesFor).filter(tag => tag.get("class") === "capability");
-  assert.equal(links.length, 5);
+  assert.equal(links.length, 0);
   for (const key of ["path", "title", "description", "headline"]) {
     assert.equal(new Set(marketingPages.map(page => page[key])).size, 5);
   }
   for (const page of marketingPages) {
-    assert.ok(links.some(link => link.get("href") === page.path));
+    // Legacy pages remain individually reachable; they are no longer the home service cards.
     const {body} = await fetchBuilt(page.path);
     const markup = visibleMarkup(body);
     const text = textContent(markup);
@@ -788,13 +789,13 @@ test("five distinct marketing pages link from home and match their visible servi
   }
 });
 
-test("home page plays the services video before the service list", async () => {
+test("home page explains industrial bottlenecks before the services and keeps legacy video off the front page", async () => {
   const markup = visibleMarkup((await fetchBuilt("/")).body);
   const section = markup.split('id="watch"')[1]?.split("</section>")[0] ?? "";
   assert.ok(markup.indexOf('id="watch"') < markup.indexOf('id="services"'));
-  assert.equal(attributesFor(tagsNamed(section, "video")[0]).get("preload"), "none");
-  assert.ok(section.includes("/video/dreki-services-1080.mp4"));
-  assert.ok(section.includes('href="#snapshot"'));
+  assert.equal(tagsNamed(section, "video").length, 0);
+  assert.ok(section.includes("Quotes waiting for details"));
+  assert.ok(section.includes("Support questions repeated"));
 });
 
 test("video page serves its media, transcript, schema and snapshot form", async () => {

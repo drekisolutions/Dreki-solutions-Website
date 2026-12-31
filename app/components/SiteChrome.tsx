@@ -7,7 +7,7 @@ import Image from "next/image";
 import { giveawayEmail } from "@/lib/giveaway/content";
 import { usePathname } from "next/navigation";
 import { type ReactNode, useEffect, useRef, useState } from "react";
-import { contact, giveawayNavRemaining, navigation } from "../site-data";
+import { contact, navigation } from "../site-data";
 import { siteConfig } from "../site-config";
 import PageTurnLink from "./PageTurnLink";
 import ForgeAtmosphere, { ForgeMotionControl } from "./ForgeAtmosphere";
@@ -17,30 +17,10 @@ export default function SiteChrome({ children, serviceLinks }: { children: React
   const giveaway = pathname === "/food-makers-giveaway";
   const footerEmail = giveaway ? giveawayEmail : contact.email;
   const offer = pathname === "/" || pathname === "/snapshot" || pathname === "/watch" || pathname.startsWith("/marketing/");
-  const action = offer ? "#snapshot" : "/snapshot";
+  const legacySnapshot = pathname === "/snapshot" || pathname === "/watch" || pathname.startsWith("/marketing/") || pathname === "/social-media-marketing" || pathname === "/brand-development" || pathname === "/free-audit";
+  const action = legacySnapshot ? (offer ? "#snapshot" : "/snapshot") : "/book";
   const navHref = (href: string) => pathname === "/" && href.startsWith("/#") ? href.slice(1) : href;
-  // Keep time-limited links out of cached HTML. Refresh open and restored tabs.
-  const [showGiveaway, setShowGiveaway] = useState(false);
-  useEffect(() => {
-    let timer: number | undefined;
-    function refresh() {
-      window.clearTimeout(timer);
-      const remaining = giveawayNavRemaining(Date.now());
-      setShowGiveaway(remaining > 0);
-      if (remaining > 0) timer = window.setTimeout(refresh, Math.min(remaining, 86_400_000));
-    }
-    refresh();
-    window.addEventListener("pageshow", refresh);
-    document.addEventListener("visibilitychange", refresh);
-    return () => {
-      window.clearTimeout(timer);
-      window.removeEventListener("pageshow", refresh);
-      document.removeEventListener("visibilitychange", refresh);
-    };
-  }, []);
-  const topLinks = navigation.filter(item =>
-    item.href !== "/#services" && (item.href !== "/food-makers-giveaway" || showGiveaway)
-  );
+  const topLinks = navigation.filter(item => item.href !== "/#services");
 
   const [menuOpen, setMenuOpen] = useState(false);
   const [visibleEntryPath, setVisibleEntryPath] = useState<string | null>(null);
@@ -177,7 +157,7 @@ export default function SiteChrome({ children, serviceLinks }: { children: React
             href={action}
             onNavigate={() => setMenuOpen(false)}
           >
-            Request a free snapshot
+            {legacySnapshot ? "Request a free snapshot" : "Workflow consultation"}
           </PageTurnLink>
           {!offer && !giveaway && <ForgeMotionControl />}
           <button
@@ -235,7 +215,7 @@ export default function SiteChrome({ children, serviceLinks }: { children: React
         </PageTurnLink>
       )}
       {!offer && pathname !== "/free-audit" && !giveaway && !/^\/(billing|checkout)(\/|$)/.test(pathname) && (
-        <PageTurnLink className="mobile-sticky-cta" href={action}>Request a free snapshot</PageTurnLink>
+        <PageTurnLink className="mobile-sticky-cta" href={action}>{legacySnapshot ? "Request a free snapshot" : "Workflow consultation"}</PageTurnLink>
       )}
 
       <footer className="site-footer">
@@ -251,7 +231,7 @@ export default function SiteChrome({ children, serviceLinks }: { children: React
               />
             </PageTurnLink>
             <p>
-              SEO and AI search, ads and creative, video, outbound leads and analytics for small businesses.
+              Secure Systems. Measurable Results. Practical automation for Michigan industrial businesses.
             </p>
             <p className="footer-certification">
               SBA-certified Service-Disabled Veteran-Owned Small Business
@@ -261,8 +241,8 @@ export default function SiteChrome({ children, serviceLinks }: { children: React
           </div>
 
           <nav className="footer-nav" aria-label="Footer navigation">
-            <PageTurnLink href={action}>Free snapshot</PageTurnLink>
-            <PageTurnLink href="/watch">Watch the video</PageTurnLink>
+            <PageTurnLink href="/book">Workflow consultation</PageTurnLink><PageTurnLink href="/snapshot">Free digital presence snapshot</PageTurnLink>
+            <PageTurnLink href="/watch">Past marketing demonstration</PageTurnLink>
             <PageTurnLink href="/about">About</PageTurnLink>
             <PageTurnLink href="/contact">Contact</PageTurnLink>
           </nav>

@@ -12,16 +12,16 @@ export default function ContactPage() {
 
   return (
     <main className="page-main launch-page" id="main-content">
-      <PageSchema path="/contact" name="Contact Dreki Solutions" description="Contact Dreki about SEO, AI search, advertising, social media, brand development or a free digital presence snapshot." kind="ContactPage" />
+      <PageSchema path="/contact" name="Contact Dreki Solutions" description="Contact Dreki about industrial quote-flow, customer support and operations automation." kind="ContactPage" />
       <section className="contact-hero" aria-labelledby="contact-title">
         <div>
           <p className="eyebrow">Get in touch</p>
           <h1 id="contact-title">Tell us about your business.</h1>
           <p>
-            Share where you are today and what you want help with: SEO and AI search, advertising, video, social media, your brand or lead research. The free digital presence snapshot is the best place to start.
+            Tell us about a recent quote, service request or operational handoff that took longer than it should. We will discuss what you have already tried and whether an improvement makes sense.
           </p>
-          <a className="button button-primary" href="/snapshot">
-            Request a Free Digital Presence Snapshot
+          <a className="button button-primary" href="#consultation">
+            Request a workflow consultation
           </a>
         </div>
         <address className="contact-card">
@@ -29,7 +29,7 @@ export default function ContactPage() {
           <a href={`mailto:${contact.email}`}>{contact.email}</a>
           <a href={contact.phoneHref}>{contact.phoneDisplay}</a>
           <p>
-            Based in Manitou Beach, Michigan. Working with small businesses across the United States. Direct email and phone are available.
+            Based in Manitou Beach, Michigan. Working with Michigan industrial manufacturers and equipment sales and service businesses. Direct email and phone are available.
           </p>
         </address>
       </section>

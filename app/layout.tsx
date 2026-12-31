@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import AnalyticsGate from "./components/AnalyticsGate";
 import MetaPixel from "./components/MetaPixel";
 import { openAiAdsBootstrap } from "./openai-ads-pixel";
-import { marketingPages } from "./offer/marketing";
+import { industrial } from "./offer/industrial";
 import SiteChrome from "./components/SiteChrome";
 import { getContentEntry } from "./content-registry";
 import { absoluteUrl, siteConfig } from "./site-config";
@@ -76,8 +76,8 @@ const structuredData = {
   },
   name: siteConfig.legalName,
   alternateName: siteConfig.name,
-  description: "Veteran-owned digital marketing agency based in Manitou Beach, Michigan, serving small businesses across the United States.",
-  areaServed: { "@type": "Country", name: "United States" },
+  description: "Veteran-owned industrial business automation company based in Manitou Beach, Michigan. Helps manufacturers and equipment service businesses simplify sales, customer support and operational workflows.",
+  areaServed: { "@type": "State", name: "Michigan" },
   url: absoluteUrl("/"),
   logo: absoluteUrl("/brand/dreki-icon-1024.webp"),
   email: "brett@dreki-solutions.ai",
@@ -109,7 +109,7 @@ export default function RootLayout({
         <script id="openai-ads-pixel" dangerouslySetInnerHTML={{ __html: openAiAdsBootstrap }} />
       </head>
       <body className="dreki-forge">
-        <SiteChrome serviceLinks={marketingPages.map(({area, path}) => ({area, path}))}>
+        <SiteChrome serviceLinks={industrial.services.items.map(({title,id}) => ({area:title,path:"/#"+id}))}>
           {children}
         </SiteChrome>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteStructuredData).replace(/</g, "\\u003c") }} />

@@ -13,11 +13,10 @@ export function giveawayNavRemaining(now: number) {
 
 export const navigation = [
   { href: "/#services", label: "Services" },
-  { href: "/watch", label: "Watch" },
+  { href: "/#snapshot", label: "Digital presence" },
   { href: "/#how-it-works", label: "How it works" },
   { href: "/#faq", label: "FAQ" },
   { href: "/about", label: "About" },
-  { href: "/food-makers-giveaway", label: "Giveaway" },
 ] as const;
 
 export const consultationMailto =

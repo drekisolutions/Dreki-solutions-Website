@@ -10,14 +10,14 @@ export const INDUSTRY_OPTIONS = [
   { value: "personal_services", label: "Personal services" },
   { value: "health_wellness", label: "Health and wellness services" },
   { value: "hospitality", label: "Hospitality services" },
-  { value: "other_service_business", label: "Other service business" },
+  { value: "other_service_business", label: "Manufacturing, industrial equipment service, or other business" },
 ] as const;
 
 export const AREA_OF_INTEREST_OPTIONS = [
   { value: "social_media_marketing", label: "Social media marketing" },
   { value: "brand_development", label: "Brand development" },
-  { value: "digital_presence_audit", label: "Free digital presence audit" },
-  { value: "not_sure", label: "Not sure yet" },
+  { value: "digital_presence_audit", label: "Free digital presence snapshot (full audit is paid)" },
+  { value: "not_sure", label: "Industrial workflow consultation / not sure yet" },
 ] as const;
 
 export const TIMELINE_OPTIONS = [

@@ -17,27 +17,27 @@ const preparation = [
     copy: "What you sell, who you serve, and where you work.",
   },
   {
-    title: "Your presence",
-    copy: "Your website, social accounts, and Google Business Profile, as they are today.",
+    title: "Your workflow",
+    copy: "One recent quote, support request or handoff: where did it sit waiting and who owned the next step?",
   },
   {
     title: "Your goal",
-    copy: "What you want more of: calls, visits, bookings, or orders.",
+    copy: "What you would like to improve: turnaround, repeated effort, accuracy or response time.",
   },
 ] as const;
 
 export default function BookPage() {
   return (
     <main className="page-main launch-page" id="main-content">
-      <PageSchema path="/book" name="Book a small business marketing consultation" description="Discuss your business goals and whether Dreki marketing services are the right fit." kind="WebPage" />
+      <PageSchema path="/book" name="Request an industrial workflow consultation" description="Discuss your industrial sales and service workflows and whether a focused automation improvement is worthwhile." kind="WebPage" />
       <LaunchHero
         eyebrow="Book a call"
-        title="Talk through your marketing."
-        lede="Use the call to go over your goals and whether SEO, AI search optimization, ads, social media or brand development is a fit for your business."
+        title="Talk through your workflow."
+        lede="Bring one example of where work gets delayed in quoting, product support or daily operations. We will talk through the process and decide whether it is worth improving."
         primaryHref="/contact#consultation"
-        primaryLabel="Request a Call"
-        secondaryHref="/snapshot"
-        secondaryLabel="Start with a Free Snapshot"
+        primaryLabel="Request a workflow consultation"
+        secondaryHref="/#services"
+        secondaryLabel="Explore workflows"
       >
         <div className="launch-signal-panel">
           <span>Call focus</span>
@@ -98,7 +98,7 @@ export default function BookPage() {
         id="call-preparation"
         eyebrow="Prepare"
         title="Three useful things to bring."
-        intro="You do not need a marketing plan. A plain description of your business is enough."
+        intro="You do not need a software plan. A plain description of your current process is enough."
         className="launch-section--contrast"
       >
         <div className="feature-grid feature-grid--three">
@@ -116,7 +116,7 @@ export default function BookPage() {
         id="call-outcome"
         eyebrow="Expected outcome"
         title="Leave with a clearer next decision."
-        intro="The call may lead to a free snapshot, a social media plan, brand development work, or a conclusion that Dreki is not the right fit."
+        intro="The call may identify a focused improvement worth scoping, a better way to use existing tools, or a conclusion that no paid work is necessary."
       >
         <div className="boundary-note launch-boundary-note">
           <strong>No automatic proposal</strong>

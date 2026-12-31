@@ -1,12 +1,14 @@
-import { marketing } from "./marketing";
+import { industrial, industrialService } from "./industrial";
 import Blueprint from "./Blueprint";
 import ScrollEffects from "./ScrollEffects";
 import Link from "next/link";
 import { SearchCheck, Route, Handshake, ArrowRight, ArrowDown, Search, MessageCircleQuestion, Sparkles, ShieldCheck } from "lucide-react";
-import { copy, service } from "./copy";
+import { copy } from "./copy";
 import SnapshotForm from "./SnapshotForm";
-import VideoPlayer from "../watch/VideoPlayer";
-import { steps as chapters, video } from "../watch/video";
+import PageTurnLink from "../components/PageTurnLink";
+
+
+function WorkflowAction() { return <PageTurnLink className="request" href="/book">Request a workflow consultation <ArrowRight aria-hidden /></PageTurnLink>; }
 
 export function Action() {
   return <a className="request" href="#snapshot">Request a free snapshot <ArrowRight aria-hidden /></a>;
@@ -44,12 +46,12 @@ export function Cards({ id, data }: {
         return <div className="tile" key={item.title}>
           {item.label ? <p className="step">{item.label}</p> : <Icon aria-hidden />}
           <h3>{item.title}</h3><p>{item.text}</p>
-          {item.label && i === 0 && <Action />}
+          {item.label && i === 0 && <WorkflowAction />}
         </div>;
       })}
     </div>
     {data.note && <p className="note">{data.note}</p>}
-    {id === "search" && <Action />}
+    {id === "search" && <WorkflowAction />}
   </section>;
 }
 
@@ -66,10 +68,10 @@ export function Schema({ value }: {value: object}) {
 }
 
 export default function Offer() {
-  const { hero, services, search, steps, about, faq } = copy;
+  const { hero, services, search, steps, about, faq } = industrial;
   return <main className="offer" id="main-content">
     <ScrollEffects />
-    <Schema value={service} />
+    <Schema value={industrialService} />
     <Schema value={{
       "@context": "https://schema.org", "@type": "FAQPage",
       mainEntity: faq.questions.map(({question,answer}) => ({
@@ -81,26 +83,22 @@ export default function Offer() {
         <p className="kicker">{hero.label}</p>
         <h1 id="top-title">{hero.title}</h1>
         <p>{hero.intro}</p>
-        <div className="actions"><Action /><a href="#services">Explore services <ArrowDown aria-hidden /></a></div>
+        <div className="actions"><WorkflowAction /><a href="#services">Explore services <ArrowDown aria-hidden /></a></div>
         <p className="fine">{hero.note}</p>
       </div>
       <Blueprint />
       <p className="trust"><ShieldCheck aria-hidden />{hero.trust}</p>
     </section>
     <section id="watch" aria-labelledby="watch-title">
-      <Heading id="watch" data={copy.watch} />
-      <VideoPlayer sources={video.sources} poster={video.poster} steps={chapters} preload="none" />
+      <Heading id="watch" data={industrial.watch} />
+      <div className="tiles"><div className="tile"><h3>Quotes waiting for details</h3><p>A request can stall while a team tracks down missing information or the next approver.</p></div><div className="tile"><h3>Support questions repeated</h3><p>Customers need answers from the right manual, and staff need a clear escalation path.</p></div><div className="tile"><h3>Work handed off manually</h3><p>Repeated entry and unclear responsibility make the next step harder to see.</p></div></div>
     </section>
     <section id="services" aria-labelledby="services-title">
       <Heading data={services} id="services" />
-      {services.items.map(item => <Link className="capability" key={item.title} href={"/marketing/" + marketing[item.title].slug}
-        aria-labelledby={marketing[item.title].slug}>
-        <h3 id={marketing[item.title].slug}>{item.title}<ArrowRight aria-hidden /></h3><p>{item.text}</p>
-      </Link>)}
-      <div className="actions">
-        <Link href="/brand-development">Brand development <ArrowRight aria-hidden /></Link>
-        <Link href="/social-media-marketing">Social media marketing <ArrowRight aria-hidden /></Link>
-      </div>
+      {services.items.map(item => <article className="capability" key={item.id} id={item.id}>
+        <h3>{item.title}</h3><p>{item.text}</p>
+      </article>)}
+      <div className="actions"><WorkflowAction /></div>
     </section>
     <Cards id="search" data={search} />
     <Cards id="how-it-works" data={steps} />
@@ -119,7 +117,7 @@ export default function Offer() {
         <summary>{question}</summary><p>{answer}</p>
       </details>)}</div>
     </section>
-    <Snapshot />
-    <div className="closing"><p>{copy.closing}</p><Action /></div>
+    <section id="snapshot" aria-labelledby="snapshot-title"><Heading id="snapshot" data={{label:"ADDITIONAL SERVICES", title:"Improve your digital presence, too.", intro:"When online visibility is the next opportunity, we offer a free digital presence snapshot. A full audit is separate paid work."}} /><div className="actions"><Link href="/snapshot">Explore the free digital presence snapshot <ArrowRight aria-hidden /></Link><Link href="/marketing/seo-ai-search">Digital presence and search services <ArrowRight aria-hidden /></Link></div></section>
+    <div className="closing"><p>{industrial.closing}</p><WorkflowAction /></div>
   </main>;
 }
