@@ -12,7 +12,7 @@ const ORIGIN = "https://www.dreki-solutions.ai";
 const routeExpectations = [
   {
     path: "/food-makers-giveaway",
-    title: "New Year, New Marketing Giveaway | Dreki Solutions",
+    title: "New Year, New Marketing Giveaway (Closed) | Dreki Solutions",
     h1: "New Year, New Marketing Giveaway",
     indexable: false,
     socialImage: true,
@@ -822,21 +822,22 @@ test("video page serves its media, transcript, schema and snapshot form", async 
   assert.doesNotMatch(text, /[\u2013\u2014]/);
 });
 
-test("giveaway retains entry links, required controls, rules and scholarship disclosure", async () => {
+test("giveaway is an archived closed notice without entry links or form controls", async () => {
   const markup = visibleMarkup((await fetchBuilt("/food-makers-giveaway")).body);
   const text = textContent(markup);
-  assert.equal(tagsNamed(markup, "a").filter(tag => attributesFor(tag).get("href") === "#giveaway-entry").length, 2);
-  assert.match(markup, /id="giveaway-entry"/);
-  assert.match(markup, /href="mailto:brett@drekihq\.com"/);
-  assert.doesNotMatch(markup, /brett@dreki-solutions\.ai/);
-  assert.match(markup, /href="#giveaway-rules"/);
+  assert.match(text, /This giveaway is closed/);
+  assert.match(text, /No entries were received, and no winner was selected/);
+  assert.doesNotMatch(markup, /#giveaway-entry|id="giveaway-entry"/);
+  assert.doesNotMatch(text, /Enter the giveaway/);
+  assert.match(markup, /href="mailto:brett@dreki-solutions\.com"/);
+  assert.doesNotMatch(markup, /brett@drekihq\.com/);
   assert.match(markup, /id="giveaway-rules"/);
-  const fields = [...tagsNamed(markup, "input"), ...tagsNamed(markup, "textarea")];
-  assert.deepEqual(fields.filter(tag => /\srequired\b/.test(tag)).map(tag => attributesFor(tag).get("name")).sort(),
-    ["owner_name","business_name","email","website_or_instagram","product_category","biggest_marketing_goal","case_study_consent","rules_accepted"].sort());
+  assert.match(text, /Original giveaway rules \(archived\)/);
+  assert.equal(tagsNamed(markup, "form").length, 0);
+  assert.doesNotMatch(markup, /name="(?:owner_name|business_name|biggest_marketing_goal|rules_accepted)"/);
   assert.match(text, /One entry per business/);
   assert.match(text, /The scholarship is optional/);
-  assert.match(text, /After Month 12, the price returns to the standard monthly rate/);
+  assert.match(text, /After Month 12, the rate returns to the standard monthly rate/);
   assert.match(text, /Thursday, Dec 31, 2026 at 11:59 PM ET/);
   assert.match(text, /Saturday, Jan 2, 2027/);
   assert.match(text, /Friday, Jan 15, 2027/);

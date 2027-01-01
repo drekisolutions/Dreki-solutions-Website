@@ -47,13 +47,10 @@ across serverless instances if traffic requires it.
 
 ## Food makers giveaway
 
-`/food-makers-giveaway` is the New Year, New Marketing Giveaway page for
-small-batch food makers. The entry form posts JSON to `/api/giveaway-entry`,
-which forwards it to the server-only `GIVEAWAY_WEBHOOK_URL`. Production should
-use `https://drekisolutions.app.n8n.cloud/webhook/food-makers-giveaway-entry`.
-If that variable is unset, the API does not call a webhook and the page asks
-the visitor to email `brett@dreki-solutions.ai`. The payload includes an empty
-`company_website_confirm` field for the spam check.
+`/food-makers-giveaway` is the noindex archived giveaway notice and original
+rules. The giveaway ended with no entrants or winner. No form is rendered.
+`POST /api/giveaway-entry` always returns 410 (entry_closed), without collecting
+data or calling a webhook. The archived notice uses the current contact address.
 
 ## Services video
 

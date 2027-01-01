@@ -230,14 +230,14 @@ export const contentRegistry = [
   {
     route: "/food-makers-giveaway",
     slug: "food-makers-giveaway",
-    title: "New Year, New Marketing Giveaway",
+    title: "New Year, New Marketing Giveaway (Closed)",
     description:
-      "One small-batch food maker can receive a $9,000 marketing package from Dreki Solutions. Other qualified entrants can use a $600 scholarship. Entries close Dec 31, 2026 at 11:59 PM ET.",
+      "The New Year, New Marketing Giveaway closed Dec 31, 2026. No entries were received and no winner was selected. Original rules are archived.",
     publicationStatus: "published",
     indexingStatus: "noindex",
     pageType: "conversion",
     audience: "Small-batch food makers",
-    primaryIntent: "Enter the New Year, New Marketing Giveaway",
+    primaryIntent: "View the closed giveaway notice and archived rules",
     relatedPages: ["/privacy", "/terms", "/contact"],
     updatedDate: "2026-12-22",
     structuredDataEligibility: ["none"],

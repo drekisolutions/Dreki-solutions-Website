@@ -1,4 +1,4 @@
-export const giveawayEmail = "brett@drekihq.com";
+export const giveawayEmail = "brett@dreki-solutions.com";
 
 export const giveawaySchedule = {
   openLabel: "Tuesday, Dec 22, 2026",

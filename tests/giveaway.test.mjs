@@ -57,76 +57,39 @@ test("giveaway entry rejects incomplete or unsigned submissions", () => {
   assert.equal(validateGiveawayEntry(entry({ company_website_confirm: "https://spam.example" })).company_website_confirm, "https://spam.example");
 });
 
-test("missing webhook returns a clear message and does not call fetch", async () => {
+test("closed giveaway rejects all submissions without reading data or forwarding the webhook", async () => {
   const previous = process.env.GIVEAWAY_WEBHOOK_URL;
-  delete process.env.GIVEAWAY_WEBHOOK_URL;
   const originalFetch = global.fetch;
   let called = false;
   global.fetch = async () => {
     called = true;
-    throw new Error("fetch should not run");
+    throw new Error("fetch must never run");
   };
   try {
-    const response = await POST(requestFor(entry(), { "x-forwarded-for": "203.0.113.20" }));
-    assert.equal(response.status, 503);
-    const body = await response.json();
-    assert.equal(body.ok, false);
-    assert.equal(body.code, "webhook_not_configured");
-    assert.match(body.message, /not connected yet/);
+    for (const configured of [undefined, "https://example.invalid/webhook"]) {
+      if (configured === undefined) delete process.env.GIVEAWAY_WEBHOOK_URL;
+      else process.env.GIVEAWAY_WEBHOOK_URL = configured;
+      const validRequest = requestFor(entry());
+      for (const request of [
+        validRequest,
+        requestFor({}),
+        new Request("https://www.dreki-solutions.ai/api/giveaway-entry", { method: "POST" }),
+      ]) {
+        const response = await POST(request);
+        assert.equal(response.status, 410);
+        assert.equal(response.headers.get("cache-control"), "no-store");
+        const body = await response.json();
+        assert.equal(body.ok, false);
+        assert.equal(body.code, "entry_closed");
+        assert.match(body.message, /Entries are closed/);
+        assert.equal(request.bodyUsed, false);
+      }
+    }
     assert.equal(called, false);
   } finally {
     global.fetch = originalFetch;
     if (previous === undefined) delete process.env.GIVEAWAY_WEBHOOK_URL;
     else process.env.GIVEAWAY_WEBHOOK_URL = previous;
-  }
-});
-
-test("configured webhook receives the spam trap and entry fields", async () => {
-  const previous = process.env.GIVEAWAY_WEBHOOK_URL;
-  process.env.GIVEAWAY_WEBHOOK_URL = "https://drekisolutions.app.n8n.cloud/webhook/food-makers-giveaway-entry";
-  const originalFetch = global.fetch;
-  let forwarded = null;
-  global.fetch = async (url, init) => {
-    forwarded = { url: String(url), body: JSON.parse(init.body) };
-    return new Response(JSON.stringify({ ok: true, message: "Entry received." }), {
-      status: 200,
-      headers: { "content-type": "application/json" },
-    });
-  };
-  try {
-    const response = await POST(requestFor(entry({ company_website_confirm: "" }), { "x-forwarded-for": "203.0.113.30" }));
-    assert.equal(response.status, 200);
-    const body = await response.json();
-    assert.equal(body.ok, true);
-    assert.equal(forwarded.url, "https://drekisolutions.app.n8n.cloud/webhook/food-makers-giveaway-entry");
-    assert.equal(forwarded.body.company_website_confirm, "");
-    assert.equal(forwarded.body.owner_name, "Avery Cole");
-    assert.equal(forwarded.body.business_name, "Hearth Sauce");
-    assert.equal(forwarded.body.case_study_consent, true);
-    assert.equal(forwarded.body.rules_accepted, true);
-    assert.equal(forwarded.body.source, "food-makers-giveaway-page");
-    assert.equal("phone" in forwarded.body, false);
-  } finally {
-    global.fetch = originalFetch;
-    if (previous === undefined) delete process.env.GIVEAWAY_WEBHOOK_URL;
-    else process.env.GIVEAWAY_WEBHOOK_URL = previous;
-  }
-});
-
-test("non-https webhook urls are treated as not connected", async () => {
-  const previousUrl = process.env.GIVEAWAY_WEBHOOK_URL;
-  const previousEnv = process.env.NODE_ENV;
-  process.env.NODE_ENV = "production";
-  process.env.GIVEAWAY_WEBHOOK_URL = "http://127.0.0.1:9/hook";
-  try {
-    const response = await POST(requestFor(entry(), { "x-forwarded-for": "203.0.113.40" }));
-    assert.equal(response.status, 503);
-    assert.equal((await response.json()).code, "webhook_not_configured");
-  } finally {
-    if (previousUrl === undefined) delete process.env.GIVEAWAY_WEBHOOK_URL;
-    else process.env.GIVEAWAY_WEBHOOK_URL = previousUrl;
-    if (previousEnv === undefined) delete process.env.NODE_ENV;
-    else process.env.NODE_ENV = previousEnv;
   }
 });
 
@@ -147,7 +110,7 @@ test("public giveaway copy uses the Saturday announcement date and stays plain",
   assert.doesNotMatch(text, /Old Dog/iu);
   assert.match(text, /company_website_confirm/);
   assert.match(text, /13174 Hill Highway, Manitou Beach, Michigan 49253/);
-  assert.match(text, /GIVEAWAY_WEBHOOK_URL/);
+  assert.doesNotMatch(text, /brett@drekihq\.com/);
 });
 
 test("giveaway navigation expires at the start of 11:59 PM Eastern, independent of the entry flow", () => {

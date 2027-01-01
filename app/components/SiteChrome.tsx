@@ -29,12 +29,10 @@ export default function SiteChrome({ children, serviceLinks }: { children: React
   const menuRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    const targets = giveaway
-      ? document.querySelectorAll('#top a[href="#giveaway-entry"], #giveaway-entry')
-      : pathname === "/free-audit" && document.querySelectorAll("#audit-request");
+    const targets = pathname === "/free-audit" && document.querySelectorAll("#audit-request");
     if (!targets || !targets.length) return;
 
-    // Avoid a duplicate sticky action while either entry point is on screen.
+    // Avoid a duplicate sticky action while the audit request is on screen.
     const visible = new Set<Element>();
     const observer = new IntersectionObserver(entries => {
       for (const entry of entries) {
@@ -42,10 +40,10 @@ export default function SiteChrome({ children, serviceLinks }: { children: React
         else visible.delete(entry.target);
       }
       setVisibleEntryPath(visible.size ? pathname : null);
-    }, giveaway ? { rootMargin: "-68px 0px 0px" } : { threshold: 0.15 });
+    }, { threshold: 0.15 });
     targets.forEach(target => observer.observe(target));
     return () => observer.disconnect();
-  }, [pathname, giveaway]);
+  }, [pathname]);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -209,11 +207,7 @@ export default function SiteChrome({ children, serviceLinks }: { children: React
           {siteConfig.primaryAction.label}
         </PageTurnLink>
       )}
-      {giveaway && (
-        <PageTurnLink className={`mobile-sticky-cta${entryActionVisible ? " is-hidden" : ""}`} href="#giveaway-entry">
-          Enter the giveaway
-        </PageTurnLink>
-      )}
+
       {!offer && pathname !== "/free-audit" && !giveaway && !/^\/(billing|checkout)(\/|$)/.test(pathname) && (
         <PageTurnLink className="mobile-sticky-cta" href={action}>{legacySnapshot ? "Request a free snapshot" : "Workflow consultation"}</PageTurnLink>
       )}
